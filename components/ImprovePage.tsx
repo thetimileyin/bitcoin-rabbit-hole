@@ -17,15 +17,15 @@ export function ImprovePage({ topic }: { topic: Topic }) {
   const contributors = topic.contributors ?? [];
 
   return (
-    <aside aria-labelledby="improve" className="border border-ink p-5 md:p-6">
+    <aside aria-labelledby="improve" className="border-[0.5px] border-rule p-5 md:p-6">
       <h2 id="improve" className="text-lg font-semibold tracking-[-0.02em]">Improve this page</h2>
       <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
         Curated by people, checked against sources. Spotted something? Every accepted contribution is credited.
       </p>
 
-      <ul className="mt-4 border-t border-rule">
+      <ul className="mt-4 border-t-[0.5px] border-rule">
         {actions.map((a) => (
-          <li key={a.label} className="border-b border-rule">
+          <li key={a.label} className="border-b-[0.5px] border-rule">
             <a href={a.href} target="_blank" rel="noreferrer" className="group flex min-h-12 items-center justify-between gap-3 py-2.5">
               <span>
                 <span className="block text-[15px] font-medium transition-colors group-hover:text-accent">{a.label}</span>

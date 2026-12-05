@@ -12,7 +12,7 @@
   --ink: #161513;
   --ink-2: #45423b;
   --ink-3: #67635a; /* 5.0:1 on paper */
-  --rule: #cfcabd;
+  --rule: #b3b3b3; /* every UI stroke: borders, dividers, hairline grids (0.5px) */
   --rule-strong: #161513;
   --accent: #b23a09; /* 5.2:1 on paper */
   --accent-soft: #f1d9cc;
@@ -36,7 +36,7 @@
     --ink: #ece9e1;
     --ink-2: #c3beb2;
     --ink-3: #9d988c;
-    --rule: #34322c;
+    --rule: #b3b3b3;
     --rule-strong: #ece9e1;
     --accent: #ff7240;
     --accent-soft: #3a1f14;
@@ -336,7 +336,7 @@ a {
   --ink: #f2f0ea;
   --ink-2: #cfcabd;
   --ink-3: #a7a296;
-  --rule: #3a3833;
+  --rule: #b3b3b3;
   --paper: #161513;
   --paper-2: #201f1b;
   --accent: #ff8a5c;

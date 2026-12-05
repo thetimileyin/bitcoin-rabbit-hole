@@ -74,7 +74,7 @@ export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQu
         <p className="meta text-ink-3">{items.length} questions · nothing is saved</p>
       </div>
 
-      <div className="quiz-card mt-6 border border-ink bg-paper p-5 md:p-8">
+      <div className="quiz-card mt-6 border-[0.5px] border-rule bg-paper p-5 md:p-8">
         {/* Progress: one segment per question */}
         <ol className="flex gap-1.5" aria-label="Progress">
           {items.map((it, i) => {
@@ -110,7 +110,7 @@ export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQu
                   : isAnswer
                     ? "border-accent bg-accent-soft"
                     : isPick
-                      ? "border-ink"
+                      ? "border-rule"
                       : "border-rule opacity-55";
                 return (
                   <li key={opt}>
@@ -119,15 +119,15 @@ export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQu
                       onClick={() => choose(i)}
                       aria-disabled={answered}
                       aria-pressed={isPick}
-                      className={`press group flex min-h-12 w-full items-center gap-4 border px-4 py-3 text-left text-[15px] leading-snug transition-[border-color,background-color,opacity] duration-200 md:text-[16px] ${tone} ${answered ? "cursor-default" : ""}`}
+                      className={`press group flex min-h-12 w-full items-center gap-4 border-[0.5px] px-4 py-3 text-left text-[15px] leading-snug transition-[border-color,background-color,opacity] duration-200 md:text-[16px] ${tone} ${answered ? "cursor-default" : ""}`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`grid h-7 w-7 shrink-0 place-items-center border font-mono text-[12px] transition-colors ${
+                        className={`grid h-7 w-7 shrink-0 place-items-center border-[0.5px] font-mono text-[12px] transition-colors ${
                           answered && isAnswer
                             ? "border-accent bg-accent text-on-accent"
                             : answered && isPick
-                              ? "border-ink bg-ink text-paper"
+                              ? "border-rule bg-ink text-paper"
                               : "border-rule text-ink-3 group-hover:border-ink group-hover:text-ink"
                         }`}
                       >
@@ -185,7 +185,7 @@ export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQu
               <a href="#next" className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
                 Fall further <IconArrowDown className="arrow" />
               </a>
-              <button type="button" onClick={restart} className="press border border-ink px-5 py-3 text-[15px] bloom">
+              <button type="button" onClick={restart} className="press border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
                 Try again
               </button>
             </div>

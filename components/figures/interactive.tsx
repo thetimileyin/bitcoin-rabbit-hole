@@ -73,7 +73,7 @@ export function Sha256Live() {
         onChange={(e) => setText(e.target.value)}
         spellCheck={false}
         autoComplete="off"
-        className="mt-2 w-full border border-ink bg-paper px-4 py-3 font-mono text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-2 w-full border-[0.5px] border-ink bg-paper px-4 py-3 font-mono text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       <div className="mt-6 flex items-baseline justify-between">
         <span className="meta text-ink-3">SHA-256{double ? "d" : ""} output · 256 bits</span>
@@ -174,12 +174,12 @@ export function PowMiner() {
               setData(e.target.value);
               if (state !== "idle") reset();
             }}
-            className="mt-2 h-[50px] w-full border border-ink bg-paper px-4 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-2 h-[50px] w-full border-[0.5px] border-ink bg-paper px-4 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
         </div>
         <div>
           <span id={`${id}-zeros`} className="meta block text-ink-3">Leading zeros</span>
-          <div role="radiogroup" aria-labelledby={`${id}-zeros`} className="mt-2 inline-flex border border-ink">
+          <div role="radiogroup" aria-labelledby={`${id}-zeros`} className="mt-2 inline-flex border-[0.5px] border-rule">
             {[1, 2, 3, 4].map((z) => (
               <button
                 key={z}
@@ -202,7 +202,7 @@ export function PowMiner() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-px bg-rule sm:grid-cols-3">
+      <div className="mt-6 grid gap-[0.5px] bg-rule sm:grid-cols-3">
         <Stat label="Nonce tried" value={nonce.toLocaleString("en-US")} />
         <Stat label="Expected tries" value={`~${expected.toLocaleString("en-US")}`} />
         <Stat label="Time" value={`${(elapsed / 1000).toFixed(2)} s`} />
@@ -222,7 +222,7 @@ export function PowMiner() {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {mining ? (
-          <button type="button" onClick={stop} className="press border border-ink px-5 py-3 text-[15px] font-medium bloom">
+          <button type="button" onClick={stop} className="press border-[0.5px] border-rule px-5 py-3 text-[15px] font-medium bloom">
             Stop
           </button>
         ) : (
@@ -285,7 +285,7 @@ export function ChannelBalance() {
         </div>
       </div>
 
-      <div className="relative mt-4 h-10 border border-ink" aria-hidden="true">
+      <div className="relative mt-4 h-10 border-[0.5px] border-rule" aria-hidden="true">
         <div
           className="absolute inset-y-0 left-0 bg-ink transition-[width] duration-300 ease-[var(--ease-out)]"
           style={{ width: `${(alice / CAPACITY) * 100}%` }}
@@ -308,15 +308,15 @@ export function ChannelBalance() {
       />
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => move(alice - 50_000)} disabled={alice < 50_000} className="press border border-ink px-4 py-2.5 text-[14px] bloom disabled:opacity-40">
+        <button type="button" onClick={() => move(alice - 50_000)} disabled={alice < 50_000} className="press border-[0.5px] border-rule px-4 py-2.5 text-[14px] bloom disabled:opacity-40">
           Alice pays Bob 50,000
         </button>
-        <button type="button" onClick={() => move(alice + 50_000)} disabled={bob < 50_000} className="press border border-ink px-4 py-2.5 text-[14px] bloom disabled:opacity-40">
+        <button type="button" onClick={() => move(alice + 50_000)} disabled={bob < 50_000} className="press border-[0.5px] border-rule px-4 py-2.5 text-[14px] bloom disabled:opacity-40">
           Bob pays Alice 50,000
         </button>
       </div>
 
-      <dl className="mt-6 grid gap-px bg-rule sm:grid-cols-3">
+      <dl className="mt-6 grid gap-[0.5px] bg-rule sm:grid-cols-3">
         <div className="bg-paper-2 px-4 py-3">
           <dt className="meta text-ink-3">Channel state</dt>
           <dd className="mt-1 font-mono text-[18px] tabular-nums" aria-live="polite">#{states}</dd>

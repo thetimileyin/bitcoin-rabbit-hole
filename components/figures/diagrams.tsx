@@ -14,7 +14,7 @@ export function BitcoinOverview() {
     { k: "Network", t: "Independent nodes", d: "Thousands of computers check every rule for themselves.", glyph: "◎" },
   ];
   return (
-    <div className="grid gap-px bg-rule sm:grid-cols-3">
+    <div className="grid gap-[0.5px] bg-rule sm:grid-cols-3">
       {items.map((it, i) => (
         <div key={it.k} className="relative bg-paper-2 p-5 sm:p-6">
           <div className="flex items-baseline justify-between">
@@ -49,7 +49,7 @@ export function SatsScale() {
   ];
   return (
     <div>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 border-b border-ink pb-2">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 border-b-[0.5px] border-rule pb-2">
         <Tag>BTC</Tag>
         <Tag>Satoshis</Tag>
       </div>
@@ -119,7 +119,7 @@ export function MiningLoop() {
     { t: "Broadcast", d: "Yes: send the block to peers. Nodes verify it, and the race restarts." },
   ];
   return (
-    <ol className="grid gap-px bg-rule sm:grid-cols-5">
+    <ol className="grid gap-[0.5px] bg-rule sm:grid-cols-5">
       {steps.map((s, i) => (
         <li key={s.t} className={`relative p-4 ${i === 3 ? "bg-paper" : "bg-paper-2"}`}>
           <span className="meta text-ink-3">{String(i + 1)}</span>
@@ -147,7 +147,7 @@ export function HashrateScale() {
   ];
   return (
     <div>
-      <ol className="grid grid-cols-7 gap-px bg-rule">
+      <ol className="grid grid-cols-7 gap-[0.5px] bg-rule">
         {units.map((x, i) => (
           <li key={x.u} className={`flex min-h-36 flex-col justify-end p-2 sm:p-3 ${i === 6 ? "bg-ink text-paper" : "bg-paper-2"}`}>
             <span
@@ -225,7 +225,7 @@ export function PoolShares() {
         ))}
       </ul>
       <div aria-hidden="true" className="hidden text-2xl text-ink-3 md:block"><IconArrowRight /></div>
-      <div className="border border-ink p-4">
+      <div className="border-[0.5px] border-rule p-4">
         <Tag>Pool finds a block</Tag>
         <p className="mt-3 text-[15px] leading-snug">
           The reward is split by shares. Miner A submitted {shares[0]} of {total} shares, so it gets{" "}
@@ -249,8 +249,8 @@ export function ChainOfBlocks() {
       <ol className="grid gap-3 md:grid-cols-3 md:gap-0">
         {blocks.map((b, i) => (
           <li key={b.h} className="relative md:pr-8">
-            <div className="border border-ink bg-paper">
-              <div className="flex items-baseline justify-between border-b border-ink px-3 py-2">
+            <div className="border-[0.5px] border-rule bg-paper">
+              <div className="flex items-baseline justify-between border-b-[0.5px] border-rule px-3 py-2">
                 <span className="font-mono text-[12px]">block {b.h}</span>
                 <Tag>header</Tag>
               </div>
@@ -262,7 +262,7 @@ export function ChainOfBlocks() {
                 <dt className="text-ink-3">nonce</dt>
                 <dd>found by work</dd>
               </dl>
-              <div className="border-t border-rule px-3 py-2 font-mono text-[12px]">
+              <div className="border-t-[0.5px] border-rule px-3 py-2 font-mono text-[12px]">
                 <span className="text-ink-3">hash </span>
                 <span className={i < 2 ? "text-accent" : ""}>{b.self}</span>
               </div>
@@ -293,7 +293,7 @@ export function UtxoFlow() {
         <Coin amount="0.500" label="UTXO from June" />
       </div>
       <Arrow />
-      <div className="flex flex-col justify-center border border-ink bg-paper p-4">
+      <div className="flex flex-col justify-center border-[0.5px] border-rule bg-paper p-4">
         <Tag>Transaction</Tag>
         <p className="mt-2 font-mono text-[13px] leading-relaxed">
           in&nbsp;&nbsp;0.800<br />
@@ -313,7 +313,7 @@ export function UtxoFlow() {
 }
 function Coin({ amount, label, muted }: { amount: string; label: string; muted?: boolean }) {
   return (
-    <div className={`flex items-baseline justify-between gap-3 border px-3 py-2.5 ${muted ? "border-dashed border-ink-3" : "border-ink"}`}>
+    <div className={`flex items-baseline justify-between gap-3 border-[0.5px] px-3 py-2.5 ${muted ? "border-dashed border-rule" : "border-rule"}`}>
       <span className="font-mono text-[15px] font-medium">{amount} <span className="text-ink-3">BTC</span></span>
       <span className="text-right text-[12px] text-ink-3">{label}</span>
     </div>
@@ -338,7 +338,7 @@ export function TxAnatomy() {
     { k: "locktime", v: "00000000", d: "Optionally, the earliest block or time this can be confirmed." },
   ];
   return (
-    <ol className="divide-y divide-rule border-y border-ink">
+    <ol className="divide-y-[0.5px] divide-rule border-y-[0.5px] border-rule">
       {parts.map((p) => (
         <li key={p.k} className="grid gap-1 py-3 sm:grid-cols-[8rem_12rem_1fr] sm:gap-4">
           <span className={`font-mono text-[13px] ${p.hot ? "text-accent" : ""}`}>{p.k}</span>
@@ -374,7 +374,7 @@ export function PrivacySpectrum() {
       </div>
       <ul className="mt-6 grid gap-4 sm:grid-cols-3">
         {stops.map((s) => (
-          <li key={s.t} className={s.here ? "border-l-2 border-accent pl-3" : "border-l border-rule pl-3"}>
+          <li key={s.t} className={s.here ? "border-l-2 border-accent pl-3" : "border-l-[0.5px] border-rule pl-3"}>
             <p className="font-semibold">{s.t}</p>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{s.d}</p>
           </li>
@@ -426,7 +426,7 @@ export function CommonInput() {
       <div className="space-y-2">
         <Tag>Spent together</Tag>
         {["bc1q…8f2k", "bc1q…x7wa", "bc1q…m3d0"].map((a) => (
-          <div key={a} className="border border-accent bg-accent-soft/50 px-3 py-2 font-mono text-[13px]">{a}</div>
+          <div key={a} className="border-[0.5px] border-accent bg-accent-soft/50 px-3 py-2 font-mono text-[13px]">{a}</div>
         ))}
         <p className="flex items-center gap-1.5 text-[12px] text-accent"><IconArrowRight /> probably the same owner</p>
       </div>
@@ -436,8 +436,8 @@ export function CommonInput() {
       </div>
       <div className="space-y-2">
         <Tag>Outputs</Tag>
-        <div className="flex justify-between border border-ink px-3 py-2 font-mono text-[13px]"><span>0.0500 0000</span><span className="text-ink-3">round: payment?</span></div>
-        <div className="flex justify-between border border-dashed border-ink-3 px-3 py-2 font-mono text-[13px]"><span>0.0318 4127</span><span className="text-ink-3">odd: change?</span></div>
+        <div className="flex justify-between border-[0.5px] border-rule px-3 py-2 font-mono text-[13px]"><span>0.0500 0000</span><span className="text-ink-3">round: payment?</span></div>
+        <div className="flex justify-between border-[0.5px] border-dashed border-rule px-3 py-2 font-mono text-[13px]"><span>0.0318 4127</span><span className="text-ink-3">odd: change?</span></div>
         <p className="text-[12px] text-ink-3">Example addresses and amounts.</p>
       </div>
     </div>
@@ -452,7 +452,7 @@ export function LnRoute() {
       <ol className="flex flex-col gap-0 md:flex-row md:items-center">
         {hops.map((h, i) => (
           <li key={h} className="flex flex-col md:flex-1 md:flex-row md:items-center">
-            <div className={`flex items-center justify-between gap-3 border px-4 py-3 md:block md:min-w-28 ${i === 0 || i === 3 ? "border-ink bg-ink text-paper" : "border-ink bg-paper"}`}>
+            <div className={`flex items-center justify-between gap-3 border-[0.5px] px-4 py-3 md:block md:min-w-28 ${i === 0 || i === 3 ? "border-rule bg-ink text-paper" : "border-rule bg-paper"}`}>
               <p className="font-semibold">{h}</p>
               <p className={`meta ${i === 0 || i === 3 ? "text-paper/70" : "text-ink-3"}`}>
                 {i === 0 ? "pays" : i === 3 ? "gets paid" : "routes, earns a small fee"}
@@ -486,7 +486,7 @@ export function InvoiceAnatomy() {
   ];
   return (
     <div>
-      <p className="overflow-x-auto whitespace-nowrap border border-ink bg-paper px-4 py-3 font-mono text-[14px] sm:text-[16px]" tabIndex={0} aria-label="Example invoice string">
+      <p className="overflow-x-auto whitespace-nowrap border-[0.5px] border-rule bg-paper px-4 py-3 font-mono text-[14px] sm:text-[16px]" tabIndex={0} aria-label="Example invoice string">
         {parts.map((p, i) => (
           <span key={i} className={p.hot ? "text-accent" : i % 2 ? "text-ink-2" : "text-ink"}>{p.s}</span>
         ))}
@@ -551,21 +551,21 @@ export function GenesisHex() {
 /* ------------------------------------------------------------------ */
 export function PizzaLedger() {
   return (
-    <div className="mx-auto max-w-md border border-ink bg-paper font-mono text-[13px]">
-      <div className="flex justify-between border-b border-ink px-4 py-2">
+    <div className="mx-auto max-w-md border-[0.5px] border-rule bg-paper font-mono text-[13px]">
+      <div className="flex justify-between border-b-[0.5px] border-rule px-4 py-2">
         <span>RECEIPT</span>
         <span>22 MAY 2010</span>
       </div>
       <dl className="space-y-2 px-4 py-4">
         <div className="flex justify-between"><dt>Pizza, large</dt><dd>×1</dd></div>
         <div className="flex justify-between"><dt>Pizza, large</dt><dd>×1</dd></div>
-        <div className="flex justify-between border-t border-dashed border-rule pt-2 text-ink-3"><dt>approx. value then</dt><dd>~$40</dd></div>
+        <div className="flex justify-between border-t-[0.5px] border-dashed border-rule pt-2 text-ink-3"><dt>approx. value then</dt><dd>~$40</dd></div>
       </dl>
-      <div className="flex items-baseline justify-between border-t border-ink px-4 py-3">
+      <div className="flex items-baseline justify-between border-t-[0.5px] border-rule px-4 py-3">
         <span>PAID</span>
         <span className="text-xl font-semibold text-accent">10,000 BTC</span>
       </div>
-      <p className="border-t border-rule px-4 py-2 text-[11px] text-ink-3">= 1,000,000,000,000 sats · settled on-chain</p>
+      <p className="border-t-[0.5px] border-rule px-4 py-2 text-[11px] text-ink-3">= 1,000,000,000,000 sats · settled on-chain</p>
     </div>
   );
 }

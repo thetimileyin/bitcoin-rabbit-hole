@@ -110,7 +110,7 @@ export function RandomDiscovery({ topics }: { topics: T[] }) {
           <p className="mx-auto mt-4 max-w-[40ch] text-ink-2">
             There are no published topics to choose from right now. Please check back soon.
           </p>
-          <Link href="/" className="press mt-8 inline-block border border-ink px-5 py-3 bloom">
+          <Link href="/" className="press mt-8 inline-block border-[0.5px] border-rule px-5 py-3 bloom">
             Back to the start
           </Link>
         </div>
@@ -138,7 +138,7 @@ export function RandomDiscovery({ topics }: { topics: T[] }) {
             : "\u00a0"}
         </span>
       </h1>
-      <div aria-hidden="true" className="mt-8 h-px w-full max-w-xl overflow-hidden bg-rule">
+      <div aria-hidden="true" className="mt-8 h-[0.5px] w-full max-w-xl overflow-hidden bg-rule">
         <div
           className={`h-full bg-accent transition-transform ease-[var(--ease-out)] ${phase === "landed" ? "duration-[850ms]" : "duration-[1200ms]"}`}
           style={{ transform: `scaleX(${phase === "landed" ? 1 : 0.6})`, transformOrigin: "left" }}
@@ -150,7 +150,7 @@ export function RandomDiscovery({ topics }: { topics: T[] }) {
             Go now <IconArrowRight className="arrow" />
           </Link>
         )}
-        <button type="button" onClick={spin} className="press border border-ink px-5 py-3 text-[15px] bloom">
+        <button type="button" onClick={spin} className="press border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
           Somewhere else
         </button>
       </div>

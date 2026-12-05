@@ -89,7 +89,7 @@ export default function Home() {
             <Link href="/random" className="press group flex items-center gap-3 bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
               Take me somewhere <IconArrowDownRight className="arrow" />
             </Link>
-            <Link href="/map" className="press group flex items-center gap-3 border border-ink px-6 py-4 text-[16px] bloom">
+            <Link href="/map" className="press group flex items-center gap-3 border-[0.5px] border-rule px-6 py-4 text-[16px] bloom">
               Open the map <IconArrowUpRight className="arrow" />
             </Link>
           </div>
@@ -140,7 +140,7 @@ export default function Home() {
           {/* Feature: the genesis block as an artefact. The inset ring keeps its edge visible on a dark page. */}
           <Link
             href={`/topics/${genesis.slug}`}
-            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#161513] p-6 text-[#f2f0ea] ring-1 ring-inset ring-[#f2f0ea]/15 md:p-10 lg:col-span-7 lg:row-span-2"
+            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#161513] p-6 text-[#f2f0ea] ring-[0.5px] ring-inset ring-[#b3b3b3] md:p-10 lg:col-span-7 lg:row-span-2"
           >
             <span className="meta relative text-[#f2f0ea]/60">History · {readingTime(genesis)} min</span>
             {/* Decorative: the genesis headline's raw bytes, drawn as SVG so it stays out of the reading order. */}
@@ -163,7 +163,7 @@ export default function Home() {
           </Link>
 
           {/* Interactive hook */}
-          <Link href={`/topics/${pow.slug}`} className="group flex flex-col justify-between gap-10 border border-ink p-6 transition-colors hover:bg-paper-2 md:p-8 lg:col-span-5">
+          <Link href={`/topics/${pow.slug}`} className="group flex flex-col justify-between gap-10 border-[0.5px] border-rule p-6 transition-colors hover:bg-paper-2 md:p-8 lg:col-span-5">
             <span className="meta text-ink-3">Mining · interactive</span>
             <span>
               <span className="block font-mono text-[15px] text-ink-3">
@@ -219,7 +219,7 @@ export default function Home() {
                       <span className="meta text-accent">{s.via.toLowerCase()}</span>
                     </p>
                   )}
-                  <Link href={`/topics/${s.topic.slug}`} className="group flex items-baseline gap-4 border-t border-ink py-3 md:gap-6">
+                  <Link href={`/topics/${s.topic.slug}`} className="group flex items-baseline gap-4 border-t-[0.5px] border-rule py-3 md:gap-6">
                     <span className="meta w-6 shrink-0 text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <ViewTransition name={`title-${s.topic.slug}`} share="title-morph" default="none">
                       <span className="display text-[1.5rem] leading-[1.05] transition-colors group-hover:text-accent md:text-[2rem]">

@@ -69,13 +69,13 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "compare":
       return (
-        <div className="my-10 grid gap-px bg-ink font-sans sm:grid-cols-2 md:-mx-8">
+        <div className="my-10 grid gap-[0.5px] bg-rule font-sans sm:grid-cols-2 md:-mx-8">
           {b.columns.map((c) => (
             <div key={c.title} className="bg-paper p-5 md:p-6">
               <h3 className="text-[15px] font-semibold tracking-[-0.01em]">{c.title}</h3>
               <ul className="mt-4 space-y-3">
                 {c.points.map((p, i) => (
-                  <li key={i} className="border-t border-rule pt-3 text-[15px] leading-relaxed text-ink-2">
+                  <li key={i} className="border-t-[0.5px] border-rule pt-3 text-[15px] leading-relaxed text-ink-2">
                     <RichText text={p} />
                   </li>
                 ))}
@@ -87,7 +87,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
     case "timeline":
       return (
         <ol className="relative my-10 font-sans">
-          <span aria-hidden="true" className="absolute bottom-2 left-[7.25rem] top-2 hidden w-px bg-rule sm:block" />
+          <span aria-hidden="true" className="absolute bottom-2 left-[7.25rem] top-2 hidden w-[0.5px] bg-rule sm:block" />
           {b.events.map((e, i) => (
             <li key={i} className="relative grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-8">
               <span className="font-mono text-[13px] text-ink-3 sm:pt-[3px] sm:text-right">{e.date}</span>
@@ -101,7 +101,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "definition":
       return (
-        <div className="my-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-ink py-4 font-sans">
+        <div className="my-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y-[0.5px] border-rule py-4 font-sans">
           <span className="text-[1.25rem] font-semibold tracking-[-0.02em]">{b.term}</span>
           <span className="break-all font-mono text-[15px] text-ink-2">{b.text}</span>
         </div>

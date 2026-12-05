@@ -21,7 +21,7 @@ export default function TopicsIndex() {
         </p>
         <nav aria-label="Jump to category" className="settle-3 no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
           {categories.map((c) => (
-            <a key={c.id} href={`#${c.id}`} className="press shrink-0 border border-ink px-3.5 py-2 text-[14px] bloom">
+            <a key={c.id} href={`#${c.id}`} className="press shrink-0 border-[0.5px] border-rule px-3.5 py-2 text-[14px] bloom">
               {c.name}
             </a>
           ))}
@@ -32,7 +32,7 @@ export default function TopicsIndex() {
         {categories.map((c) => {
           const topics = getTopicsByCategory(c.id);
           return (
-            <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="grid scroll-mt-24 gap-6 border-t border-ink py-10 md:grid-cols-12 md:py-14">
+            <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="grid scroll-mt-24 gap-6 border-t-[0.5px] border-rule py-10 md:grid-cols-12 md:py-14">
               <div className="md:col-span-4">
                 <h2 id={`h-${c.id}`} className="display text-[2.25rem] md:text-[2.75rem]">
                   {c.name}
@@ -44,7 +44,7 @@ export default function TopicsIndex() {
                   <li className="text-ink-3">Topics for this category are on their way.</li>
                 )}
                 {topics.map((t) => (
-                  <li key={t.slug} className="border-b border-rule first:border-t md:first:border-t-0">
+                  <li key={t.slug} className="border-b-[0.5px] border-rule first:border-t-[0.5px] md:first:border-t-0">
                     <Link href={`/topics/${t.slug}`} className="group grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
                       <span>
                         <ViewTransition name={`title-${t.slug}`} share="title-morph" default="none">

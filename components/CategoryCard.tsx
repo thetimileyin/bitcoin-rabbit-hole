@@ -31,7 +31,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
 
   return (
     <article
-      className="cat-card group/card relative flex h-full flex-col border border-rule bg-paper p-5 md:p-6"
+      className="cat-card group/card relative flex h-full flex-col border-[0.5px] border-rule bg-paper p-5 md:p-6"
       onPointerLeave={() => setActive(null)}
     >
       {/* Top row: symbol and count on the left, the category's own mini map on the right. */}
@@ -102,7 +102,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
                 onPointerEnter={() => setActive(t.slug)}
                 onFocus={() => setActive(t.slug)}
                 onBlur={() => setActive(null)}
-                className="group/row flex items-baseline justify-between gap-3 border-t border-rule py-2.5 text-[14px] leading-snug transition-colors hover:text-accent focus-visible:text-accent"
+                className="group/row flex items-baseline justify-between gap-3 border-t-[0.5px] border-rule py-2.5 text-[14px] leading-snug transition-colors hover:text-accent focus-visible:text-accent"
               >
                 <span>{t.title}</span>
                 <IconArrowRight className="text-ink-3 transition-transform duration-200 group-hover/row:translate-x-1 group-hover/row:text-accent" />

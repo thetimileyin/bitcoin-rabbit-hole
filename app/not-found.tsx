@@ -12,7 +12,7 @@ export default function NotFound() {
         The page you were looking for doesn't exist, or it has moved. Try the index, or let chance decide.
       </p>
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/topics" className="press border border-ink px-5 py-3 bloom">
+        <Link href="/topics" className="press border-[0.5px] border-rule px-5 py-3 bloom">
           Browse all topics
         </Link>
         <Link href="/random" className="press group bg-ink px-5 py-3 text-paper bloom">

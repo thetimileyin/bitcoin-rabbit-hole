@@ -18,9 +18,9 @@ export function ConnectionsList({
       {groups.map(([label, conns]) => (
         <div key={label}>
           <h3 className="meta text-ink-3">{label}</h3>
-          <ul className="mt-2 border-t border-rule">
+          <ul className="mt-2 border-t-[0.5px] border-rule">
             {conns.map((c) => (
-              <li key={c.topic.slug} className="border-b border-rule">
+              <li key={c.topic.slug} className="border-b-[0.5px] border-rule">
                 <Link
                   href={`/topics/${c.topic.slug}`}
                   className="group flex min-h-11 items-start justify-between gap-3 py-2.5"
@@ -47,9 +47,9 @@ export function ConnectionsList({
 /** The "where next" section at the end of a topic. */
 export function FallFurther({ suggestions }: { suggestions: Connection[] }) {
   return (
-    <ol className="border-t border-ink">
+    <ol className="border-t-[0.5px] border-rule">
       {suggestions.map((s) => (
-        <li key={s.topic.slug} className="border-b border-ink">
+        <li key={s.topic.slug} className="border-b-[0.5px] border-rule">
           <Link
             href={`/topics/${s.topic.slug}`}
             className="group grid gap-2 py-6 transition-colors md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"

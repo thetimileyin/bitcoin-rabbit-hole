@@ -88,7 +88,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 <p className="settle-2 mt-8 max-w-[44ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
                   <RichText text={topic.introduction} />
                 </p>
-                <dl className="settle-3 mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-rule pt-4">
+                <dl className="settle-3 mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t-[0.5px] border-rule pt-4">
                   <Meta label="Reading" value={`${minutes} min`} />
                   <Meta label="Level" value={topic.difficultyLevel} />
                   <Meta label="Sources" value={String(topic.sources.length)} />
@@ -169,7 +169,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 Fall further
               </h2>
               <div className="flex flex-wrap gap-2">
-                <Link href={`/map?focus=${slug}`} className="press group border border-ink px-4 py-3 text-[15px] bloom">
+                <Link href={`/map?focus=${slug}`} className="press group border-[0.5px] border-rule px-4 py-3 text-[15px] bloom">
                   Explore on the map <IconArrowUpRight className="arrow" />
                 </Link>
                 <Link href="/random" className="press group bg-ink px-4 py-3 text-[15px] text-paper bloom">
