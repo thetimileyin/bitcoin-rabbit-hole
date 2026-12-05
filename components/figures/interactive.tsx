@@ -73,7 +73,7 @@ export function Sha256Live() {
         onChange={(e) => setText(e.target.value)}
         spellCheck={false}
         autoComplete="off"
-        className="mt-2 w-full border-[0.5px] border-ink bg-paper px-4 py-3 font-mono text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-2 w-full border-[0.5px] border-rule bg-paper px-4 py-3 font-mono text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       <div className="mt-6 flex items-baseline justify-between">
         <span className="meta text-ink-3">SHA-256{double ? "d" : ""} output · 256 bits</span>
@@ -174,7 +174,7 @@ export function PowMiner() {
               setData(e.target.value);
               if (state !== "idle") reset();
             }}
-            className="mt-2 h-[50px] w-full border-[0.5px] border-ink bg-paper px-4 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-2 h-[50px] w-full border-[0.5px] border-rule bg-paper px-4 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
         </div>
         <div>
@@ -191,7 +191,7 @@ export function PowMiner() {
                   setZeros(z);
                   if (state !== "idle") reset();
                 }}
-                className={`press h-[48px] w-12 font-mono text-[15px] transition-colors disabled:opacity-60 [&:not(:first-child)]:border-l [&:not(:first-child)]:border-ink ${
+                className={`press h-[48px] w-12 font-mono text-[15px] transition-colors disabled:opacity-60 [&:not(:first-child)]:border-l-[0.5px] [&:not(:first-child)]:border-rule ${
                   zeros === z ? "bg-accent text-on-accent" : "bg-paper hover:bg-paper-3"
                 }`}
               >

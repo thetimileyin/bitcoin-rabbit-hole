@@ -140,7 +140,7 @@ export default function Home() {
           {/* Feature: the genesis block as an artefact. The inset ring keeps its edge visible on a dark page. */}
           <Link
             href={`/topics/${genesis.slug}`}
-            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#161513] p-6 text-[#f2f0ea] ring-[0.5px] ring-inset ring-[#b3b3b3] md:p-10 lg:col-span-7 lg:row-span-2"
+            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#161513] p-6 text-[#f2f0ea] ring-[0.5px] ring-inset ring-[#424242] md:p-10 lg:col-span-7 lg:row-span-2"
           >
             <span className="meta relative text-[#f2f0ea]/60">History · {readingTime(genesis)} min</span>
             {/* Decorative: the genesis headline's raw bytes, drawn as SVG so it stays out of the reading order. */}

@@ -36,7 +36,7 @@
     --ink: #ece9e1;
     --ink-2: #c3beb2;
     --ink-3: #9d988c;
-    --rule: #b3b3b3;
+    --rule: #424242; /* same contrast to the dark paper as #b3b3b3 has to the light paper */
     --rule-strong: #ece9e1;
     --accent: #ff7240;
     --accent-soft: #3a1f14;
@@ -336,7 +336,7 @@ a {
   --ink: #f2f0ea;
   --ink-2: #cfcabd;
   --ink-3: #a7a296;
-  --rule: #b3b3b3;
+  --rule: #424242; /* same contrast to the dark paper as #b3b3b3 has to the light paper */
   --paper: #161513;
   --paper-2: #201f1b;
   --accent: #ff8a5c;
