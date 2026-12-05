@@ -203,14 +203,36 @@ export default function Home() {
             <span className="text-ink-3"> You leave knowing ten things you didn't know you wanted to know.</span>
           </>
         }
+        aside={
+          <div className="w-full max-w-[26rem] lg:w-[20rem] xl:w-[24rem]">
+            <p className="text-pretty text-[16px] leading-relaxed text-ink-2">
+              One real path through the collection: from a pizza order in 2010 to the puzzle that secures the whole network.
+            </p>
+            <dl className="mt-6 grid grid-cols-3 border-t-[0.5px] border-rule pt-4">
+              {[
+                ["Steps", String(steps.length)],
+                ["Reading", `${steps.reduce((m, s) => m + readingTime(s.topic), 0)} min`],
+                ["Categories", String(new Set(steps.map((s) => s.topic.category)).size)],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="meta text-ink-3">{k}</dt>
+                  <dd className="mt-1 text-[1.5rem] font-semibold tracking-[-0.02em]">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link
+              href={`/topics/${steps[0].topic.slug}`}
+              className="press group mt-6 inline-flex items-center gap-3 bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom"
+            >
+              Start the path <IconArrowRight className="arrow" />
+            </Link>
+          </div>
+        }
       >
         <div>
           <div>
-            <p className="max-w-[52ch] text-[16px] leading-relaxed text-ink-2">
-              Here is one real path through the collection: from a pizza order in 2010 to the puzzle that secures the whole network, in seven steps.
-            </p>
             {/* A staircase: each step falls a little further in. */}
-            <ol className="mt-10">
+            <ol>
               {steps.map((s, i) => (
                 <li key={s.topic.slug} className="step-indent" style={{ ["--i" as string]: i }}>
                   {s.via && (

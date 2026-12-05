@@ -23,7 +23,7 @@ export function Section({
   return (
     <section aria-labelledby={id} className="mx-auto mt-24 max-w-[1400px] px-4 md:mt-32 md:px-8">
       <header className="border-t-[0.5px] border-rule pt-5">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 lg:flex-nowrap">
           <div className="min-w-0">
             <p className="kicker text-accent">{label}</p>
             {title && (
@@ -32,7 +32,7 @@ export function Section({
               </h2>
             )}
           </div>
-          {aside}
+          {aside && <div className="min-w-0 lg:shrink-0">{aside}</div>}
         </div>
       </header>
       {children && <div className="mt-10 md:mt-12">{children}</div>}
