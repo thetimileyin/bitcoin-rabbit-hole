@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
 import { Section } from "@/components/Section";
 import { getEdges, getPublishedTopics, getQuiz } from "@/lib/content";
-import { formatReviewDate, issueUrl, LAUNCH_REVIEW, REPO_URL, type IssueTemplate } from "@/lib/site";
+import { formatReviewDate, formatShortDate, issueUrl, LAUNCH_REVIEW, REPO_URL, type IssueTemplate } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contribute",
@@ -32,12 +32,12 @@ export default function ContributePage() {
   const latest = topics.map((t) => t.lastReviewed ?? LAUNCH_REVIEW).sort().at(-1) ?? LAUNCH_REVIEW;
   const credits = topics.flatMap((t) => (t.contributors ?? []).map((c) => ({ ...c, topic: t })));
 
-  const stats = [
+  const stats: { k: string; v: string; full?: string; iso?: string }[] = [
     { k: "Topics", v: String(topics.length) },
     { k: "Connections", v: String(getEdges().length) },
     { k: "Distinct sources", v: String(sources) },
     { k: "Quiz questions", v: String(questions) },
-    { k: "Last reviewed", v: formatReviewDate(latest) },
+    { k: "Last reviewed", v: formatShortDate(latest), full: formatReviewDate(latest), iso: latest },
   ];
 
   return (
@@ -57,7 +57,15 @@ export default function ContributePage() {
           {stats.map((s) => (
             <div key={s.k} className="bg-paper px-4 py-4 last:col-span-2 md:px-5 md:last:col-span-1">
               <dt className="meta text-ink-3">{s.k}</dt>
-              <dd className="mt-1 text-[1.5rem] font-semibold tracking-[-0.02em] md:text-[1.75rem]">{s.v}</dd>
+              <dd className="mt-1 whitespace-nowrap text-[1.5rem] font-semibold tracking-[-0.02em] tabular-nums md:text-[1.75rem]">
+                {s.iso ? (
+                  <time dateTime={s.iso} title={s.full}>
+                    {s.v}
+                  </time>
+                ) : (
+                  s.v
+                )}
+              </dd>
             </div>
           ))}
         </dl>
