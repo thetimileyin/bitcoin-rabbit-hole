@@ -47,27 +47,28 @@ export function SatsScale() {
     { btc: "0.0000001", sats: "10", note: "" },
     { btc: "0.00000001", sats: "1", note: "one satoshi: the smallest on-chain unit" },
   ];
+  // Three columns: amount in BTC | bar (flexible) | amount in sats (right-aligned).
+  // The bar lives in its own track, so it can never push the number out of the frame.
+  const cols = "grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto] sm:gap-x-5";
   return (
     <div>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 border-b-[0.5px] border-rule pb-2">
+      <div className={`${cols} border-b-[0.5px] border-rule pb-2`}>
         <Tag>BTC</Tag>
-        <Tag>Satoshis</Tag>
+        <span aria-hidden="true" />
+        <span className="text-right"><Tag>Satoshis</Tag></span>
       </div>
       <ol>
         {rows.map((r, i) => (
-          <li key={r.btc} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-4 py-1.5">
-            <span className="font-mono text-[13px] sm:text-[15px]">{r.btc}</span>
-            <span className="flex min-w-0 items-center gap-3">
+          <li key={r.btc} className={`${cols} py-1.5`}>
+            <span className="min-w-0 truncate font-mono text-[13px] sm:text-[15px]">{r.btc}</span>
+            <span className="min-w-0" aria-hidden="true">
               <span
-                aria-hidden="true"
-                className={`h-2 shrink-0 ${i === rows.length - 1 ? "bg-accent" : "bg-ink"}`}
+                className={`block h-2 ${i === rows.length - 1 ? "bg-accent" : "bg-ink"}`}
                 style={{ width: `${Math.max(2, (8 - i) * 12.5)}%` }}
               />
-              <span className="font-mono text-[13px] tabular-nums sm:text-[15px]">{r.sats}</span>
             </span>
-            {r.note && (
-              <span className="col-start-2 text-[12px] text-ink-3">{r.note}</span>
-            )}
+            <span className="text-right font-mono text-[13px] tabular-nums sm:text-[15px]">{r.sats}</span>
+            {r.note && <span className="col-span-2 col-start-2 text-[12px] text-ink-3">{r.note}</span>}
           </li>
         ))}
       </ol>

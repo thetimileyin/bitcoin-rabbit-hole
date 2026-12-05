@@ -18,7 +18,7 @@ export function TopicConstellation({ topic, connections }: { topic: Topic; conne
 
   return (
     <figure className="constellation">
-      <svg viewBox="-205 -165 410 330" className="h-auto w-full" role="group" aria-label={`${topic.shortTitle} and its ${n} connections`}>
+      <svg viewBox="-218 -165 436 330" className="h-auto w-full" role="group" aria-label={`${topic.shortTitle} and its ${n} connections`}>
         <defs>
           <marker id="tc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 Z" fill="var(--ink)" />

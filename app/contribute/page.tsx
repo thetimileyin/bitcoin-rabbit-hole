@@ -53,9 +53,9 @@ export default function ContributePage() {
         </header>
 
         {/* Transparency strip: what is here, and how fresh it is. */}
-        <dl className="settle-3 mt-14 grid grid-cols-2 gap-[0.5px] border-[0.5px] border-rule bg-rule md:grid-cols-5">
+        <dl className="settle-3 mt-14 grid grid-cols-2 gap-[0.5px] border-[0.5px] border-rule bg-rule lg:grid-cols-5">
           {stats.map((s) => (
-            <div key={s.k} className="bg-paper px-4 py-4 last:col-span-2 md:px-5 md:last:col-span-1">
+            <div key={s.k} className="bg-paper px-4 py-4 last:col-span-2 md:px-5 lg:last:col-span-1">
               <dt className="meta text-ink-3">{s.k}</dt>
               <dd className="mt-1 whitespace-nowrap text-[1.5rem] font-semibold tracking-[-0.02em] tabular-nums md:text-[1.75rem]">
                 {s.iso ? (

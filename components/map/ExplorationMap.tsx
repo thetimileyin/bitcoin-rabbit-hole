@@ -83,7 +83,7 @@ export function ExplorationMap(props: Props) {
 
   return (
     <>
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         <DesktopMap
           {...props}
           byslug={byslug}
@@ -98,7 +98,7 @@ export function ExplorationMap(props: Props) {
           goBack={goBack}
         />
       </div>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileExplorer
           nodes={nodes}
           edges={edges}
@@ -148,7 +148,7 @@ function DesktopMap({
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const [size, setSize] = useState({ w: 1000, h: 700 });
+  const [size, setSize] = useState({ w: 0, h: 0 });
   const [hover, setHover] = useState<string | null>(null);
   const [kbNode, setKbNode] = useState<string | null>(null);
 
@@ -169,11 +169,13 @@ function DesktopMap({
   const fitView = useCallback(
     (placed: Map<string, { x: number; y: number }>): View => {
       const b = bounds(placed.values());
-      const padX = 220; // room for labels
-      const padY = 120;
-      const bw = b.maxX - b.minX + padX * 2;
-      const bh = b.maxY - b.minY + padY * 2;
-      const k = Math.min(size.w / bw, size.h / bh, 1.35);
+      // Labels keep a constant on-screen size whatever the zoom, so reserve room for them
+      // in screen pixels (not graph units); otherwise edge labels get cut off on narrow canvases.
+      const padX = 150;
+      const padY = 70;
+      const bw = Math.max(1, b.maxX - b.minX);
+      const bh = Math.max(1, b.maxY - b.minY);
+      const k = Math.max(0.25, Math.min((size.w - padX * 2) / bw, (size.h - padY * 2) / bh, 1.35));
       return { x: -((b.minX + b.maxX) / 2) * k, y: -((b.minY + b.maxY) / 2) * k, k };
     },
     [size],
@@ -218,6 +220,7 @@ function DesktopMap({
   // Re-layout whenever the target layout changes.
   const prevFocus = useRef(focus);
   useEffect(() => {
+    if (!size.w) return; // wait for the canvas to be measured; the first fit happens below
     const spawn = posRef.current.get(prevFocus.current) ?? posRef.current.get(focus);
     prevFocus.current = focus;
     animateTo(targets, fitView(targets), spawn ? { x: spawn.x, y: spawn.y } : undefined);
@@ -235,8 +238,9 @@ function DesktopMap({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  // Refit on resize.
+  // First placement (instant, once measured) and refit on resize.
   useEffect(() => {
+    if (!size.w) return;
     animateTo(targets, fitView(targets));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size.w, size.h]);
@@ -749,7 +753,7 @@ function MobileExplorer({
   };
 
   return (
-    <div ref={topRef} className="px-4 pb-10 pt-6">
+    <div ref={topRef} className="mx-auto max-w-2xl px-4 pb-10 pt-6 md:px-8">
       <div className="flex min-h-9 flex-wrap gap-2">
         {history.length > 0 && (
           <button type="button" onClick={goBack} className="press border-[0.5px] border-rule px-3 py-2 text-[13px]">
@@ -763,7 +767,7 @@ function MobileExplorer({
         )}
       </div>
 
-      <svg viewBox="-195 -150 390 300" className="mt-4 h-auto w-full" aria-hidden="true">
+      <svg viewBox="-195 -150 390 300" className="mx-auto mt-4 h-auto w-full max-w-md" aria-hidden="true">
         <circle r={R} fill="none" stroke="var(--rule)" strokeDasharray="3 6" />
         {nbs.map((n, i) => {
           const a = -Math.PI / 2 + (i / nbs.length) * Math.PI * 2;
