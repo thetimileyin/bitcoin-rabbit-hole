@@ -6,7 +6,7 @@ Written before implementation. It records what the research showed and why the p
 
 | Pattern | Seen in | What we take | What we leave |
 |---|---|---|---|
-| Headline → standfirst → one metadata line, narrow reading column | [NYT](https://mobbin.com/screens/e3d0c4c8-4c37-4284-830a-7b0bf238101d), [Quartz](https://mobbin.com/screens/fdd601ef-f35f-4a45-86d4-32db931fb444) | Topic header order. Reading time in metadata, never in a badge. | Share/bookmark toolbars (no accounts, no social). |
+| Headline → standfirst → one metadata line, narrow reading column | [NYT](https://mobbin.com/screens/e3d0c4c8-4c37-4284-830a-7b0bf238101d), [Quartz](https://mobbin.com/screens/fdd601ef-f35f-4a45-86d4-32db931fb444) | Topic header order. Reading time in metadata, never in a badge. | Share and bookmark toolbars. |
 | Small uppercase label above the title | [Substack](https://mobbin.com/screens/748e369a-1f0e-444f-a010-dd66dafd23bb) | Category label above each topic title, as a link back to its category. | Using a label above every section. |
 | Related reading in a side column | [GetYourGuide](https://mobbin.com/screens/7771ec75-2458-4381-9cbe-f0cb87d4b027) | A sticky "Connected to" rail on desktop, grouped by relationship type. | Thumbnails on every related item. |
 | Categories written as one run-on sentence | [ZARA](https://mobbin.com/screens/1a889d4d-b96d-4f5a-a3f7-9f359617acc1) | Homepage categories as one sentence: "Fall into Mining, Money, Privacy…". Hovering one word fades the others. | Fashion photography. |
@@ -35,7 +35,7 @@ Written before implementation. It records what the research showed and why the p
 **Exploration model.**
 - *Relationships are data*, kept in one file (`content/relationships.ts`). Topic pages, the map and "fall further" suggestions all read from it, so the map can never disagree with the pages.
 - Each edge has a type (Built on, Leads to, Explains, Related to, Contrasts with, Historical predecessor of) and a one-line note saying *why* the two topics are connected.
-- **Your trail** is a local, session-only record of the topics you've visited (localStorage, no account). It appears as a breadcrumb on topic pages and as highlighted nodes on the map, and random discovery uses it to avoid repeats.
+- **Your trail** is a local, session-only record of the topics you've visited (sessionStorage). It appears as a breadcrumb on topic pages and as highlighted nodes on the map, and random discovery uses it to avoid repeats.
 
 **Content model.** Typed TypeScript objects (`content/topics/*.ts`). Each body is a list of blocks (paragraph, heading, list, quote, comparison, timeline, figure), so each topic can have its own shape. Inline cross-links use `[[slug|label]]`. A validation script fails the build on missing slugs, orphan topics, missing sources or self-links.
 

@@ -696,7 +696,6 @@ function TrailList({ byslug, onPick }: { byslug: Map<string, GraphNode>; onPick:
   return (
     <div className="mt-10">
       <h2 className="text-[15px] font-semibold">Your trail</h2>
-      <p className="mt-1 text-[13px] text-ink-3">Topics you have read in this session.</p>
       <ol className="mt-3 flex flex-wrap gap-1.5">
         {trail.map((s) => (
           <li key={s}>

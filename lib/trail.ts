@@ -2,7 +2,7 @@
 
 /**
  * "Your trail": the topics visited in this browser session.
- * Stored in sessionStorage only. Nothing leaves the device, and it clears when the tab closes.
+ * Stored in sessionStorage; it clears when the tab closes.
  */
 import { useSyncExternalStore } from "react";
 

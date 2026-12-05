@@ -1,6 +1,7 @@
 "use client";
 
-import { IconArrowDown, IconArrowRight, IconCheck, IconClose } from "@/components/icons";
+import Link from "next/link";
+import { IconArrowRight, IconCheck, IconClose } from "@/components/icons";
 
 import { useMemo, useRef, useState, useEffect } from "react";
 import type { QuizQuestion } from "@/content/types";
@@ -32,9 +33,18 @@ const LETTERS = ["A", "B", "C", "D"];
 
 /**
  * "Check what stuck": three questions, one at a time. Each answer is marked right
- * or wrong immediately, with a short explanation. Nothing is saved or scored anywhere.
+ * or wrong immediately, with a short explanation.
  */
-export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQuestion[] }) {
+export function TopicQuiz({
+  slug,
+  questions,
+  nextTopic,
+}: {
+  slug: string;
+  questions: QuizQuestion[];
+  /** The topic "Fall further" leads to once the quiz is done. */
+  nextTopic?: { slug: string; title: string };
+}) {
   const items = useMemo(() => questions.map((q, i) => ({ ...q, ...shuffled(q, `${slug}:${i}`) })), [questions, slug]);
   const [step, setStep] = useState(0);
   const [picks, setPicks] = useState<(number | null)[]>(() => questions.map(() => null));
@@ -71,7 +81,7 @@ export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQu
         <h2 id="check" className="display text-[clamp(1.75rem,3.4vw,2.5rem)]">
           Check what stuck
         </h2>
-        <p className="meta text-ink-3">{items.length} questions · nothing is saved</p>
+        <p className="meta text-ink-3">{items.length} questions</p>
       </div>
 
       <div className="quiz-card mt-6 border-[0.5px] border-rule bg-paper p-5 md:p-8">
@@ -182,9 +192,15 @@ export function TopicQuiz({ slug, questions }: { slug: string; questions: QuizQu
                   : "This one rewards another read. Every answer is on this page."}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href="#next" className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
-                Fall further <IconArrowDown className="arrow" />
-              </a>
+              {nextTopic && (
+                <Link
+                  href={`/topics/${nextTopic.slug}`}
+                  aria-label={`Fall further: ${nextTopic.title}`}
+                  className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom"
+                >
+                  Fall further <IconArrowRight className="arrow" />
+                </Link>
+              )}
               <button type="button" onClick={restart} className="press border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
                 Try again
               </button>

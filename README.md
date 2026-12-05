@@ -59,7 +59,7 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
 - **Content is separate from UI.** Components read it through `lib/content.ts`, which validates it when the module loads, so a broken relationship fails `next build`.
 - **One relationship list** drives topic pages, "fall further" suggestions and the map, so they can't disagree.
 - **The map is custom SVG** (`components/map/`). It uses deterministic layouts (`lib/graph-layout.ts`), not a physics engine or a graph library.
-- **"Your trail"** is stored in `sessionStorage` only (`lib/trail.ts`). Nothing leaves the device.
+- **"Your trail"** is stored in `sessionStorage` (`lib/trail.ts`).
 - **Figures** in `components/figures/` are built from real rules or data:
   - the supply curve is computed from the issuance schedule;
   - the genesis bytes are the actual coinbase message;

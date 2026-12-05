@@ -146,7 +146,11 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 )}
               </aside>
 
-              <TopicQuiz slug={slug} questions={getQuiz(slug)} />
+              <TopicQuiz
+                slug={slug}
+                questions={getQuiz(slug)}
+                nextTopic={next[0] && { slug: next[0].topic.slug, title: next[0].topic.title }}
+              />
             </div>
 
             <aside aria-labelledby="conn" className="lg:col-span-3 lg:col-start-10">
@@ -183,8 +187,8 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           </section>
 
           {/* ------------------------- Sources and contributions ------------------------- */}
-          <div className="mt-24 grid gap-10 lg:grid-cols-12">
-            <section aria-labelledby="sources" className="lg:col-span-7 lg:col-start-2">
+          <div className="mt-24 grid gap-12 lg:grid-cols-12 lg:gap-y-16">
+            <section aria-labelledby="sources" className="lg:col-span-10 lg:col-start-2">
               <h2 id="sources" className="meta text-ink-3">Sources</h2>
               <ol className="mt-4 space-y-3">
                 {topic.sources.map((s, i) => (
@@ -200,7 +204,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 ))}
               </ol>
             </section>
-            <div className="lg:col-span-3 lg:col-start-10">
+            <div className="lg:col-span-10 lg:col-start-2">
               <ImprovePage topic={topic} />
             </div>
           </div>
