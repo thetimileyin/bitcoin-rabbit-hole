@@ -1,9 +1,14 @@
+import { IconArrowDownRight, IconArrowRight, IconArrowUpRight } from "@/components/icons";
 import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
-import { Fragment, ViewTransition, type ReactNode } from "react";
+import { ViewTransition } from "react";
+import { Section } from "@/components/Section";
 import { MapPreview } from "@/components/map/MapPreview";
+import { CategoryExplorer, type CategoryData } from "@/components/CategoryExplorer";
+import type { CategoryId } from "@/content/types";
 import {
   getCategories,
+  getCategory,
   getEdges,
   getGraph,
   getTopic,
@@ -36,6 +41,31 @@ function trailSteps() {
   });
 }
 
+/** Card data for one category: its topics, the links between them, and how many links leave it. */
+function categoryCard(id: CategoryId, edges: { from: string; to: string }[]): CategoryData {
+  const cat = getCategory(id);
+  const topics = getTopicsByCategory(id);
+  const index = new Map(topics.map((t, i) => [t.slug, i]));
+  const links: [number, number][] = [];
+  const external = new Map<string, number>();
+  for (const e of edges) {
+    const a = index.get(e.from);
+    const b = index.get(e.to);
+    if (a !== undefined && b !== undefined) links.push([a, b]);
+    else if (a !== undefined) external.set(e.from, (external.get(e.from) ?? 0) + 1);
+    else if (b !== undefined) external.set(e.to, (external.get(e.to) ?? 0) + 1);
+  }
+  return {
+    id,
+    name: cat.name,
+    phrase: cat.phrase,
+    glyph: cat.glyph,
+    description: cat.description,
+    topics: topics.map((t) => ({ slug: t.slug, title: t.title, external: external.get(t.slug) ?? 0 })),
+    links,
+  };
+}
+
 export default function Home() {
   const categories = getCategories();
   const { nodes, edges } = getGraph();
@@ -57,11 +87,11 @@ export default function Home() {
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
           <div className="settle-3 mt-10 flex flex-wrap gap-3">
-            <Link href="/random" className="press group flex items-center gap-3 bg-ink px-6 py-4 text-[16px] font-medium text-paper hover:bg-accent hover:text-on-accent">
-              Take me somewhere <span aria-hidden="true" className="arrow">↘</span>
+            <Link href="/random" className="press group flex items-center gap-3 bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
+              Take me somewhere <IconArrowDownRight className="arrow" />
             </Link>
-            <Link href="/map" className="press group flex items-center gap-3 border border-ink px-6 py-4 text-[16px] hover:bg-paper-3">
-              Open the map <span aria-hidden="true" className="arrow">↗</span>
+            <Link href="/map" className="press group flex items-center gap-3 border border-ink px-6 py-4 text-[16px] bloom">
+              Open the map <IconArrowUpRight className="arrow" />
             </Link>
           </div>
         </div>
@@ -75,53 +105,13 @@ export default function Home() {
       <Section
         id="ways"
         label="Ways in"
-        title={
-          <span className="fall-sentence">
-            <span className="text-ink-3">Fall into </span>
-            {categories.map((c, i) => (
-              <Fragment key={c.id}>
-                <a href={`#cat-${c.id}`} className="text-ink transition-colors duration-200 hover:text-accent focus-visible:text-accent">
-                  {c.phrase}
-                </a>
-                <span className="text-ink-3">
-                  {i < categories.length - 2 ? ", " : i === categories.length - 2 ? " or " : "."}
-                </span>
-              </Fragment>
-            ))}
-          </span>
-        }
         aside={
           <Link href="/topics" className="group whitespace-nowrap text-[15px] hover:text-accent">
-            The full index <span aria-hidden="true" className="arrow">→</span>
+            The full index <IconArrowRight className="arrow" />
           </Link>
         }
       >
-        <div className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c, i) => {
-            const topics = getTopicsByCategory(c.id);
-            return (
-              <div key={c.id} id={`cat-${c.id}`} className={`flex scroll-mt-28 flex-col bg-paper p-5 md:p-6 ${i === 0 ? "sm:col-span-2" : ""}`}>
-                <div className="flex items-baseline justify-between">
-                  <Link href={`/topics#${c.id}`} className={`font-semibold tracking-[-0.02em] hover:text-accent ${i === 0 ? "text-[2rem] md:text-[2.5rem]" : "text-[1.375rem]"}`}>
-                    {c.name}
-                  </Link>
-                  <span aria-hidden="true" className="font-mono text-ink-3">{c.glyph}</span>
-                </div>
-                <p className={`mt-2 text-ink-2 ${i === 0 ? "max-w-[40ch] text-[16px]" : "text-[14px]"}`}>{c.description}</p>
-                <ul className="mt-auto pt-6">
-                  {topics.map((t) => (
-                    <li key={t.slug}>
-                      <Link href={`/topics/${t.slug}`} className="group flex items-baseline justify-between gap-3 border-t border-rule py-2 text-[14px] hover:text-accent">
-                        <span>{t.title}</span>
-                        <span aria-hidden="true" className="arrow text-ink-3">→</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
+        <CategoryExplorer id="ways" categories={categories.map((c) => categoryCard(c.id, edges))} />
       </Section>
 
       {/* ========================= Featured discoveries ========================= */}
@@ -147,7 +137,7 @@ export default function Home() {
                 What was hidden in Bitcoin's first block?
               </span>
               <span className="mt-6 flex items-center gap-2 text-[15px] text-[#f2f0ea]/80">
-                {genesis.title} <span aria-hidden="true" className="arrow">→</span>
+                {genesis.title} <IconArrowRight className="arrow" />
               </span>
             </span>
           </Link>
@@ -163,7 +153,7 @@ export default function Home() {
                 Mine a block in your browser.
               </span>
               <span className="mt-3 flex items-center gap-2 text-[15px] text-ink-2">
-                {pow.title} <span aria-hidden="true" className="arrow">→</span>
+                {pow.title} <IconArrowRight className="arrow" />
               </span>
             </span>
           </Link>
@@ -176,7 +166,7 @@ export default function Home() {
                 Every payment is public. So why do people call it anonymous?
               </span>
               <span className="mt-3 flex items-center gap-2 text-[15px]">
-                {anon.title} <span aria-hidden="true" className="arrow">→</span>
+                {anon.title} <IconArrowRight className="arrow" />
               </span>
             </span>
           </Link>
@@ -194,8 +184,8 @@ export default function Home() {
           </>
         }
       >
-        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-9 lg:col-start-4">
+        <div>
+          <div>
             <p className="max-w-[52ch] text-[16px] leading-relaxed text-ink-2">
               Here is one real path through the collection: from a pizza order in 2010 to the puzzle that secures the whole network, in seven steps.
             </p>
@@ -216,7 +206,7 @@ export default function Home() {
                         {s.topic.title}
                       </span>
                     </ViewTransition>
-                    <span aria-hidden="true" className="arrow ml-auto hidden text-xl text-ink-3 group-hover:text-accent sm:inline">→</span>
+                    <IconArrowRight className="arrow ml-auto hidden text-xl text-ink-3 group-hover:text-accent sm:inline" />
                   </Link>
                 </li>
               ))}
@@ -231,45 +221,11 @@ export default function Home() {
         label="Anywhere"
         title="Not sure where to begin? Let chance decide."
         aside={
-          <Link href="/random" className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper hover:bg-accent hover:text-on-accent">
-            Take me somewhere <span aria-hidden="true" className="arrow">↘</span>
+          <Link href="/random" className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
+            Take me somewhere <IconArrowDownRight className="arrow" />
           </Link>
         }
       />
     </PageFall>
-  );
-}
-
-/**
- * The one scaffold every homepage section uses, so the page reads as a system:
- * a hairline rule, a small label in the left column, the heading on the right
- * (with an optional action beside it), then the content below.
- */
-function Section({
-  id,
-  label,
-  title,
-  aside,
-  children,
-}: {
-  id: string;
-  label: string;
-  title: ReactNode;
-  aside?: ReactNode;
-  children?: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="mx-auto mt-24 max-w-[1400px] px-4 md:mt-32 md:px-8">
-      <header className="grid gap-4 border-t border-ink pt-5 lg:grid-cols-12 lg:gap-8">
-        <p className="meta text-ink-3 lg:col-span-3 lg:pt-3">{label}</p>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 lg:col-span-9">
-          <h2 id={id} className="display max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02]">
-            {title}
-          </h2>
-          {aside}
-        </div>
-      </header>
-      {children && <div className="mt-10 md:mt-14">{children}</div>}
-    </section>
   );
 }

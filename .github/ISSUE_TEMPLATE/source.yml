@@ -1,0 +1,39 @@
+name: Suggest a source
+description: Recommend a better or additional reference for a topic.
+title: "Source: "
+labels: ["source", "needs review"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: The page's address or slug, for example `lightning-invoice`.
+      placeholder: lightning-invoice
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it support or add?
+      description: Which claim on the page does it back up, or what does it explain better than the current sources?
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Optional. Leave blank to stay anonymous.
+  - type: checkboxes
+    id: pledge
+    attributes:
+      label: Curated, not generated
+      options:
+        - label: I have read the source myself.
+          required: true

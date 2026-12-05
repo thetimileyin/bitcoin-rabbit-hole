@@ -197,6 +197,40 @@ a {
   transform: translateY(1px) scale(0.985);
 }
 
+/* Blossom: on hover or keyboard focus, orange blooms out from where the
+   pointer entered (the centre, for keyboard) and retracts toward where it left.
+   --bx/--by are set by <BloomPointer/>; the circle is sized to cover the button
+   from any corner. Text and border follow the fill. */
+.bloom {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 320ms var(--ease-out), border-color 320ms var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.bloom::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  width: calc(250% + 6rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 560ms var(--ease-out);
+  pointer-events: none;
+}
+.bloom:hover::before,
+.bloom:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+.bloom:disabled::before,
+.bloom[aria-disabled="true"]::before {
+  display: none;
+}
+
 /* Page enter: content settles into place. */
 @keyframes settle {
   from {
@@ -330,8 +364,11 @@ a {
   pointer-events: none;
   background-image: radial-gradient(color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 1.2px);
   background-size: 9px 9px;
-  mask-image: linear-gradient(to left, black 0%, transparent 55%);
-  -webkit-mask-image: linear-gradient(to left, black 0%, transparent 55%);
+  /* Fade toward the title and toward the bottom, so the field never ends in a hard edge. */
+  mask-image: linear-gradient(to left, black 0%, transparent 55%), linear-gradient(to bottom, black 40%, transparent 92%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to left, black 0%, transparent 55%), linear-gradient(to bottom, black 40%, transparent 92%);
+  -webkit-mask-composite: source-in;
 }
 
 /* Payments: a single route line runs under the header. */
@@ -434,6 +471,24 @@ a {
   }
 }
 
+/* =====================================================================
+   "Ways in" explorer (homepage): the panel settles in on each switch,
+   and its topic rows follow one after another.
+   ===================================================================== */
+.explorer-panel {
+  animation: settle var(--dur-slow) var(--ease-out) both;
+}
+.explorer-row {
+  animation: settle var(--dur) var(--ease-out) both;
+  animation-delay: calc(60ms + var(--i) * 40ms);
+}
+
+/* Quiz: each new question and each explanation settles into place. */
+.quiz-step,
+.quiz-feedback {
+  animation: settle var(--dur-slow) var(--ease-out) both;
+}
+
 /* Homepage trail: each step indents further, like falling down stairs. */
 .step-indent {
   margin-left: calc(var(--i) * 0.75rem);
@@ -469,4 +524,12 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Bloom hover state lives outside the layers so it outranks text-colour utilities:
+   label and border always switch to the on-accent pair, keeping contrast in both themes. */
+.bloom:hover,
+.bloom:focus-visible {
+  color: var(--on-accent);
+  border-color: var(--accent);
 }

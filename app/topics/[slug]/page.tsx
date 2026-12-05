@@ -1,3 +1,4 @@
+import { IconArrowDownRight, IconArrowUpRight } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,10 +12,13 @@ import { TopicConstellation } from "@/components/TopicConstellation";
 import { TrailBreadcrumb, TrailRecorder } from "@/components/Trail";
 import { ConnectionsList, FallFurther } from "@/components/TopicParts";
 import { EdgeLegend } from "@/components/EdgeLegend";
+import { TopicQuiz } from "@/components/TopicQuiz";
+import { ImprovePage } from "@/components/ImprovePage";
 import {
   getCategory,
   getConnections,
   getPublishedTopics,
+  getQuiz,
   getTopic,
   readingTime,
   suggestNext,
@@ -60,13 +64,18 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         {/* ------------------------------- Header ------------------------------- */}
         <div className="cat-header" data-cat={topic.category}>
           <div className="relative mx-auto max-w-[1400px] px-4 pb-12 pt-6 md:px-8 md:pb-16">
-            <TrailBreadcrumb current={slug} titles={titles} />
+            {/* One row: where you came from, and (if relevant) that chance brought you here. */}
+            <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <div className="min-w-0 flex-1 basis-[18rem]">
+                <TrailBreadcrumb current={slug} titles={titles} />
+              </div>
+              <Suspense fallback={null}>
+                <RandomArrival />
+              </Suspense>
+            </div>
 
             <header className="grid gap-10 pt-10 md:pt-14 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <Suspense fallback={null}>
-                  <RandomArrival />
-                </Suspense>
                 <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
                   <span aria-hidden="true" className="font-mono">{category.glyph}</span>
                   {category.name}
@@ -132,10 +141,12 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                     rel="noreferrer"
                     className="meta relative mt-5 inline-block text-paper/70 underline decoration-paper/30 underline-offset-4 hover:text-paper"
                   >
-                    {topic.interestingFact.source.publisher} ↗
+                    {topic.interestingFact.source.publisher} <IconArrowUpRight />
                   </a>
                 )}
               </aside>
+
+              <TopicQuiz slug={slug} questions={getQuiz(slug)} />
             </div>
 
             <aside aria-labelledby="conn" className="lg:col-span-3 lg:col-start-10">
@@ -158,11 +169,11 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 Fall further
               </h2>
               <div className="flex flex-wrap gap-2">
-                <Link href={`/map?focus=${slug}`} className="press group border border-ink px-4 py-3 text-[15px] hover:bg-paper-3">
-                  Explore on the map <span aria-hidden="true" className="arrow">↗</span>
+                <Link href={`/map?focus=${slug}`} className="press group border border-ink px-4 py-3 text-[15px] bloom">
+                  Explore on the map <IconArrowUpRight className="arrow" />
                 </Link>
-                <Link href="/random" className="press group bg-ink px-4 py-3 text-[15px] text-paper hover:bg-accent hover:text-on-accent">
-                  Somewhere else entirely <span aria-hidden="true" className="arrow">↘</span>
+                <Link href="/random" className="press group bg-ink px-4 py-3 text-[15px] text-paper bloom">
+                  Somewhere else entirely <IconArrowDownRight className="arrow" />
                 </Link>
               </div>
             </div>
@@ -171,23 +182,28 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
             </div>
           </section>
 
-          {/* -------------------------------- Sources -------------------------------- */}
-          <section aria-labelledby="sources" className="mt-24 grid gap-6 lg:grid-cols-12">
-            <h2 id="sources" className="meta text-ink-3 lg:col-span-2">Sources</h2>
-            <ol className="space-y-3 lg:col-span-8">
-              {topic.sources.map((s, i) => (
-                <li key={s.url} className="grid grid-cols-[2rem_1fr] text-[14px] leading-snug">
-                  <span className="font-mono text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <a href={s.url} target="_blank" rel="noreferrer" className="topic-link">
-                      {s.title}
-                    </a>
-                    <span className="text-ink-3">, {s.publisher}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
+          {/* ------------------------- Sources and contributions ------------------------- */}
+          <div className="mt-24 grid gap-10 lg:grid-cols-12">
+            <section aria-labelledby="sources" className="lg:col-span-7 lg:col-start-2">
+              <h2 id="sources" className="meta text-ink-3">Sources</h2>
+              <ol className="mt-4 space-y-3">
+                {topic.sources.map((s, i) => (
+                  <li key={s.url} className="grid grid-cols-[2rem_1fr] text-[14px] leading-snug">
+                    <span className="font-mono text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      <a href={s.url} target="_blank" rel="noreferrer" className="topic-link">
+                        {s.title}
+                      </a>
+                      <span className="text-ink-3">, {s.publisher}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <div className="lg:col-span-3 lg:col-start-10">
+              <ImprovePage topic={topic} />
+            </div>
+          </div>
         </div>
       </article>
     </ViewTransition>

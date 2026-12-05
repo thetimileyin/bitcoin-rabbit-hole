@@ -1,0 +1,58 @@
+name: Suggest a topic
+description: A Bitcoin idea, person, technology or story the collection should cover.
+title: "Topic: "
+labels: ["new topic", "needs review"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Topic, as a question
+      description: Topics are written as questions, for example "What is a Mempool?"
+      placeholder: What is a Mempool?
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Bitcoin Basics
+        - Mining
+        - Money & Economics
+        - Technology
+        - Privacy
+        - Payments
+        - History
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would a curious reader want to know this?
+    validations:
+      required: true
+  - type: textarea
+    id: connects
+    attributes:
+      label: Which existing topics does it connect to?
+      description: Every topic needs at least three meaningful connections.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One per line. Primary sources are best.
+    validations:
+      required: true
+  - type: dropdown
+    id: write
+    attributes:
+      label: Would you like to draft it?
+      options:
+        - No, just suggesting
+        - Yes, I'd like to write a first draft
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Optional. Leave blank to stay anonymous.

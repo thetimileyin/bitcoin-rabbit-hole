@@ -1,4 +1,4 @@
-import type { Block, Category, Relationship, Topic } from "@/content/types";
+import type { Block, Category, QuizQuestion, Relationship, Topic } from "@/content/types";
 
 const LINK_RE = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
 
@@ -36,6 +36,7 @@ export function validateContent(
   topics: Topic[],
   relationships: Relationship[],
   categories: Category[],
+  quizzes: Record<string, QuizQuestion[]> = {},
 ): string[] {
   const problems: string[] = [];
   const slugs = new Set<string>();
@@ -54,6 +55,13 @@ export function validateContent(
     if (t.sources.length === 0) problems.push(`${t.slug}: has no sources`);
     for (const s of t.sources) {
       if (!/^https?:\/\//.test(s.url)) problems.push(`${t.slug}: invalid source URL ${s.url}`);
+    }
+
+    if (t.lastReviewed && !/^\d{4}-\d{2}-\d{2}$/.test(t.lastReviewed))
+      problems.push(`${t.slug}: lastReviewed must be YYYY-MM-DD`);
+    for (const c of t.contributors ?? []) {
+      if (!c.name.trim() || !c.contribution.trim()) problems.push(`${t.slug}: contributor needs a name and a contribution`);
+      if (c.url && !/^https:\/\//.test(c.url)) problems.push(`${t.slug}: contributor URL must use https`);
     }
 
     const texts = [
@@ -91,6 +99,27 @@ export function validateContent(
       (r) => (r.from === slug && published.has(r.to)) || (r.to === slug && published.has(r.from)),
     ).length;
     if (d < 3) problems.push(`${slug}: only ${d} connection(s); every topic needs at least 3`);
+  }
+
+  // Check-yourself questions: three per published topic, well-formed, house style, valid links.
+  for (const slug of Object.keys(quizzes)) {
+    if (!slugs.has(slug)) problems.push(`Quiz for unknown topic ${slug}`);
+  }
+  for (const slug of published) {
+    const qs = quizzes[slug] ?? [];
+    if (qs.length !== 3) problems.push(`${slug}: needs exactly 3 quiz questions (has ${qs.length})`);
+    qs.forEach((qq, i) => {
+      const where = `${slug} quiz ${i + 1}`;
+      if (qq.options.length < 3 || qq.options.length > 4) problems.push(`${where}: needs 3 or 4 options`);
+      if (new Set(qq.options).size !== qq.options.length) problems.push(`${where}: duplicate options`);
+      if (qq.answer < 0 || qq.answer >= qq.options.length) problems.push(`${where}: answer index out of range`);
+      for (const text of [qq.question, qq.explanation, ...qq.options]) {
+        if (/[—–]/.test(text)) problems.push(`${where}: contains an em/en dash`);
+        for (const m of text.matchAll(LINK_RE)) {
+          if (!published.has(m[1])) problems.push(`${where}: link to missing topic "${m[1]}"`);
+        }
+      }
+    });
   }
 
   return problems;

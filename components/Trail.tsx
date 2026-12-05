@@ -1,5 +1,7 @@
 "use client";
 
+import { IconArrowRight } from "@/components/icons";
+
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { recordVisit, uniqueTrail, useTrail } from "@/lib/trail";
@@ -40,7 +42,7 @@ export function TrailBreadcrumb({
             <Link href={`/topics/${s}`} className="text-[13px] text-ink-2 hover:text-accent">
               {titles[s]}
             </Link>
-            <span aria-hidden="true" className="text-ink-3">→</span>
+            <IconArrowRight className="text-ink-3" />
           </li>
         ))}
         <li aria-current="page" className="text-[13px] font-medium text-ink">

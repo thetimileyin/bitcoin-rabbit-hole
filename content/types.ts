@@ -90,6 +90,34 @@ export interface Topic {
   estimatedReadingTime?: number;
   sources: Source[];
   publishedStatus: "published" | "draft";
+  /** ISO date (YYYY-MM-DD) of the last editorial review. Defaults to the launch review. */
+  lastReviewed?: string;
+  /** People whose accepted contributions improved this topic. */
+  contributors?: Contributor[];
+}
+
+export interface Contributor {
+  /** Name or handle, exactly as the contributor asked to be credited. */
+  name: string;
+  /** Optional profile link. */
+  url?: string;
+  /** What they contributed, e.g. "Corrected the halving dates". */
+  contribution: string;
+  /** GitHub issue or pull request number, for the public record. */
+  issue?: number;
+}
+
+/**
+ * A check-yourself question. It must be answerable from the topic's own page.
+ * Options are written in any order; the UI shuffles them deterministically per question.
+ */
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  /** Index into `options` of the correct answer. */
+  answer: number;
+  /** Why the answer is right, in one or two sentences. Supports [[slug|label]] links. */
+  explanation: string;
 }
 
 export interface Relationship {

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { IconArrowUpRight } from "@/components/icons";
 import { useMemo, useState } from "react";
 import type { CategoryId } from "@/content/types";
 import type { GraphEdge, GraphNode } from "@/lib/content";
@@ -127,15 +128,25 @@ export function MapPreview({
           );
         })}
       </svg>
-      <p className="meta mt-3 min-h-5 text-ink-3" aria-live="polite">
+      {/* Anchored caption: a hairline under the map, counts left, prompt (or the hovered topic) right. */}
+      <div className="meta -mt-2 flex min-h-11 items-center justify-between gap-4 border-t border-rule pt-3 text-ink-3" aria-live="polite">
+        <span>
+          {nodes.length} topics · {edges.length} links
+        </span>
         {activeNode ? (
-          <>
-            <span className="text-ink">{activeNode.shortTitle}</span> · {near?.size ?? 0} connections · click to explore
-          </>
+          <span className="flex items-center gap-1.5 text-right">
+            <span className="text-ink">{activeNode.shortTitle}</span>
+            <span>{near?.size ?? 0} links</span>
+            <IconArrowUpRight className="text-accent" />
+          </span>
         ) : (
-          <>{nodes.length} topics · {edges.length} connections · pick a point to explore</>
+          <Link href="/map" className="group flex items-center gap-1.5 text-ink hover:text-accent">
+            <span className="hidden sm:inline">Pick a point, or open the map</span>
+            <span className="sm:hidden">Open the map</span>
+            <IconArrowUpRight className="arrow" />
+          </Link>
         )}
-      </p>
+      </div>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export default function TopicsIndex() {
         </p>
         <nav aria-label="Jump to category" className="settle-3 no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
           {categories.map((c) => (
-            <a key={c.id} href={`#${c.id}`} className="press shrink-0 border border-ink px-3.5 py-2 text-[14px] hover:bg-ink hover:text-paper">
+            <a key={c.id} href={`#${c.id}`} className="press shrink-0 border border-ink px-3.5 py-2 text-[14px] bloom">
               {c.name}
             </a>
           ))}

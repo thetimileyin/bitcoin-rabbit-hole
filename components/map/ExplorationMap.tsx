@@ -1,5 +1,7 @@
 "use client";
 
+import { IconAdd, IconArrowLeft, IconArrowRight, IconRefresh, IconSubtract } from "@/components/icons";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -591,11 +593,11 @@ function DesktopMap({
 
         {/* Zoom controls (bottom left) */}
         <div className="absolute bottom-4 left-4 flex items-stretch border border-ink bg-paper shadow-float" role="toolbar" aria-label="Zoom controls">
-          <CtrlButton label="Zoom out" onClick={() => zoomBy(0.8)}>−</CtrlButton>
+          <CtrlButton label="Zoom out" onClick={() => zoomBy(0.8)}><IconSubtract /></CtrlButton>
           <span className="meta grid w-14 place-items-center border-x border-rule text-ink-2" aria-live="polite">
             {Math.round(view.k * 100)}%
           </span>
-          <CtrlButton label="Zoom in" onClick={() => zoomBy(1.25)}>+</CtrlButton>
+          <CtrlButton label="Zoom in" onClick={() => zoomBy(1.25)}><IconAdd /></CtrlButton>
           <CtrlButton label="Fit everything in view" onClick={fit} wide>Fit</CtrlButton>
           <CtrlButton label="Reset view" onClick={reset} wide>Reset</CtrlButton>
         </div>
@@ -614,7 +616,7 @@ function DesktopMap({
           <div className="flex min-h-9 flex-wrap gap-2">
             {history.length > 0 && (
               <button type="button" onClick={goBack} className="press border border-rule px-3 py-1.5 text-[13px] hover:border-ink">
-                ← {byslug.get(history[history.length - 1])?.shortTitle}
+                <IconArrowLeft /> {byslug.get(history[history.length - 1])?.shortTitle}
               </button>
             )}
             {focus !== origin && (
@@ -629,9 +631,9 @@ function DesktopMap({
           <p className="mt-4 font-serif text-[1.0625rem] leading-relaxed text-ink-2">{focusNode.shortDescription}</p>
           <Link
             href={`/topics/${focus}`}
-            className="press group mt-6 flex items-center justify-between bg-ink px-4 py-3 text-[15px] font-medium text-paper hover:bg-accent hover:text-on-accent"
+            className="press group mt-6 flex items-center justify-between bg-ink px-4 py-3 text-[15px] font-medium text-paper bloom"
           >
-            Read this topic · {focusNode.readingTime} min <span aria-hidden="true" className="arrow">→</span>
+            Read this topic · {focusNode.readingTime} min <IconArrowRight className="arrow" />
           </Link>
 
           <h2 className="mt-10 text-[15px] font-semibold">Connections</h2>
@@ -649,7 +651,7 @@ function DesktopMap({
                   className="group grid w-full grid-cols-[1fr_auto] items-start gap-x-3 py-2.5 text-left"
                 >
                   <span className="meta text-ink-3">{c.label}</span>
-                  <span aria-hidden="true" className="arrow row-span-2 pt-1 text-ink-3 group-hover:text-accent">→</span>
+                  <IconArrowRight className="arrow row-span-2 pt-1 text-ink-3 group-hover:text-accent" />
                   <span className="text-[15px] font-medium leading-snug group-hover:text-accent">{c.node.shortTitle}</span>
                   <span className="col-span-2 mt-0.5 text-[12.5px] leading-snug text-ink-3">{c.note}</span>
                 </button>
@@ -751,7 +753,7 @@ function MobileExplorer({
       <div className="flex min-h-9 flex-wrap gap-2">
         {history.length > 0 && (
           <button type="button" onClick={goBack} className="press border border-rule px-3 py-2 text-[13px]">
-            ← {byslug.get(history[history.length - 1])?.shortTitle}
+            <IconArrowLeft /> {byslug.get(history[history.length - 1])?.shortTitle}
           </button>
         )}
         {focus !== origin && (
@@ -793,8 +795,8 @@ function MobileExplorer({
       <p className="kicker mt-2 text-accent">Centre</p>
       <h1 className="display mt-2 text-[2.25rem] leading-[1]">{node.title}</h1>
       <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-ink-2">{node.shortDescription}</p>
-      <Link href={`/topics/${focus}`} className="press group mt-5 flex items-center justify-between bg-ink px-4 py-3.5 text-[15px] font-medium text-paper">
-        Read this topic · {node.readingTime} min <span aria-hidden="true" className="arrow">→</span>
+      <Link href={`/topics/${focus}`} className="press group mt-5 flex items-center justify-between bg-ink px-4 py-3.5 text-[15px] font-medium text-paper bloom">
+        Read this topic · {node.readingTime} min <IconArrowRight className="arrow" />
       </Link>
 
       <h2 className="mt-10 text-[15px] font-semibold">Move to a connected topic</h2>
@@ -807,7 +809,7 @@ function MobileExplorer({
                 <li key={n.node.slug} className="border-b border-rule">
                   <button type="button" onClick={() => pick(n.node.slug)} className="flex min-h-12 w-full items-center justify-between gap-3 py-2 text-left text-[16px] font-medium">
                     {n.node.shortTitle}
-                    <span aria-hidden="true" className="text-ink-3">↺</span>
+                    <IconRefresh className="text-ink-3" />
                   </button>
                 </li>
               ))}

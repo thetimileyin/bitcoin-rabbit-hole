@@ -1,0 +1,45 @@
+name: Suggest a connection
+description: Two topics are related in a way the map doesn't show yet.
+title: "Connection: "
+labels: ["connection", "needs review"]
+body:
+  - type: input
+    id: from
+    attributes:
+      label: From topic
+      placeholder: utxos
+    validations:
+      required: true
+  - type: input
+    id: to
+    attributes:
+      label: To topic
+      placeholder: lightning-channels
+    validations:
+      required: true
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Relationship
+      description: Read it as "From ___ To".
+      options:
+        - Built on
+        - Leads to
+        - Explains
+        - Historical predecessor of
+        - Contrasts with
+        - Related to
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why are they connected?
+      description: One plain sentence. It becomes the note readers see on the map.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Optional. Leave blank to stay anonymous.

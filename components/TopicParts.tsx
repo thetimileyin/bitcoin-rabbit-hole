@@ -1,3 +1,4 @@
+import { IconArrowRight } from "@/components/icons";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Connection } from "@/lib/content";
@@ -32,7 +33,7 @@ export function ConnectionsList({
                       <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">{c.note}</span>
                     )}
                   </span>
-                  <span aria-hidden="true" className="arrow pt-0.5 text-ink-3 group-hover:text-accent">→</span>
+                  <IconArrowRight className="arrow pt-0.5 text-ink-3 group-hover:text-accent" />
                 </Link>
               </li>
             ))}
@@ -60,7 +61,7 @@ export function FallFurther({ suggestions }: { suggestions: Connection[] }) {
               </span>
             </ViewTransition>
             <span className="text-[15px] leading-relaxed text-ink-2 md:col-span-3">{s.note}</span>
-            <span aria-hidden="true" className="arrow hidden justify-self-end text-2xl md:col-span-1 md:block">→</span>
+            <IconArrowRight className="arrow hidden justify-self-end text-2xl md:col-span-1 md:block" />
           </Link>
         </li>
       ))}

@@ -1,3 +1,4 @@
+import { IconArrowUpRight } from "@/components/icons";
 import Link from "next/link";
 import type { Topic } from "@/content/types";
 import type { Connection } from "@/lib/content";
@@ -74,7 +75,7 @@ export function TopicConstellation({ topic, connections }: { topic: Topic; conne
       <figcaption className="meta mt-2 flex items-center justify-between text-ink-3">
         <span>{n} connections</span>
         <Link href={`/map?focus=${topic.slug}`} className="group text-ink hover:text-accent">
-          Open in the map <span aria-hidden="true" className="arrow">↗</span>
+          Open in the map <IconArrowUpRight className="arrow" />
         </Link>
       </figcaption>
     </figure>

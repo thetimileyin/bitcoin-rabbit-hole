@@ -1,11 +1,14 @@
 "use client";
 
+import { IconArrowDownRight } from "@/components/icons";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/topics", label: "Topics" },
-  { href: "/map", label: "Map" },
+  { href: "/topics", label: "Topics", always: true },
+  { href: "/map", label: "Map", always: true },
+  { href: "/contribute", label: "Contribute", always: false },
 ];
 
 export function NavLinks() {
@@ -19,7 +22,7 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`relative px-2 py-3 text-[15px] sm:px-3 transition-colors hover:text-ink ${
+            className={`relative px-2 py-3 text-[15px] sm:px-3 transition-colors hover:text-ink ${l.always ? "" : "hidden md:inline-block"} ${
               active ? "text-ink" : "text-ink-2"
             }`}
           >
@@ -36,11 +39,11 @@ export function NavLinks() {
       })}
       <Link
         href="/random"
-        className="press group ml-1 flex items-center gap-2 whitespace-nowrap bg-ink px-3 py-2.5 text-[14px] font-medium text-paper hover:bg-accent hover:text-on-accent sm:ml-2 sm:px-4"
+        className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2.5 py-2.5 text-[14px] font-medium text-paper bloom sm:ml-2 sm:px-4"
       >
         <span className="hidden sm:inline">Take me somewhere</span>
         <span className="whitespace-nowrap sm:hidden">Surprise me</span>
-        <span aria-hidden="true" className="arrow">↘</span>
+        <IconArrowDownRight className="arrow" />
       </Link>
     </nav>
   );

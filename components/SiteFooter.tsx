@@ -1,3 +1,4 @@
+import { IconArrowRight } from "@/components/icons";
 import Link from "next/link";
 import { getCategories } from "@/lib/content";
 
@@ -14,6 +15,9 @@ export function SiteFooter() {
             Every topic is written by hand, checked against primary sources such as the whitepaper,
             developer documentation and protocol specifications, and linked to its references.
           </p>
+          <Link href="/contribute" className="group mt-5 inline-flex items-center gap-2 text-[15px] font-medium hover:text-accent">
+            Spotted a mistake? Help fix it <IconArrowRight className="arrow" />
+          </Link>
         </div>
         <nav aria-label="Categories" className="md:col-span-4 md:col-start-7">
           <h2 className="meta text-ink-3">Categories</h2>
@@ -33,6 +37,7 @@ export function SiteFooter() {
             <li><Link className="topic-link no-underline hover:underline" href="/topics">All topics</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/map">Exploration map</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/random">Take me somewhere</Link></li>
+            <li><Link className="topic-link no-underline hover:underline" href="/contribute">Contribute</Link></li>
           </ul>
         </nav>
       </div>

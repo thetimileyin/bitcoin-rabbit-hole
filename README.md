@@ -24,6 +24,19 @@ Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript
 | `/topics/[slug]` | 25 statically generated topic pages |
 | `/map?focus=slug` | Exploration map (desktop canvas, mobile radial explorer) |
 | `/random` | "Take me somewhere" |
+| `/contribute` | How to contribute, editorial standards, review process, credits |
+
+## Contributions
+
+Bitcoin Rabbit Hole is curated, not generated. Readers contribute through GitHub issue forms in `.github/ISSUE_TEMPLATE/`:
+- report an error;
+- suggest a source;
+- suggest a connection;
+- suggest a topic.
+
+Every topic page has an **Improve this page** box that opens these forms already filled in for that topic.
+
+When a contribution is accepted, add the contributor to that topic's `contributors` list and update `lastReviewed`. The credit then appears on the topic page and on `/contribute`. Editorial standards and the review process are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Adding or editing a topic
 
@@ -51,6 +64,8 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
   - the supply curve is computed from the issuance schedule;
   - the genesis bytes are the actual coinbase message;
   - the SHA-256 and proof-of-work demos use the browser's Web Crypto API.
+- **Icons** are [MingCute](https://www.mingcute.com/) (Core Regular, Apache-2.0), via `@mingcute/react`, wrapped in `components/icons.tsx`.
+- **Buttons** use a shared `.bloom` hover: orange spreads out from the point where the pointer entered (`components/BloomPointer.tsx`).
 - **Design tokens** (colour, type, motion) are CSS variables in `app/globals.css`, with a dark theme that follows the system setting. All motion respects `prefers-reduced-motion`.
 
 ## QA performed

@@ -163,7 +163,7 @@ export function PowMiner() {
 
   return (
     <div>
-      <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+      <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
         <div>
           <label htmlFor={`${id}-data`} className="meta text-ink-3">Block data</label>
           <input
@@ -174,31 +174,32 @@ export function PowMiner() {
               setData(e.target.value);
               if (state !== "idle") reset();
             }}
-            className="mt-2 w-full border border-ink bg-paper px-4 py-3 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-2 h-[50px] w-full border border-ink bg-paper px-4 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
         </div>
-        <fieldset>
-          <legend className="meta text-ink-3">Leading zeros</legend>
-          <div className="mt-2 flex">
+        <div>
+          <span id={`${id}-zeros`} className="meta block text-ink-3">Leading zeros</span>
+          <div role="radiogroup" aria-labelledby={`${id}-zeros`} className="mt-2 inline-flex border border-ink">
             {[1, 2, 3, 4].map((z) => (
               <button
                 key={z}
                 type="button"
+                role="radio"
                 disabled={mining}
-                aria-pressed={zeros === z}
+                aria-checked={zeros === z}
                 onClick={() => {
                   setZeros(z);
                   if (state !== "idle") reset();
                 }}
-                className={`press h-[50px] w-12 border border-ink font-mono text-[15px] disabled:opacity-60 [&:not(:first-child)]:-ml-px ${
-                  zeros === z ? "bg-ink text-paper" : "bg-paper hover:bg-paper-3"
+                className={`press h-[48px] w-12 font-mono text-[15px] transition-colors disabled:opacity-60 [&:not(:first-child)]:border-l [&:not(:first-child)]:border-ink ${
+                  zeros === z ? "bg-accent text-on-accent" : "bg-paper hover:bg-paper-3"
                 }`}
               >
                 {z}
               </button>
             ))}
           </div>
-        </fieldset>
+        </div>
       </div>
 
       <div className="mt-6 grid gap-px bg-rule sm:grid-cols-3">
@@ -221,11 +222,11 @@ export function PowMiner() {
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {mining ? (
-          <button type="button" onClick={stop} className="press border border-ink px-5 py-3 text-[15px] font-medium hover:bg-paper-3">
+          <button type="button" onClick={stop} className="press border border-ink px-5 py-3 text-[15px] font-medium bloom">
             Stop
           </button>
         ) : (
-          <button type="button" onClick={start} className="press bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-accent hover:text-on-accent">
+          <button type="button" onClick={start} className="press bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             {state === "found" || state === "stopped" ? "Mine again" : "Start mining"}
           </button>
         )}
@@ -307,10 +308,10 @@ export function ChannelBalance() {
       />
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={() => move(alice - 50_000)} disabled={alice < 50_000} className="press border border-ink px-4 py-2.5 text-[14px] hover:bg-paper-3 disabled:opacity-40">
+        <button type="button" onClick={() => move(alice - 50_000)} disabled={alice < 50_000} className="press border border-ink px-4 py-2.5 text-[14px] bloom disabled:opacity-40">
           Alice pays Bob 50,000
         </button>
-        <button type="button" onClick={() => move(alice + 50_000)} disabled={bob < 50_000} className="press border border-ink px-4 py-2.5 text-[14px] hover:bg-paper-3 disabled:opacity-40">
+        <button type="button" onClick={() => move(alice + 50_000)} disabled={bob < 50_000} className="press border border-ink px-4 py-2.5 text-[14px] bloom disabled:opacity-40">
           Bob pays Alice 50,000
         </button>
       </div>

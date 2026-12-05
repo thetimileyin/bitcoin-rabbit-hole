@@ -1,5 +1,6 @@
-import { allTopics, categories, relationships } from "@/content";
+import { allTopics, categories, quizzes, relationships } from "@/content";
 import type {
+  QuizQuestion,
   Block,
   Category,
   CategoryId,
@@ -13,7 +14,7 @@ import { RELATION_LABELS } from "./relations";
 /* ------------------------------------------------------------------ */
 /* Validation runs once at module load. A broken link fails the build. */
 /* ------------------------------------------------------------------ */
-const problems = validateContent(allTopics, relationships, categories);
+const problems = validateContent(allTopics, relationships, categories, quizzes);
 if (problems.length > 0) {
   throw new Error(
     `Content validation failed:\n${problems.map((p) => `  - ${p}`).join("\n")}`,
@@ -35,6 +36,10 @@ export interface Connection {
   outgoing: boolean;
   label: string;
   note: string;
+}
+
+export function getQuiz(slug: string): QuizQuestion[] {
+  return quizzes[slug] ?? [];
 }
 
 export function getPublishedTopics(): Topic[] {

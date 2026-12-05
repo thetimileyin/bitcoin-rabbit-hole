@@ -1,3 +1,4 @@
+import { IconArrowDown, IconArrowLeft, IconArrowRight, IconRefresh } from "@/components/icons";
 /**
  * Explanatory diagrams. Built from HTML where they contain text, so they reflow
  * on small screens; SVG only where geometry carries the meaning.
@@ -125,7 +126,7 @@ export function MiningLoop() {
           <p className={`mt-6 text-lg font-semibold tracking-[-0.02em] ${i === 3 ? "text-accent" : ""}`}>{s.t}</p>
           <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{s.d}</p>
           {i === 3 && (
-            <p className="meta mt-3 text-accent">↺ repeat, billions of times per second</p>
+            <p className="meta mt-3 flex items-center gap-1.5 text-accent"><IconRefresh /> repeat, billions of times per second</p>
           )}
         </li>
       ))}
@@ -223,7 +224,7 @@ export function PoolShares() {
           </li>
         ))}
       </ul>
-      <div aria-hidden="true" className="hidden font-mono text-2xl text-ink-3 md:block">→</div>
+      <div aria-hidden="true" className="hidden text-2xl text-ink-3 md:block"><IconArrowRight /></div>
       <div className="border border-ink p-4">
         <Tag>Pool finds a block</Tag>
         <p className="mt-3 text-[15px] leading-snug">
@@ -267,12 +268,10 @@ export function ChainOfBlocks() {
               </div>
             </div>
             {i < 2 && (
-              <span aria-hidden="true" className="absolute right-0 top-1/2 hidden w-8 -translate-y-1/2 text-center font-mono text-accent md:block">
-                ←
-              </span>
+              <IconArrowLeft className="absolute right-0 top-1/2 hidden w-8 -translate-y-1/2 text-center font-mono text-accent md:block" />
             )}
             {i < 2 && (
-              <span aria-hidden="true" className="block py-1 text-center font-mono text-accent md:hidden">↓</span>
+              <IconArrowDown className="block py-1 text-center font-mono text-accent md:hidden" />
             )}
           </li>
         ))}
@@ -323,8 +322,8 @@ function Coin({ amount, label, muted }: { amount: string; label: string; muted?:
 function Arrow() {
   return (
     <div aria-hidden="true" className="grid place-items-center font-mono text-ink-3">
-      <span className="hidden md:inline">→</span>
-      <span className="md:hidden">↓</span>
+      <IconArrowRight className="hidden md:inline-block" />
+      <IconArrowDown className="md:hidden" />
     </div>
   );
 }
@@ -429,11 +428,11 @@ export function CommonInput() {
         {["bc1q…8f2k", "bc1q…x7wa", "bc1q…m3d0"].map((a) => (
           <div key={a} className="border border-accent bg-accent-soft/50 px-3 py-2 font-mono text-[13px]">{a}</div>
         ))}
-        <p className="text-[12px] text-accent">→ probably the same owner</p>
+        <p className="flex items-center gap-1.5 text-[12px] text-accent"><IconArrowRight /> probably the same owner</p>
       </div>
       <div aria-hidden="true" className="grid place-items-center font-mono text-ink-3">
-        <span className="hidden md:inline">→</span>
-        <span className="md:hidden">↓</span>
+        <IconArrowRight className="hidden md:inline-block" />
+        <IconArrowDown className="md:hidden" />
       </div>
       <div className="space-y-2">
         <Tag>Outputs</Tag>

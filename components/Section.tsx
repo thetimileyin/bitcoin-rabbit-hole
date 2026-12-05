@@ -1,0 +1,41 @@
+import type { ReactNode } from "react";
+
+/**
+ * The one scaffold every editorial section uses, so the page reads as a system:
+ * a hairline rule, a small uppercase label, the heading directly beneath it
+ * (with an optional action beside it), then the content below.
+ * Everything shares one left edge.
+ */
+export function Section({
+  id,
+  label,
+  title,
+  aside,
+  children,
+}: {
+  id: string;
+  label: string;
+  /** Omit when the heading lives inside the content (it must then carry `id`). */
+  title?: ReactNode;
+  aside?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="mx-auto mt-24 max-w-[1400px] px-4 md:mt-32 md:px-8">
+      <header className="border-t border-ink pt-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div className="min-w-0">
+            <p className="kicker text-accent">{label}</p>
+            {title && (
+              <h2 id={id} className="display mt-3 max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02]">
+                {title}
+              </h2>
+            )}
+          </div>
+          {aside}
+        </div>
+      </header>
+      {children && <div className="mt-10 md:mt-12">{children}</div>}
+    </section>
+  );
+}

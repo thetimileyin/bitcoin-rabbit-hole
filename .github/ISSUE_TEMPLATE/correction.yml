@@ -1,0 +1,51 @@
+name: Report an error
+description: Something on a topic page is wrong, out of date or misleading.
+title: "Correction: "
+labels: ["correction", "needs review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep Bitcoin Rabbit Hole accurate. Every correction is checked against a credible source before it is published.
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: The page's address or slug, for example `proof-of-work`.
+      placeholder: proof-of-work
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the sentence if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it say instead?
+      description: In plain English. Short is good.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to a primary or reputable source that supports the correction (whitepaper, developer docs, BIPs, specs, official records).
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Optional. A name or handle shown on the topic page if your correction is accepted. Leave blank to stay anonymous.
+  - type: checkboxes
+    id: pledge
+    attributes:
+      label: Curated, not generated
+      options:
+        - label: I wrote this myself and checked it against the source above. It is not AI-generated text.
+          required: true

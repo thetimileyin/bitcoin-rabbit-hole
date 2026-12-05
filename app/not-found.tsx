@@ -1,3 +1,4 @@
+import { IconArrowDownRight } from "@/components/icons";
 import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
 
@@ -11,11 +12,11 @@ export default function NotFound() {
         The page you were looking for doesn't exist, or it has moved. Try the index, or let chance decide.
       </p>
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/topics" className="press border border-ink px-5 py-3 hover:bg-paper-3">
+        <Link href="/topics" className="press border border-ink px-5 py-3 bloom">
           Browse all topics
         </Link>
-        <Link href="/random" className="press group bg-ink px-5 py-3 text-paper hover:bg-accent hover:text-on-accent">
-          Take me somewhere <span aria-hidden="true" className="arrow">↘</span>
+        <Link href="/random" className="press group bg-ink px-5 py-3 text-paper bloom">
+          Take me somewhere <IconArrowDownRight className="arrow" />
         </Link>
       </div>
     </section>

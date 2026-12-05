@@ -1,3 +1,4 @@
+import { IconArrowUpRight } from "@/components/icons";
 import type { Block } from "@/content/types";
 import { RichText } from "./RichText";
 import { FigureFrame } from "./figures/Frame";
@@ -58,7 +59,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
           <figcaption className="meta mt-4 text-ink-3">
             {b.href ? (
               <a href={b.href} target="_blank" rel="noreferrer" className="hover:text-accent">
-                {b.cite} ↗
+                {b.cite} <IconArrowUpRight />
               </a>
             ) : (
               b.cite
