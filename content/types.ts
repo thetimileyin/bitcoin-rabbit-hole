@@ -1,0 +1,111 @@
+/**
+ * Content model for Bitcoin Rabbit Hole.
+ * Content lives in /content and never imports UI. Components read it through /lib/content.ts.
+ *
+ * Inline text supports two lightweight marks:
+ *   [[slug|label]]  link to another topic (validated at build time)
+ *   *text*          emphasis
+ */
+
+export type CategoryId =
+  | "basics"
+  | "mining"
+  | "money"
+  | "technology"
+  | "privacy"
+  | "payments"
+  | "history";
+
+export type Difficulty = "Starter" | "Intermediate" | "Deep";
+
+export type RelationType =
+  | "built-on"
+  | "leads-to"
+  | "explains"
+  | "related-to"
+  | "contrasts-with"
+  | "predecessor-of";
+
+export type FigureId =
+  | "bitcoin-overview"
+  | "sats-scale"
+  | "node-network"
+  | "mining-loop"
+  | "pow-miner"
+  | "hashrate-scale"
+  | "difficulty-epochs"
+  | "pool-shares"
+  | "purchasing-power"
+  | "supply-curve"
+  | "chain-of-blocks"
+  | "sha256-live"
+  | "utxo-flow"
+  | "tx-anatomy"
+  | "privacy-spectrum"
+  | "coinjoin-mix"
+  | "common-input"
+  | "ln-route"
+  | "invoice-anatomy"
+  | "channel-balance"
+  | "genesis-hex"
+  | "pizza-ledger";
+
+export type Block =
+  | { type: "p"; text: string }
+  | { type: "h"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "quote"; text: string; cite: string; href?: string }
+  | {
+      type: "compare";
+      columns: { title: string; points: string[] }[];
+    }
+  | { type: "timeline"; events: { date: string; text: string }[] }
+  | { type: "figure"; figure: FigureId; caption: string }
+  | { type: "definition"; term: string; text: string };
+
+export interface Source {
+  title: string;
+  publisher: string;
+  url: string;
+}
+
+export interface Topic {
+  id: string;
+  slug: string;
+  /** Full question-style title, e.g. "What is Proof of Work?" */
+  title: string;
+  /** Compact label for maps and lists, e.g. "Proof of Work" */
+  shortTitle: string;
+  category: CategoryId;
+  /** One sentence. Used on cards, map panels and meta descriptions. */
+  shortDescription: string;
+  /** The standfirst: two or three sentences under the title. */
+  introduction: string;
+  content: Block[];
+  interestingFact: { text: string; source?: Source };
+  /** Hero visual. Omit to get the typographic fallback. */
+  image?: { figure: FigureId; alt: string; size?: "wide" | "inset" };
+  difficultyLevel: Difficulty;
+  /** Minutes. Computed from word count when omitted. */
+  estimatedReadingTime?: number;
+  sources: Source[];
+  publishedStatus: "published" | "draft";
+}
+
+export interface Relationship {
+  from: string;
+  to: string;
+  type: RelationType;
+  /** Why these two topics are connected, in one plain sentence. */
+  note: string;
+}
+
+export interface Category {
+  id: CategoryId;
+  name: string;
+  /** Used in the homepage sentence: "Fall into ..." */
+  phrase: string;
+  description: string;
+  /** Single glyph used in typographic fallbacks. */
+  glyph: string;
+}

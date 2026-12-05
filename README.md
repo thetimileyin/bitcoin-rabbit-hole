@@ -1,0 +1,70 @@
+# Bitcoin Rabbit Hole
+
+An interactive Bitcoin discovery platform. You arrive curious about one thing and leave knowing ten things you didn't know you wanted to know.
+
+Research, product architecture and design rationale are in [DESIGN.md](DESIGN.md).
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # validates content, type-checks, pre-renders every topic
+npm run validate   # content check on its own: links, relationships, sources, house style
+```
+
+Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript support). No database, accounts, API keys or environment variables.
+
+## What's inside
+
+| Route | What it is |
+|---|---|
+| `/` | Homepage: hero, category sentence, live map preview, featured questions, a real seven-step trail, all categories |
+| `/topics` | The index, grouped by category |
+| `/topics/[slug]` | 25 statically generated topic pages |
+| `/map?focus=slug` | Exploration map (desktop canvas, mobile radial explorer) |
+| `/random` | "Take me somewhere" |
+
+## Adding or editing a topic
+
+1. Add an object to the right file in `content/topics/`. The fields are typed in `content/types.ts`.
+2. Connect it in `content/relationships.ts`, with a type and a one-line note saying why the topics connect.
+3. Link other topics inline with `[[slug|label]]`.
+4. Run `npm run validate`. It fails on:
+   - missing or unpublished link targets
+   - self-links or duplicate relationships
+   - topics with fewer than 3 connections
+   - topics with no sources
+   - em or en dashes in copy
+
+Set `publishedStatus: "draft"` to hide a topic everywhere: pages, map, index and random discovery.
+
+To give a topic a visual, set `image.figure` to one of the figures in `components/figures/`. Without one, the page shows a typographic fallback.
+
+## Architecture notes
+
+- **Content is separate from UI.** Components read it through `lib/content.ts`, which validates it when the module loads, so a broken relationship fails `next build`.
+- **One relationship list** drives topic pages, "fall further" suggestions and the map, so they can't disagree.
+- **The map is custom SVG** (`components/map/`). It uses deterministic layouts (`lib/graph-layout.ts`), not a physics engine or a graph library.
+- **"Your trail"** is stored in `sessionStorage` only (`lib/trail.ts`). Nothing leaves the device.
+- **Figures** in `components/figures/` are built from real rules or data:
+  - the supply curve is computed from the issuance schedule;
+  - the genesis bytes are the actual coinbase message;
+  - the SHA-256 and proof-of-work demos use the browser's Web Crypto API.
+- **Design tokens** (colour, type, motion) are CSS variables in `app/globals.css`, with a dark theme that follows the system setting. All motion respects `prefers-reduced-motion`.
+
+## QA performed
+
+- `tsc --noEmit` and `next build` are clean. All 25 topics are pre-rendered.
+- **Links**:
+  - a crawl of every internal link (54 URLs) found no non-200 responses;
+  - unknown topics return 404;
+  - an invalid `?focus=` falls back to the default topic.
+- **External sources**: all 44 URLs checked. 41 return 200 directly. The 3 that block automated requests (IMF, BLS) were confirmed in a browser.
+- **Accessibility**: an axe-core WCAG 2.2 AA plus best-practice audit of all 30 routes is clean in light and dark themes.
+- **Keyboard**: Tab and Enter work on map nodes, arrow keys pan, and +, −, 0 and F zoom, reset and fit.
+- **Layout**: tested at 375px and 1440px with no horizontal overflow.
+- **Demos and logic**:
+  - live SHA-256 output matches the standard "abc" test vector;
+  - a proof-of-work result was checked against Node's crypto;
+  - random discovery avoids recently visited topics and handles an empty collection.

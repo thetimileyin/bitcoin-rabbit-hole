@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import { RandomDiscovery } from "@/components/RandomDiscovery";
+import { getPublishedTopics } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Take me somewhere",
+  robots: { index: false },
+};
+
+export default function RandomPage() {
+  // Only published topics are eligible. Drafts never appear here.
+  const topics = getPublishedTopics().map((t) => ({ slug: t.slug, title: t.title }));
+  return <RandomDiscovery topics={topics} />;
+}
