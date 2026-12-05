@@ -65,7 +65,7 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
   - the genesis bytes are the actual coinbase message;
   - the SHA-256 and proof-of-work demos use the browser's Web Crypto API.
 - **Icons** are [MingCute](https://www.mingcute.com/) (Core Regular, Apache-2.0), via `@mingcute/react`, wrapped in `components/icons.tsx`.
-- **Buttons** use a shared `.bloom` hover: orange spreads out from the point where the pointer entered (`components/BloomPointer.tsx`).
+- **Buttons** use a shared `.bloom` hover: an orange copy of the label, masked by a circle, opens from where the pointer entered, so the text changes colour exactly where the orange reaches (`components/BloomPointer.tsx`).
 - **Design tokens** (colour, type, motion) are CSS variables in `app/globals.css`, with a dark theme that follows the system setting. All motion respects `prefers-reduced-motion`.
 
 ## QA performed

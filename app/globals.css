@@ -197,37 +197,49 @@ a {
   transform: translateY(1px) scale(0.985);
 }
 
-/* Blossom: on hover or keyboard focus, orange blooms out from where the
-   pointer entered (the centre, for keyboard) and retracts toward where it left.
-   --bx/--by are set by <BloomPointer/>; the circle is sized to cover the button
-   from any corner. Text and border follow the fill. */
+/* Blossom: on hover or keyboard focus, orange blooms out from where the pointer
+   entered (the centre, for keyboard) and retracts toward where it left.
+   <BloomPointer/> lays an orange copy of the button's own label (.bloom-fill)
+   exactly over it, masked by a circle. The label therefore turns colour precisely
+   where the orange has reached: nothing flips early, nothing disappears. */
 .bloom {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  transition: color 320ms var(--ease-out), border-color 320ms var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  transition: border-color 260ms var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.bloom::before {
-  content: "";
+.bloom-fill {
   position: absolute;
-  z-index: -1;
-  left: var(--bx, 50%);
-  top: var(--by, 50%);
-  width: calc(250% + 6rem);
-  aspect-ratio: 1;
-  border-radius: 9999px;
+  inset: 0;
+  z-index: 1;
+  display: inherit;
+  flex-direction: inherit;
+  flex-wrap: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  padding: inherit;
+  white-space: inherit;
+  text-align: inherit;
+  font: inherit;
+  letter-spacing: inherit;
   background: var(--accent);
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 560ms var(--ease-out);
+  color: var(--on-accent);
   pointer-events: none;
+  /* Closing: quicker and clean, toward where the pointer left. */
+  clip-path: circle(0px at var(--bx, 50%) var(--by, 50%));
+  transition: clip-path 380ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.bloom:hover::before,
-.bloom:focus-visible::before {
-  transform: translate(-50%, -50%) scale(1);
+.bloom:hover > .bloom-fill,
+.bloom:focus-visible > .bloom-fill {
+  /* Opening: a springy overshoot, like a petal unfolding. */
+  clip-path: circle(150% at var(--bx, 50%) var(--by, 50%));
+  transition: clip-path 640ms cubic-bezier(0.2, 0.9, 0.3, 1.12);
 }
-.bloom:disabled::before,
-.bloom[aria-disabled="true"]::before {
+.bloom:active {
+  transform: translateY(1px) scale(0.97);
+}
+.bloom:disabled > .bloom-fill,
+.bloom[aria-disabled="true"] > .bloom-fill {
   display: none;
 }
 
@@ -526,10 +538,8 @@ a {
   }
 }
 
-/* Bloom hover state lives outside the layers so it outranks text-colour utilities:
-   label and border always switch to the on-accent pair, keeping contrast in both themes. */
+/* Bloom border lives outside the layers so it outranks border utilities. */
 .bloom:hover,
 .bloom:focus-visible {
-  color: var(--on-accent);
   border-color: var(--accent);
 }
