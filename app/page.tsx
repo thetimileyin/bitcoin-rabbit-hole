@@ -1,10 +1,10 @@
 import { IconArrowDownRight, IconArrowRight, IconArrowUpRight } from "@/components/icons";
 import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
-import { ViewTransition } from "react";
+import { Fragment, ViewTransition } from "react";
 import { Section } from "@/components/Section";
 import { MapPreview } from "@/components/map/MapPreview";
-import { CategoryExplorer, type CategoryData } from "@/components/CategoryExplorer";
+import { CategoryCard, type CategoryCardData } from "@/components/CategoryCard";
 import type { CategoryId } from "@/content/types";
 import {
   getCategories,
@@ -42,7 +42,7 @@ function trailSteps() {
 }
 
 /** Card data for one category: its topics, the links between them, and how many links leave it. */
-function categoryCard(id: CategoryId, edges: { from: string; to: string }[]): CategoryData {
+function categoryCard(id: CategoryId, edges: { from: string; to: string }[]): CategoryCardData {
   const cat = getCategory(id);
   const topics = getTopicsByCategory(id);
   const index = new Map(topics.map((t, i) => [t.slug, i]));
@@ -58,7 +58,6 @@ function categoryCard(id: CategoryId, edges: { from: string; to: string }[]): Ca
   return {
     id,
     name: cat.name,
-    phrase: cat.phrase,
     glyph: cat.glyph,
     description: cat.description,
     topics: topics.map((t) => ({ slug: t.slug, title: t.title, external: external.get(t.slug) ?? 0 })),
@@ -105,13 +104,34 @@ export default function Home() {
       <Section
         id="ways"
         label="Ways in"
+        title={
+          <span className="fall-sentence">
+            <span className="text-ink-3">Fall into </span>
+            {categories.map((c, i) => (
+              <Fragment key={c.id}>
+                <a href={`#cat-${c.id}`} className="text-ink transition-colors duration-200 hover:text-accent focus-visible:text-accent">
+                  {c.phrase}
+                </a>
+                <span className="text-ink-3">
+                  {i < categories.length - 2 ? ", " : i === categories.length - 2 ? " or " : "."}
+                </span>
+              </Fragment>
+            ))}
+          </span>
+        }
         aside={
           <Link href="/topics" className="group whitespace-nowrap text-[15px] hover:text-accent">
             The full index <IconArrowRight className="arrow" />
           </Link>
         }
       >
-        <CategoryExplorer id="ways" categories={categories.map((c) => categoryCard(c.id, edges))} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((c, i) => (
+            <div key={c.id} id={`cat-${c.id}`} className={`scroll-mt-28 ${i === 0 ? "sm:col-span-2" : ""}`}>
+              <CategoryCard data={categoryCard(c.id, edges)} wide={i === 0} />
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* ========================= Featured discoveries ========================= */}

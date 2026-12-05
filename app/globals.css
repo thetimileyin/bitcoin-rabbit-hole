@@ -484,15 +484,98 @@ a {
 }
 
 /* =====================================================================
-   "Ways in" explorer (homepage): the panel settles in on each switch,
-   and its topic rows follow one after another.
+   Category cards (homepage). Touch: everything visible, stacked.
+   Mouse/trackpad: the description gives way to the topic list on hover
+   or keyboard focus, inside one grid cell so the card never resizes.
    ===================================================================== */
-.explorer-panel {
-  animation: settle var(--dur-slow) var(--ease-out) both;
+.cat-card {
+  transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
 }
-.explorer-row {
-  animation: settle var(--dur) var(--ease-out) both;
-  animation-delay: calc(60ms + var(--i) * 40ms);
+.cat-card .cc-hint {
+  display: none;
+}
+.cat-card .cc-link {
+  opacity: 0.45;
+  transition: opacity var(--dur) var(--ease-out);
+}
+.cat-card .cc-stub {
+  opacity: 0.25;
+  transition: opacity var(--dur) var(--ease-out);
+}
+.cat-card .cc-glyph {
+  display: inline-block;
+  transition: transform var(--dur-slow) var(--ease-out), color var(--dur) var(--ease-out);
+}
+.cat-card:has(.cc-name:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cat-card .cc-hint {
+    display: block;
+  }
+  /* Room for the longest list (5 topics), so names line up across a row. */
+  .cat-card .cc-swap {
+    min-height: 13.75rem;
+  }
+  .cat-card .cc-desc,
+  .cat-card .cc-list {
+    grid-area: 1 / 1;
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  }
+  .cat-card .cc-list {
+    margin-top: 0;
+    align-self: end;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+  }
+  .cat-card .cc-list li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    transition-delay: 0ms;
+  }
+
+  .cat-card:hover,
+  .cat-card:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--rule-strong);
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+  }
+  .cat-card:hover .cc-desc,
+  .cat-card:focus-within .cc-desc {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  .cat-card:hover .cc-list,
+  .cat-card:focus-within .cc-list {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .cat-card:hover .cc-list li,
+  .cat-card:focus-within .cc-list li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(60ms + var(--i) * 40ms);
+  }
+  .cat-card:hover .cc-link,
+  .cat-card:focus-within .cc-link {
+    opacity: 1;
+  }
+  .cat-card:hover .cc-stub,
+  .cat-card:focus-within .cc-stub {
+    opacity: 0.6;
+  }
+  .cat-card:hover .cc-glyph,
+  .cat-card:focus-within .cc-glyph {
+    color: var(--accent);
+    transform: rotate(-12deg) scale(1.15);
+  }
 }
 
 /* Quiz: each new question and each explanation settles into place. */
