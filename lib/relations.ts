@@ -13,6 +13,34 @@ export const RELATION_LABELS: Record<
   "related-to": { forward: "Related to", inverse: "Related to", order: 5 },
 };
 
+/**
+ * Visual grammar for connections, shared by every graph in the product.
+ * Three families keep it legible at a glance:
+ *   foundation  solid line          (built on, historical predecessor of)
+ *   direction   dashed with arrow   (leads to, explains)
+ *   association dotted              (related to, contrasts with)
+ */
+export type EdgeFamily = "foundation" | "direction" | "association";
+
+export const EDGE_FAMILY: Record<RelationType, EdgeFamily> = {
+  "built-on": "foundation",
+  "predecessor-of": "foundation",
+  "leads-to": "direction",
+  explains: "direction",
+  "related-to": "association",
+  "contrasts-with": "association",
+};
+
+export const EDGE_STYLE: Record<EdgeFamily, { dash?: string; width: number; arrow: boolean; legend: string }> = {
+  foundation: { width: 1.6, arrow: false, legend: "built on, or came before" },
+  direction: { dash: "7 5", width: 1.3, arrow: true, legend: "leads to, or explains" },
+  association: { dash: "1.5 4.5", width: 1.6, arrow: false, legend: "related, or contrasting" },
+};
+
+export function edgeStyle(type: RelationType) {
+  return EDGE_STYLE[EDGE_FAMILY[type]];
+}
+
 export function relationLabel(type: RelationType, outgoing: boolean): string {
   return outgoing ? RELATION_LABELS[type].forward : RELATION_LABELS[type].inverse;
 }

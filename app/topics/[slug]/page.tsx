@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Blocks } from "@/components/Blocks";
 import { FigureFrame } from "@/components/figures/Frame";
 import { FIGURES, INK_FIGURES, INTERACTIVE_FIGURES } from "@/components/figures";
 import { RandomArrival } from "@/components/RandomArrival";
 import { RichText } from "@/components/RichText";
+import { TopicConstellation } from "@/components/TopicConstellation";
 import { TrailBreadcrumb, TrailRecorder } from "@/components/Trail";
-import { ConnectionsList, FallFurther, TopicFallback } from "@/components/TopicParts";
+import { ConnectionsList, FallFurther } from "@/components/TopicParts";
+import { EdgeLegend } from "@/components/EdgeLegend";
 import {
   getCategory,
   getConnections,
@@ -47,163 +49,148 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const titles = Object.fromEntries(getPublishedTopics().map((t) => [t.slug, t.shortTitle]));
   const Hero = topic.image ? FIGURES[topic.image.figure] : null;
   const heroWide = topic.image?.size !== "inset";
+  const figureLabel = topic.image && INTERACTIVE_FIGURES.has(topic.image.figure) ? "Try it" : "Fig.";
 
   return (
-    <article className="mx-auto max-w-[1400px] px-4 md:px-8">
-      <TrailRecorder slug={slug} />
+    <ViewTransition key={slug} enter="fall" exit="fall" default="none">
+      <article>
+        <div className="read-progress" aria-hidden="true" />
+        <TrailRecorder slug={slug} />
 
-      <div className="pt-6">
-        <TrailBreadcrumb current={slug} titles={titles} />
-      </div>
+        {/* ------------------------------- Header ------------------------------- */}
+        <div className="cat-header" data-cat={topic.category}>
+          <div className="relative mx-auto max-w-[1400px] px-4 pb-12 pt-6 md:px-8 md:pb-16">
+            <TrailBreadcrumb current={slug} titles={titles} />
 
-      {/* ------------------------------- Header ------------------------------- */}
-      <header className="grid gap-10 pt-10 md:pt-16 lg:grid-cols-12">
-        <div className={Hero && heroWide ? "lg:col-span-10" : "lg:col-span-8"}>
-          <Suspense fallback={null}>
-            <RandomArrival />
-          </Suspense>
-          <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center text-accent hover:underline">
-            {category.name}
-          </Link>
-          <h1 className="display settle mt-4 text-[clamp(2.5rem,7.2vw,6.25rem)] leading-[0.95]">
-            {topic.title}
-          </h1>
-          <p className="settle-2 mt-8 max-w-[44ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.625rem]">
-            <RichText text={topic.introduction} />
-          </p>
-          <dl className="settle-3 mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-rule pt-4">
-            <Meta label="Reading" value={`${minutes} min`} />
-            <Meta label="Level" value={topic.difficultyLevel} />
-            <Meta label="Connections" value={String(connections.length)} />
-            <div>
-              <dt className="sr-only">Map</dt>
-              <dd>
-                <Link href={`/map?focus=${slug}`} className="group meta inline-flex min-h-8 items-center gap-1.5 text-ink hover:text-accent">
-                  See it on the map <span aria-hidden="true" className="arrow">↗</span>
+            <header className="grid gap-10 pt-10 md:pt-14 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <Suspense fallback={null}>
+                  <RandomArrival />
+                </Suspense>
+                <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
+                  <span aria-hidden="true" className="font-mono">{category.glyph}</span>
+                  {category.name}
                 </Link>
-              </dd>
-            </div>
-          </dl>
+                <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
+                  <h1 className="display settle mt-4 text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[0.95]">
+                    <span className="redact">{topic.title}</span>
+                  </h1>
+                </ViewTransition>
+                <p className="settle-2 mt-8 max-w-[44ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
+                  <RichText text={topic.introduction} />
+                </p>
+                <dl className="settle-3 mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-rule pt-4">
+                  <Meta label="Reading" value={`${minutes} min`} />
+                  <Meta label="Level" value={topic.difficultyLevel} />
+                  <Meta label="Sources" value={String(topic.sources.length)} />
+                </dl>
+              </div>
+
+              <div className="settle-2 mx-auto w-full max-w-md lg:col-span-5 lg:col-start-8 lg:max-w-none">
+                <TopicConstellation topic={topic} connections={connections} />
+              </div>
+            </header>
+          </div>
         </div>
 
-        {!Hero && (
-          <div className="settle-2 hidden lg:col-span-3 lg:col-start-10 lg:block">
-            <TopicFallback topic={topic} category={category} />
-          </div>
-        )}
-      </header>
-
-      {/* ----------------------------- Hero figure ----------------------------- */}
-      {Hero && topic.image && heroWide && (
-        <div className="settle-3 mt-14 md:mt-20">
-          <FigureFrame
-            caption={topic.image.alt}
-            tone={INK_FIGURES.has(topic.image.figure) ? "ink" : "plain"}
-            label={INTERACTIVE_FIGURES.has(topic.image.figure) ? "Try it" : "Fig."}
-          >
-            <Hero />
-          </FigureFrame>
-        </div>
-      )}
-
-      {/* --------------------------- Body and rail --------------------------- */}
-      <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
-        {/* Mobile and tablet: connections appear early, as a compact list. */}
-        <section aria-labelledby="conn-mobile" className="lg:hidden">
-          <h2 id="conn-mobile" className="text-lg font-semibold tracking-[-0.02em]">
-            Connected to
-          </h2>
-          <div className="mt-4">
-            <ConnectionsList connections={connections} compact />
-          </div>
-        </section>
-
-        <div className="min-w-0 lg:col-span-7 lg:col-start-2">
-          {Hero && topic.image && !heroWide && (
-            <div className="mb-10">
-              <FigureFrame caption={topic.image.alt} label={INTERACTIVE_FIGURES.has(topic.image.figure) ? "Try it" : "Fig."}>
+        <div className="mx-auto max-w-[1400px] px-4 md:px-8">
+          {/* ----------------------------- Hero figure ----------------------------- */}
+          {Hero && topic.image && heroWide && (
+            <div className="settle-3 mt-12 md:mt-16">
+              <FigureFrame caption={topic.image.alt} tone={INK_FIGURES.has(topic.image.figure) ? "ink" : "plain"} label={figureLabel}>
                 <Hero />
               </FigureFrame>
             </div>
           )}
 
-          <Blocks blocks={topic.content} />
+          {/* --------------------------- Body and rail --------------------------- */}
+          <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7 lg:col-start-2">
+              {Hero && topic.image && !heroWide && (
+                <div className="mb-10">
+                  <FigureFrame caption={topic.image.alt} label={figureLabel}>
+                    <Hero />
+                  </FigureFrame>
+                </div>
+              )}
 
-          {/* Curiosity */}
-          <aside aria-labelledby="fact" className="mt-16 bg-ink p-6 text-paper md:-mx-8 md:p-10">
-            <h2 id="fact" className="meta text-paper/70">Worth knowing</h2>
-            <p className="mt-4 font-serif text-[1.5rem] leading-snug md:text-[1.875rem]">
-              <RichText text={topic.interestingFact.text} />
-            </p>
-            {topic.interestingFact.source && (
-              <a
-                href={topic.interestingFact.source.url}
-                target="_blank"
-                rel="noreferrer"
-                className="meta mt-5 inline-block text-paper/70 underline decoration-paper/30 underline-offset-4 hover:text-paper"
-              >
-                {topic.interestingFact.source.publisher} ↗
-              </a>
-            )}
-          </aside>
-        </div>
+              <Blocks blocks={topic.content} />
 
-        <aside aria-labelledby="conn-desktop" className="hidden lg:col-span-3 lg:col-start-10 lg:block">
-          <div className="sticky top-24">
-            <h2 id="conn-desktop" className="text-lg font-semibold tracking-[-0.02em]">
-              Connected to
-            </h2>
-            <div className="mt-5">
-              <ConnectionsList connections={connections} />
+              {/* Curiosity */}
+              <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:-mx-8 md:p-10">
+                <span aria-hidden="true" className="display pointer-events-none absolute -right-4 -top-10 select-none text-[11rem] leading-none text-paper/[0.07]">
+                  {category.glyph}
+                </span>
+                <h2 id="fact" className="meta relative text-paper/70">Worth knowing</h2>
+                <p className="relative mt-4 max-w-[40ch] font-serif text-[1.5rem] leading-snug md:text-[1.875rem]">
+                  <RichText text={topic.interestingFact.text} />
+                </p>
+                {topic.interestingFact.source && (
+                  <a
+                    href={topic.interestingFact.source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="meta relative mt-5 inline-block text-paper/70 underline decoration-paper/30 underline-offset-4 hover:text-paper"
+                  >
+                    {topic.interestingFact.source.publisher} ↗
+                  </a>
+                )}
+              </aside>
             </div>
-            <Link
-              href={`/map?focus=${slug}`}
-              className="press group mt-8 flex items-center justify-between border border-ink px-4 py-3 text-[15px] font-medium hover:bg-ink hover:text-paper"
-            >
-              Open the map here <span aria-hidden="true" className="arrow">↗</span>
-            </Link>
-          </div>
-        </aside>
-      </div>
 
-      {/* ----------------------------- Fall further ----------------------------- */}
-      <section aria-labelledby="next" className="mt-28 md:mt-36">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="next" className="display text-[clamp(2.25rem,5vw,4rem)]">
-            Fall further
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            <Link href={`/map?focus=${slug}`} className="press group border border-ink px-4 py-3 text-[15px] hover:bg-paper-3">
-              Explore on the map <span aria-hidden="true" className="arrow">↗</span>
-            </Link>
-            <Link href="/random" className="press group bg-ink px-4 py-3 text-[15px] text-paper hover:bg-accent hover:text-on-accent">
-              Somewhere else entirely <span aria-hidden="true" className="arrow">↘</span>
-            </Link>
+            <aside aria-labelledby="conn" className="lg:col-span-3 lg:col-start-10">
+              <div className="lg:sticky lg:top-24">
+                <h2 id="conn" className="text-lg font-semibold tracking-[-0.02em]">
+                  Connected to
+                </h2>
+                <div className="mt-5">
+                  <ConnectionsList connections={connections} />
+                </div>
+                <EdgeLegend className="mt-6 hidden lg:block" />
+              </div>
+            </aside>
           </div>
-        </div>
-        <div className="mt-10">
-          <FallFurther suggestions={next} />
-        </div>
-      </section>
 
-      {/* -------------------------------- Sources -------------------------------- */}
-      <section aria-labelledby="sources" className="mt-24 grid gap-6 lg:grid-cols-12">
-        <h2 id="sources" className="meta text-ink-3 lg:col-span-2">Sources</h2>
-        <ol className="space-y-3 lg:col-span-8">
-          {topic.sources.map((s, i) => (
-            <li key={s.url} className="grid grid-cols-[2rem_1fr] text-[14px] leading-snug">
-              <span className="font-mono text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <a href={s.url} target="_blank" rel="noreferrer" className="topic-link">
-                  {s.title}
-                </a>
-                <span className="text-ink-3">, {s.publisher}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </article>
+          {/* ----------------------------- Fall further ----------------------------- */}
+          <section aria-labelledby="next" className="mt-28 md:mt-36">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="next" className="display text-[clamp(2.25rem,5vw,4rem)]">
+                Fall further
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                <Link href={`/map?focus=${slug}`} className="press group border border-ink px-4 py-3 text-[15px] hover:bg-paper-3">
+                  Explore on the map <span aria-hidden="true" className="arrow">↗</span>
+                </Link>
+                <Link href="/random" className="press group bg-ink px-4 py-3 text-[15px] text-paper hover:bg-accent hover:text-on-accent">
+                  Somewhere else entirely <span aria-hidden="true" className="arrow">↘</span>
+                </Link>
+              </div>
+            </div>
+            <div className="mt-10">
+              <FallFurther suggestions={next} />
+            </div>
+          </section>
+
+          {/* -------------------------------- Sources -------------------------------- */}
+          <section aria-labelledby="sources" className="mt-24 grid gap-6 lg:grid-cols-12">
+            <h2 id="sources" className="meta text-ink-3 lg:col-span-2">Sources</h2>
+            <ol className="space-y-3 lg:col-span-8">
+              {topic.sources.map((s, i) => (
+                <li key={s.url} className="grid grid-cols-[2rem_1fr] text-[14px] leading-snug">
+                  <span className="font-mono text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <a href={s.url} target="_blank" rel="noreferrer" className="topic-link">
+                      {s.title}
+                    </a>
+                    <span className="text-ink-3">, {s.publisher}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </article>
+    </ViewTransition>
   );
 }
 

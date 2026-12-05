@@ -15,7 +15,8 @@ import {
 import type { CategoryId } from "@/content/types";
 import type { GraphEdge, GraphNode } from "@/lib/content";
 import { ATLAS_RADIUS, atlasLayout, bounds, curvedEdge, focusLayout, neighbours, type Placed } from "@/lib/graph-layout";
-import { relationLabel, RELATION_LABELS } from "@/lib/relations";
+import { edgeStyle, relationLabel, RELATION_LABELS } from "@/lib/relations";
+import { EdgeLegend } from "@/components/EdgeLegend";
 import { uniqueTrail, useTrail } from "@/lib/trail";
 
 type Mode = "focus" | "atlas";
@@ -334,6 +335,20 @@ function DesktopMap({
     [active, edges],
   );
 
+  const degreeOf = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const e of edges) {
+      m.set(e.from, (m.get(e.from) ?? 0) + 1);
+      m.set(e.to, (m.get(e.to) ?? 0) + 1);
+    }
+    return m;
+  }, [edges]);
+  /** Bigger dots for topics that connect to more of the collection. */
+  const nodeRadius = (slug: string, ring: number) => {
+    if (mode === "focus" && slug === focus) return 12;
+    const d = degreeOf.get(slug) ?? 3;
+    return ring === 2 ? 3 + d * 0.35 : 4 + d * 0.62;
+  };
   const visibleEdges = edges.filter((e) => pos.has(e.from) && pos.has(e.to));
   const focusNode = byslug.get(focus)!;
   const focusConnections = neighbours(focus, edges)
@@ -370,6 +385,12 @@ function DesktopMap({
             <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
               <circle cx="1" cy="1" r="1" fill="var(--rule)" />
             </pattern>
+            <marker id="m-ink" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0 0 L10 5 L0 10 Z" fill="var(--ink)" />
+            </marker>
+            <marker id="m-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0 0 L10 5 L0 10 Z" fill="var(--accent)" />
+            </marker>
           </defs>
           <rect
             width={size.w}
@@ -413,14 +434,34 @@ function DesktopMap({
                 const touchesActive = active && (e.from === active || e.to === active);
                 const dim = active && !touchesActive;
                 const o = Math.min(a.o, b.o);
+                // Line grammar (solid / dashed with arrow / dotted) is shown where it can be read:
+                // on the focus's own edges, and on whatever is highlighted.
+                const styled = touchesFocus || touchesActive;
+                const st = edgeStyle(e.type);
+                const kScale = 1 / Math.sqrt(view.k);
+                let d: string;
+                if (mode === "atlas" && !styled) {
+                  d = curvedEdge(a, b);
+                } else {
+                  // Stop short of the target dot so arrowheads stay visible.
+                  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+                  const trim = nodeRadius(e.to, b.ring) + 4;
+                  const start = nodeRadius(e.from, a.ring) + 2;
+                  const ux = (b.x - a.x) / len;
+                  const uy = (b.y - a.y) / len;
+                  d = `M${a.x + ux * start},${a.y + uy * start} L${b.x - ux * trim},${b.y - uy * trim}`;
+                }
                 return (
                   <path
                     key={`${e.from}-${e.to}`}
-                    d={mode === "atlas" ? curvedEdge(a, b) : `M${a.x},${a.y} L${b.x},${b.y}`}
+                    d={d}
                     fill="none"
                     stroke={touchesActive ? "var(--accent)" : "var(--ink)"}
-                    strokeOpacity={o * (touchesActive ? 0.9 : touchesFocus ? 0.55 : dim ? 0.05 : mode === "atlas" ? 0.16 : 0.12)}
-                    strokeWidth={(touchesActive ? 1.75 : touchesFocus ? 1.25 : 1) / Math.sqrt(view.k)}
+                    strokeOpacity={o * (touchesActive ? 0.95 : touchesFocus ? 0.7 : dim ? 0.05 : mode === "atlas" ? 0.16 : 0.12)}
+                    strokeWidth={(styled ? st.width : 1) * kScale}
+                    strokeDasharray={styled ? st.dash : undefined}
+                    strokeLinecap="round"
+                    markerEnd={styled && st.arrow ? (touchesActive ? "url(#m-accent)" : "url(#m-ink)") : undefined}
                   />
                 );
               })}
@@ -460,7 +501,7 @@ function DesktopMap({
               const isFocus = mode === "focus" && slug === focus;
               const isActive = active === slug;
               const dim = active && !isActive && !activeNeighbours?.has(slug) && !isFocus;
-              const r = isFocus ? 11 : p.ring === 2 ? 5 : 7;
+              const r = isFocus ? 12 : nodeRadius(slug, p.ring);
               const cos = Math.cos(p.angle);
               const sin = Math.sin(p.angle);
               const anchor = isFocus ? "middle" : cos > 0.35 ? "start" : cos < -0.35 ? "end" : "middle";
@@ -610,10 +651,14 @@ function DesktopMap({
                   <span className="meta text-ink-3">{c.label}</span>
                   <span aria-hidden="true" className="arrow row-span-2 pt-1 text-ink-3 group-hover:text-accent">→</span>
                   <span className="text-[15px] font-medium leading-snug group-hover:text-accent">{c.node.shortTitle}</span>
+                  <span className="col-span-2 mt-0.5 text-[12.5px] leading-snug text-ink-3">{c.note}</span>
                 </button>
               </li>
             ))}
           </ul>
+
+          <h2 className="mt-10 text-[15px] font-semibold">Reading the lines</h2>
+          <EdgeLegend className="mt-3" />
 
           <TrailList byslug={byslug} onPick={setFocus} />
         </div>

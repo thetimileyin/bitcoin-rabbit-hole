@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { CategoryId } from "@/content/types";
 import type { GraphEdge, GraphNode } from "@/lib/content";
-import { ATLAS_RADIUS, atlasLayout, bounds, curvedEdge, neighbours } from "@/lib/graph-layout";
+import { ATLAS_RADIUS, atlasLayout, curvedEdge, neighbours } from "@/lib/graph-layout";
 
 /**
  * Homepage preview of the whole map. Every node is a real link into the map.
@@ -20,15 +20,33 @@ export function MapPreview({
   categories: { id: CategoryId; name: string }[];
 }) {
   const pos = useMemo(() => atlasLayout(nodes, categories.map((c) => c.id)), [nodes, categories]);
-  const b = bounds(pos.values());
-  const pad = 150;
-  const vb = `${b.minX - pad} ${b.minY - pad} ${b.maxX - b.minX + pad * 2} ${b.maxY - b.minY + pad * 2}`;
+  // Symmetric frame with room for the category labels that sit outside the clusters.
+  const ext = ATLAS_RADIUS + 205;
+  const vb = `${-ext} ${-ext + 10} ${ext * 2} ${ext * 2 - 40}`;
   const [active, setActive] = useState<string | null>(null);
   const near = useMemo(
     () => (active ? new Set(neighbours(active, edges).map((n) => n.slug)) : null),
     [active, edges],
   );
   const activeNode = nodes.find((n) => n.slug === active);
+  // Hubs: the most connected topics keep their labels, so the preview reads before you touch it.
+  const degree = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const e of edges) {
+      m.set(e.from, (m.get(e.from) ?? 0) + 1);
+      m.set(e.to, (m.get(e.to) ?? 0) + 1);
+    }
+    return m;
+  }, [edges]);
+  const hubs = useMemo(() => {
+    // One label per category cluster: its most connected topic.
+    const best = new Map<string, string>();
+    for (const n of nodes) {
+      const cur = best.get(n.category);
+      if (!cur || (degree.get(n.slug) ?? 0) > (degree.get(cur) ?? 0)) best.set(n.category, n.slug);
+    }
+    return new Set(best.values());
+  }, [nodes, degree]);
 
   return (
     <div className="relative">
@@ -57,7 +75,7 @@ export function MapPreview({
         <g aria-hidden="true">
           {categories.map((c, i) => {
             const a = -Math.PI / 2 + (i / categories.length) * Math.PI * 2;
-            const r = ATLAS_RADIUS + 128;
+            const r = ATLAS_RADIUS + 168;
             return (
               <text key={c.id} x={Math.cos(a) * r} y={Math.sin(a) * r} textAnchor="middle" dominantBaseline="middle" className="font-mono uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
                 {c.name.replace(" & Economics", "")}
@@ -84,18 +102,18 @@ export function MapPreview({
               <circle
                 cx={p.x}
                 cy={p.y}
-                r={isActive ? 11 : 7.5}
+                r={(isActive ? 4 : 0) + 5 + (degree.get(n.slug) ?? 3) * 0.95}
                 fill={isActive ? "var(--accent)" : isNear ? "var(--ink)" : active ? "var(--paper-3)" : "var(--ink)"}
                 stroke={isActive ? "var(--accent)" : "var(--ink)"}
                 strokeWidth={1.5}
                 style={{ transition: "r 160ms var(--ease-out), fill 160ms" }}
               />
-              {(isActive || isNear) && (
+              {(isActive || isNear || (!active && hubs.has(n.slug))) && (
                 <text
                   x={p.x}
-                  y={p.y - (isActive ? 20 : 15)}
+                  y={p.y - (isActive ? 24 : 18)}
                   textAnchor="middle"
-                  fontSize={isActive ? 24 : 18}
+                  fontSize={isActive ? 26 : 19}
                   fontWeight={isActive ? 600 : 500}
                   fill={isActive ? "var(--accent)" : "var(--ink)"}
                   stroke="var(--paper)"

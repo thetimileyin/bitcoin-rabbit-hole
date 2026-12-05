@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
+import { PageFall } from "@/components/PageFall";
 import { degree, getCategories, getTopicsByCategory, readingTime } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -10,6 +12,7 @@ export const metadata: Metadata = {
 export default function TopicsIndex() {
   const categories = getCategories();
   return (
+    <PageFall>
     <div className="mx-auto max-w-[1400px] px-4 md:px-8">
       <header className="pt-14 md:pt-20">
         <h1 className="display settle text-[clamp(3rem,9vw,8rem)]">The index</h1>
@@ -44,9 +47,11 @@ export default function TopicsIndex() {
                   <li key={t.slug} className="border-b border-rule first:border-t md:first:border-t-0">
                     <Link href={`/topics/${t.slug}`} className="group grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
                       <span>
-                        <span className="text-[1.25rem] font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent md:text-[1.375rem]">
-                          {t.title}
-                        </span>
+                        <ViewTransition name={`title-${t.slug}`} share="title-morph" default="none">
+                          <span className="inline-block text-[1.25rem] font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent md:text-[1.375rem]">
+                            {t.title}
+                          </span>
+                        </ViewTransition>
                         <span className="mt-1 block max-w-[60ch] text-[14px] leading-snug text-ink-2">{t.shortDescription}</span>
                       </span>
                       <span className="meta whitespace-nowrap text-ink-3">
@@ -61,5 +66,6 @@ export default function TopicsIndex() {
         })}
       </div>
     </div>
+    </PageFall>
   );
 }

@@ -1,3 +1,4 @@
+import { PageFall } from "@/components/PageFall";
 import type { Metadata } from "next";
 import { ExplorationMap } from "@/components/map/ExplorationMap";
 import { getCategories, getGraph, getTopic } from "@/lib/content";
@@ -21,9 +22,11 @@ export default async function MapPage({
   const categories = getCategories().map((c) => ({ id: c.id, name: c.name }));
 
   return (
+    <PageFall>
     <div className="settle">
       <h1 className="sr-only">Exploration map</h1>
       <ExplorationMap nodes={nodes} edges={edges} categories={categories} initialFocus={initialFocus} />
     </div>
+    </PageFall>
   );
 }

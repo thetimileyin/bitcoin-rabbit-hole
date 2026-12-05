@@ -233,6 +233,207 @@ a {
   animation: draw 900ms var(--ease-out) forwards;
 }
 
+/* =====================================================================
+   Topic constellation (header): hover one neighbour, quieten the rest.
+   ===================================================================== */
+.tc-node .tc-edge {
+  opacity: 0.55;
+  transition: opacity var(--dur) var(--ease-out), stroke var(--dur) var(--ease-out);
+}
+.tc-node .tc-dot,
+.tc-node .tc-label {
+  transition: opacity var(--dur) var(--ease-out), fill var(--dur) var(--ease-out);
+}
+.tc-node:hover .tc-edge,
+.tc-node:focus-visible .tc-edge {
+  opacity: 1;
+  stroke: var(--accent);
+}
+.tc-node:hover .tc-dot,
+.tc-node:focus-visible .tc-dot,
+.tc-node:hover .tc-label,
+.tc-node:focus-visible .tc-label {
+  fill: var(--accent);
+}
+.constellation:has(.tc-node:hover) .tc-node:not(:hover) {
+  opacity: 0.3;
+}
+.tc-node {
+  outline: none;
+  transition: opacity var(--dur) var(--ease-out);
+}
+.tc-node:focus-visible .tc-dot {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-opacity: 0.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tc-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: halo 3.2s var(--ease-in-out) infinite;
+  }
+}
+@keyframes halo {
+  0%, 100% { transform: scale(0.85); opacity: 0.18; }
+  50% { transform: scale(1.25); opacity: 0.06; }
+}
+
+/* =====================================================================
+   Category personalities. Same system, different voice.
+   ===================================================================== */
+
+/* History: an archive drawer. Dark plate, serif title, catalogue numbering. */
+.cat-header[data-cat="history"] {
+  background: #161513;
+  color: #f2f0ea;
+  --ink: #f2f0ea;
+  --ink-2: #cfcabd;
+  --ink-3: #a7a296;
+  --rule: #3a3833;
+  --paper: #161513;
+  --paper-2: #201f1b;
+  --accent: #ff8a5c;
+}
+.cat-header[data-cat="history"] h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-style: italic;
+}
+
+/* Money: an essay. Serif headline, generous measure. */
+.cat-header[data-cat="money"] h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+/* Technology: engineering paper. */
+.cat-header[data-cat="technology"] {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Mining: a field of hashes, fading out toward the title. */
+.cat-header[data-cat="mining"] {
+  position: relative;
+}
+.cat-header[data-cat="mining"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 9px 9px;
+  mask-image: linear-gradient(to left, black 0%, transparent 55%);
+  -webkit-mask-image: linear-gradient(to left, black 0%, transparent 55%);
+}
+
+/* Payments: a single route line runs under the header. */
+.cat-header[data-cat="payments"] {
+  border-bottom: 2px dashed var(--accent);
+}
+
+/* Privacy: the title arrives redacted, then the bar lifts. */
+.redact {
+  position: relative;
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-header[data-cat="privacy"] .redact {
+    background: linear-gradient(var(--ink), var(--ink)) no-repeat right / 0% 82%;
+    animation: unredact 1100ms var(--ease-in-out) 350ms both;
+  }
+  @keyframes unredact {
+    from { background-size: 100% 82%; color: transparent; }
+    55% { color: transparent; }
+    to { background-size: 0% 82%; color: inherit; }
+  }
+}
+
+/* =====================================================================
+   Reading progress (topic pages). Scroll-driven, no JavaScript.
+   ===================================================================== */
+.read-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .read-progress {
+      display: block;
+      position: fixed;
+      top: 4rem;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 41;
+      background: var(--accent);
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* =====================================================================
+   Page transitions: going deeper means falling. Old page lifts away,
+   the new one rises from below. Header stays anchored.
+   ===================================================================== */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.fall) {
+  animation: 160ms var(--ease-in-out) both vt-lift;
+}
+::view-transition-new(.fall) {
+  animation: 460ms var(--ease-out) 90ms both vt-rise;
+}
+@keyframes vt-lift {
+  to { opacity: 0; transform: translateY(-28px); filter: blur(2px); }
+}
+@keyframes vt-rise {
+  from { opacity: 0; transform: translateY(48px); }
+}
+/* Shared topic titles morph from the link you clicked into the page heading. */
+::view-transition-group(.title-morph) {
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-image-pair(.title-morph) {
+  animation-name: vt-soften;
+}
+@keyframes vt-soften {
+  35% { filter: blur(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* Homepage trail: each step indents further, like falling down stairs. */
 .step-indent {
   margin-left: calc(var(--i) * 0.75rem);

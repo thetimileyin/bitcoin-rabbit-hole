@@ -4,7 +4,7 @@ import { getCategories } from "@/lib/content";
 export function SiteFooter() {
   const categories = getCategories();
   return (
-    <footer className="mt-32 border-t border-rule">
+    <footer className="mt-24 border-t border-rule md:mt-32">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 py-14 md:grid-cols-12 md:px-8">
         <div className="md:col-span-5">
           <p className="display text-3xl md:text-4xl">

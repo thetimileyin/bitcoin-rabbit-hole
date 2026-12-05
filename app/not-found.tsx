@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { PageFall } from "@/components/PageFall";
 
 export default function NotFound() {
   return (
+    <PageFall>
     <section className="mx-auto flex min-h-[70dvh] max-w-[1400px] flex-col justify-center px-4 md:px-8">
       <p className="kicker text-ink-3">404</p>
       <h1 className="display mt-4 max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)]">This hole doesn't go anywhere.</h1>
@@ -17,5 +19,6 @@ export default function NotFound() {
         </Link>
       </div>
     </section>
+    </PageFall>
   );
 }

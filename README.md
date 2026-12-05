@@ -39,7 +39,7 @@ Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript
 
 Set `publishedStatus: "draft"` to hide a topic everywhere: pages, map, index and random discovery.
 
-To give a topic a visual, set `image.figure` to one of the figures in `components/figures/`. Without one, the page shows a typographic fallback.
+To give a topic a visual, set `image.figure` to one of the figures in `components/figures/`. Every topic page also opens with a small map of its own connections, so a topic without a figure still has a visual of its own.
 
 ## Architecture notes
 

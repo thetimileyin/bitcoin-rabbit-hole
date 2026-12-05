@@ -50,7 +50,7 @@ Written before implementation. It records what the research showed and why the p
 - **Type.** *Geist* (a neutral grotesque, Swiss) for display and interface. *Source Serif 4* for reading. This is an encyclopedia, and long-form explanation reads better in a serif with optical sizes. *Geist Mono* for technical metadata: hashes, block heights, units, reading time. Emphasis uses italic in the same family, never a mixed family.
 - **Colour.** Paper `#F2F0EA`, ink `#161513`, graphite neutrals, and **one accent: signal vermilion `#C8410B`** (4.9:1 on paper). It nods to Bitcoin without being Bitcoin orange `#F7931A`, which appears nowhere. The accent is used for: the current node, inline links on hover, the random-discovery action and data marks in diagrams. A dark theme follows the system setting.
 - **Shape.** Square corners everywhere (radius 0). Hairline 1px rules instead of cards. Elevation only for floating panels on the map.
-- **Imagery.** Instead of stock photos, every topic gets a real **figure**: a diagram, chart or interactive demo built from accurate data (live SHA-256 in the browser, a supply curve computed from the issuance schedule, the genesis block's actual coinbase bytes, a payment channel whose balance you can move). Topics without a figure get a deliberate typographic fallback (the title's initial plus the category glyph) rather than an empty frame.
+- **Imagery.** Instead of stock photos, every topic gets a real **figure**: a diagram, chart or interactive demo built from accurate data (live SHA-256 in the browser, a supply curve computed from the issuance schedule, the genesis block's actual coinbase bytes, a payment channel whose balance you can move). Every topic header also carries a small constellation of its own connections, so topics without a figure still open with a meaningful visual rather than an empty frame.
 - **Motion.** Purposeful only:
   - the map recentres smoothly when you change focus (state change);
   - random discovery shuffles titles like a departure board for about a second before landing (anticipation);
@@ -64,3 +64,22 @@ Written before implementation. It records what the research showed and why the p
 - Visible focus rings (2px accent offset). Touch targets of at least 44px.
 - Text contrast of at least 4.5:1 in both themes.
 - Figures have a `figcaption` and an SVG `title`/`desc`.
+
+## 5. Refinement pass
+
+- **Category voices.** The same system speaks differently per category:
+  - *History* is an archive plate (dark ground, serif italic title).
+  - *Money* is an essay (serif title).
+  - *Technology* sits on engineering paper.
+  - *Mining* has a fading field of hash dots.
+  - *Privacy* titles arrive redacted, then the bar lifts.
+  - *Payments* close with a dashed route line.
+  - *Basics* stays plain.
+- **Topic constellation.** Each header shows the topic's own neighbourhood. Every node is a link.
+- **Line grammar.** The same three line styles are used in every graph:
+  - solid: built on, or came before;
+  - dashed with an arrow: leads to, or explains;
+  - dotted: related, or contrasting.
+  
+  Map node size reflects how connected a topic is.
+- **Falling transitions.** React `<ViewTransition>` makes the old page lift away while the new one rises, the header stays anchored, and the title you clicked morphs into the next page's heading. A scroll-driven progress line tracks reading. All of it switches off under reduced motion.
