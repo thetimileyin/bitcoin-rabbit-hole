@@ -111,9 +111,9 @@ export default function Home() {
             <span className="text-ink-3">Fall into </span>
             {categories.map((c, i) => (
               <Fragment key={c.id}>
-                <a href={`#cat-${c.id}`} className="text-ink transition-colors duration-200 hover:text-accent focus-visible:text-accent">
+                <Link href={`/topics#${c.id}`} className="text-ink transition-colors duration-200 hover:text-accent focus-visible:text-accent">
                   {c.phrase}
-                </a>
+                </Link>
                 <span className="text-ink-3">
                   {i < categories.length - 2 ? ", " : i === categories.length - 2 ? " or " : "."}
                 </span>
@@ -129,7 +129,7 @@ export default function Home() {
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c, i) => (
-            <div key={c.id} id={`cat-${c.id}`} className={`scroll-mt-28 ${i === 0 ? "sm:col-span-2" : ""}`}>
+            <div key={c.id} className={i === 0 ? "sm:col-span-2" : undefined}>
               <CategoryCard data={categoryCard(c.id, edges)} wide={i === 0} />
             </div>
           ))}
