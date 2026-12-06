@@ -120,11 +120,11 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
               {/* Curiosity */}
               <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:-mx-8 md:p-10">
-                <span aria-hidden="true" className="display pointer-events-none absolute -right-4 -top-10 select-none text-[11rem] leading-none text-paper/[0.07]">
+                <span aria-hidden="true" className="display pointer-events-none absolute -right-3 -top-7 select-none text-[7rem] leading-none text-paper/[0.07] sm:-right-4 sm:-top-10 sm:text-[11rem]">
                   {category.glyph}
                 </span>
                 <h2 id="fact" className="meta relative text-paper/70">Worth knowing</h2>
-                <p className="relative mt-4 max-w-[40ch] font-serif text-[1.5rem] leading-snug md:text-[1.875rem]">
+                <p className="relative mt-4 max-w-[40ch] pr-16 font-serif text-[1.5rem] leading-snug md:pr-28 md:text-[1.875rem]">
                   <RichText text={topic.interestingFact.text} />
                 </p>
                 {topic.interestingFact.source && (
@@ -160,7 +160,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           </div>
 
           {/* ----------------------------- Fall further ----------------------------- */}
-          <section aria-labelledby="next" className="mt-28 md:mt-36">
+          <section aria-labelledby="next" className="mt-20 md:mt-36">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="next" className="display text-[clamp(2.25rem,5vw,4rem)]">
                 Fall further
@@ -180,7 +180,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           </section>
 
           {/* ------------------------- Sources and contributions ------------------------- */}
-          <div className="mt-24 grid gap-12 lg:grid-cols-12 lg:gap-y-16">
+          <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-y-16">
             <section aria-labelledby="sources" className="lg:col-span-10 lg:col-start-2">
               <h2 id="sources" className="meta text-ink-3">Sources</h2>
               <ol className="mt-4 space-y-3">

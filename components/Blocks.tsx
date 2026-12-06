@@ -85,13 +85,15 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "timeline":
       return (
+        // Date column, then the rail centred in the gap so the date and the text sit the same distance from it.
+        // Markers line up with the middle of the first line of text (py-3 + half of a 26px line).
         <ol className="relative my-10 font-sans">
-          <span aria-hidden="true" className="absolute bottom-2 left-[7.25rem] top-2 hidden w-[0.5px] bg-rule sm:block" />
+          <span aria-hidden="true" className="absolute bottom-[25px] left-[calc(6.5rem+1.25rem)] top-[25px] hidden w-[0.5px] bg-rule sm:block" />
           {b.events.map((e, i) => (
-            <li key={i} className="relative grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-8">
-              <span className="font-mono text-[13px] text-ink-3 sm:pt-[3px] sm:text-right">{e.date}</span>
-              <span aria-hidden="true" className="absolute left-[7rem] top-[1.15rem] hidden h-2 w-2 bg-ink sm:block" />
-              <span className="text-[16px] leading-relaxed">
+            <li key={i} className="relative grid gap-1 py-3 sm:grid-cols-[6.5rem_1fr] sm:gap-10">
+              <span className="font-mono text-[13px] leading-[26px] text-ink-3 sm:text-right">{e.date}</span>
+              <span aria-hidden="true" className="absolute left-[calc(6.5rem+1.25rem-3.5px)] top-[21.5px] hidden h-[7px] w-[7px] bg-ink sm:block" />
+              <span className="text-[16px] leading-[26px]">
                 <RichText text={e.text} />
               </span>
             </li>

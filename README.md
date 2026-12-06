@@ -84,6 +84,7 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
 - **External sources**: all 44 URLs checked. 41 return 200 directly. The 3 that block automated requests (IMF, BLS) were confirmed in a browser.
 - **Accessibility**: an axe-core WCAG 2.2 AA plus best-practice audit of all 30 routes is clean in light and dark themes.
 - **Keyboard**: Tab and Enter work on map nodes, arrow keys pan, and +, −, 0 and F zoom, reset and fit.
+- **Spacing**: `scripts/qa/spacing.js` measures glyphs and small marks (dots, squares, icons) and flags any on the same line that touch or sit under 6px apart.
 - **Layout**: `scripts/qa/overflow.js` sweeps every page at 1440, 1024, 768 and 375px. It checks for sideways scroll, text escaping its card or frame, and clipped content. The last run found 0 issues.
 - **Demos and logic**:
   - live SHA-256 output matches the standard "abc" test vector;
