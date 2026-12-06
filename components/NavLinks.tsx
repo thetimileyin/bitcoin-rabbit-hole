@@ -4,6 +4,7 @@ import { IconArrowDownRight } from "@/components/icons";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { DepthLink } from "./Depth";
 
 const links = [
   { href: "/topics", label: "Topics" },
@@ -15,6 +16,7 @@ export function NavLinks() {
   const pathname = usePathname();
   return (
     <nav aria-label="Primary" className="flex items-center gap-0.5 md:gap-2">
+      <DepthLink />
       {links.map((l) => {
         const active = pathname === l.href || (l.href === "/topics" && pathname.startsWith("/topics/"));
         return (

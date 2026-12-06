@@ -1,8 +1,7 @@
 import { IconArrowUpRight } from "@/components/icons";
 import type { Block } from "@/content/types";
 import { RichText } from "./RichText";
-import { FigureFrame } from "./figures/Frame";
-import { FIGURES, INK_FIGURES, INTERACTIVE_FIGURES } from "./figures";
+import { Figure } from "./figures/Figure";
 
 /** Renders a topic's body. Each block type has its own typographic treatment. */
 export function Blocks({ blocks }: { blocks: Block[] }) {
@@ -106,19 +105,11 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
           <span className="break-all font-mono text-[15px] text-ink-2">{b.text}</span>
         </div>
       );
-    case "figure": {
-      const F = FIGURES[b.figure];
+    case "figure":
       return (
         <div className="my-12 font-sans md:-mx-8">
-          <FigureFrame
-            caption={b.caption}
-            tone={INK_FIGURES.has(b.figure) ? "ink" : "plain"}
-            label={INTERACTIVE_FIGURES.has(b.figure) ? "Try it" : "Fig."}
-          >
-            <F />
-          </FigureFrame>
+          <Figure id={b.figure} caption={b.caption} />
         </div>
       );
-    }
   }
 }

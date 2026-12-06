@@ -4,6 +4,7 @@ import { PageFall } from "@/components/PageFall";
 import { Fragment, ViewTransition } from "react";
 import { Section } from "@/components/Section";
 import { MapPreview } from "@/components/map/MapPreview";
+import { LivePulse } from "@/components/LivePulse";
 import { CategoryCard, type CategoryCardData } from "@/components/CategoryCard";
 import type { CategoryId } from "@/content/types";
 import {
@@ -72,6 +73,7 @@ export default function Home() {
   const genesis = getTopic("genesis-block")!;
   const pow = getTopic("proof-of-work")!;
   const anon = getTopic("is-bitcoin-anonymous")!;
+  const live = ["blockchain", "proof-of-work", "mining-difficulty"].map((s) => getTopic(s)!);
 
   return (
     <PageFall>
@@ -193,6 +195,30 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* ============================== Right now ============================== */}
+      <Section id="now" label="Right now" title="The network is running while you read.">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-8">
+            <LivePulse />
+          </div>
+          <div className="lg:col-span-4 lg:border-l-[0.5px] lg:border-rule lg:pl-8">
+            <p className="meta text-ink-3">What you're looking at</p>
+            <ul className="mt-3">
+              {live.map((t) => (
+                <li key={t.slug} className="border-t-[0.5px] border-rule first:border-t-0">
+                  <Link href={`/topics/${t.slug}`} className="group block py-4">
+                    <span className="flex items-center gap-2 text-[17px] font-medium transition-colors group-hover:text-accent">
+                      {t.title} <IconArrowRight className="arrow text-ink-3 group-hover:text-accent" />
+                    </span>
+                    <span className="mt-1 block text-[14px] leading-relaxed text-ink-2">{t.shortDescription}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
       {/* ======================= One question leads to another ======================= */}
       <Section
         id="trail"
@@ -263,9 +289,14 @@ export default function Home() {
         label="Anywhere"
         title="Not sure where to begin? Let chance decide."
         aside={
-          <Link href="/random" className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
-            Take me somewhere <IconArrowDownRight className="arrow" />
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/random" className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
+              Take me somewhere <IconArrowDownRight className="arrow" />
+            </Link>
+            <Link href="/play" className="press group flex items-center gap-3 whitespace-nowrap border-[0.5px] border-rule px-6 py-4 text-[16px] bloom">
+              Find the thread <IconArrowRight className="arrow" />
+            </Link>
+          </div>
         }
       />
     </PageFall>

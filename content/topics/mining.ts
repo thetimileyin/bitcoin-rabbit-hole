@@ -73,6 +73,7 @@ export const mining: Topic[] = [
       { type: "h", text: "How the puzzle works" },
       { type: "p", text: "A [[sha-256|SHA-256]] hash looks random. Change one character of the input and the output changes completely. So there is no clever way to find an input whose hash starts with many zeros. You can only keep trying. Each extra zero in hexadecimal makes the search 16 times longer on average. Try it in the demonstration above." },
       { type: "p", text: "In Bitcoin, the thing being hashed is an 80-byte block header, and the target is set by the [[mining-difficulty|difficulty]]. The miner changes the nonce, and other fields when the nonce runs out, until a hash comes in under the target." },
+      { type: "figure", figure: "live-network", caption: "The real network, right now. Block data from mempool.space, refreshed every 30 seconds." },
       { type: "h", text: "Why it secures the ledger" },
       { type: "p", text: "Nodes follow the chain with the most accumulated work. To rewrite a past transaction, an attacker would have to redo the work for that block and every block since, then overtake the honest network. As blocks pile up on top of a transaction, that becomes impractical. This is why waiting for several confirmations matters." },
       { type: "quote", text: "The proof-of-work also solves the problem of determining representation in majority decision making.", cite: "Bitcoin whitepaper, section 4", href: "https://bitcoin.org/bitcoin.pdf" },
@@ -152,6 +153,7 @@ export const mining: Topic[] = [
         "Every node calculates the new difficulty for itself from block timestamps. No one announces it.",
         "*Difficulty* is a friendlier way of expressing the *target*, the number a block hash must fall below. Higher difficulty means a lower target.",
       ] },
+      { type: "figure", figure: "retarget-sim", caption: "Change how much mining there is, then run a 2,016-block period and watch the network adjust. A simplified model: real block times also vary at random." },
       { type: "p", text: "The first block, the [[genesis-block|genesis block]], was mined at difficulty 1, the lowest the protocol allows. Every later difficulty is measured relative to that starting point." },
     ],
     interestingFact: {

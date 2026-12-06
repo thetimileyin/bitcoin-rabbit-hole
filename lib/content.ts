@@ -1,4 +1,4 @@
-import { allTopics, categories, quizzes, relationships } from "@/content";
+import { allTopics, categories, predictions, quizzes, relationships } from "@/content";
 import type {
   QuizQuestion,
   Block,
@@ -14,7 +14,7 @@ import { RELATION_LABELS } from "./relations";
 /* ------------------------------------------------------------------ */
 /* Validation runs once at module load. A broken link fails the build. */
 /* ------------------------------------------------------------------ */
-const problems = validateContent(allTopics, relationships, categories, quizzes);
+const problems = validateContent(allTopics, relationships, categories, quizzes, predictions);
 if (problems.length > 0) {
   throw new Error(
     `Content validation failed:\n${problems.map((p) => `  - ${p}`).join("\n")}`,

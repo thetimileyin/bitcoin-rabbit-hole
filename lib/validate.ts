@@ -1,4 +1,4 @@
-import type { Block, Category, QuizQuestion, Relationship, Topic } from "@/content/types";
+import type { Block, Category, FigureId, Prediction, QuizQuestion, Relationship, Topic } from "@/content/types";
 
 const LINK_RE = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
 
@@ -37,6 +37,7 @@ export function validateContent(
   relationships: Relationship[],
   categories: Category[],
   quizzes: Record<string, QuizQuestion[]> = {},
+  predictions: Partial<Record<FigureId, Prediction>> = {},
 ): string[] {
   const problems: string[] = [];
   const slugs = new Set<string>();
@@ -120,6 +121,17 @@ export function validateContent(
         }
       }
     });
+  }
+
+  // Guess-first questions on interactive figures.
+  for (const [fig, p] of Object.entries(predictions)) {
+    if (!p) continue;
+    const where = `prediction for ${fig}`;
+    if (p.options.length < 2 || p.options.length > 4) problems.push(`${where}: needs 2 to 4 options`);
+    if (p.answer < 0 || p.answer >= p.options.length) problems.push(`${where}: answer index out of range`);
+    for (const text of [p.question, p.explain, ...p.options]) {
+      if (/[—–]/.test(text)) problems.push(`${where}: contains an em/en dash`);
+    }
   }
 
   return problems;

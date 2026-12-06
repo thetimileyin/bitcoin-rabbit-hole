@@ -36,6 +36,7 @@ export const payments: Topic[] = [
         "**Invoices** say what to pay and to whom. See [[lightning-invoice|Lightning invoices]].",
         "**Onion routing** means each hop knows only the previous and next hop, not the sender and the final recipient.",
       ] },
+      { type: "figure", figure: "ln-router", caption: "Send a payment to Dave across real-looking channels. Each routing node charges 1 sat plus 0.1% of what it forwards. Balances are illustrative." },
       { type: "h", text: "The trade-offs" },
       { type: "p", text: "Lightning needs online nodes, enough liquidity on each side of every channel, and routes that can carry the amount. Large payments are harder to route than small ones. Many people use custodial Lightning wallets for convenience, which brings back a trusted third party. Lightning is best understood as an extra layer for payments, not a replacement for on-chain bitcoin." },
     ],

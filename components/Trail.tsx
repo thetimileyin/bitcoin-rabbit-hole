@@ -35,7 +35,9 @@ export function TrailBreadcrumb({
   if (path.length === 0) return <div className="h-6" aria-hidden="true" />;
   return (
     <nav aria-label="Your trail" className="settle flex h-6 min-w-0 items-center gap-2 overflow-hidden">
-      <span className="meta shrink-0 text-ink-3">Your trail</span>
+      <Link href="/fall" className="meta shrink-0 text-ink-3 hover:text-accent">
+        Your fall · {trail.length} deep
+      </Link>
       <ol ref={listRef} className="no-scrollbar flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap">
         {path.map((s) => (
           <li key={s} className="flex items-center gap-2">

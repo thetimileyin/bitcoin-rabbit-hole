@@ -37,6 +37,8 @@ export function SiteFooter() {
             <li><Link className="topic-link no-underline hover:underline" href="/topics">All topics</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/map">Exploration map</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/random">Take me somewhere</Link></li>
+            <li><Link className="topic-link no-underline hover:underline" href="/play">Find the thread</Link></li>
+            <li><Link className="topic-link no-underline hover:underline" href="/fall">Your fall</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/contribute">Contribute</Link></li>
           </ul>
         </nav>

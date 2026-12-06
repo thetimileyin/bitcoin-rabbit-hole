@@ -4,8 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { Blocks } from "@/components/Blocks";
-import { FigureFrame } from "@/components/figures/Frame";
-import { FIGURES, INK_FIGURES, INTERACTIVE_FIGURES } from "@/components/figures";
+import { Figure } from "@/components/figures/Figure";
 import { RandomArrival } from "@/components/RandomArrival";
 import { RichText } from "@/components/RichText";
 import { TopicConstellation } from "@/components/TopicConstellation";
@@ -51,9 +50,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const next = suggestNext(slug, 3);
   const minutes = readingTime(topic);
   const titles = Object.fromEntries(getPublishedTopics().map((t) => [t.slug, t.shortTitle]));
-  const Hero = topic.image ? FIGURES[topic.image.figure] : null;
   const heroWide = topic.image?.size !== "inset";
-  const figureLabel = topic.image && INTERACTIVE_FIGURES.has(topic.image.figure) ? "Try it" : "Fig.";
 
   return (
     <ViewTransition key={slug} enter="fall" exit="fall" default="none">
@@ -104,22 +101,18 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
         <div className="mx-auto max-w-[1400px] px-4 md:px-8">
           {/* ----------------------------- Hero figure ----------------------------- */}
-          {Hero && topic.image && heroWide && (
+          {topic.image && heroWide && (
             <div className="settle-3 mt-12 md:mt-16">
-              <FigureFrame caption={topic.image.alt} tone={INK_FIGURES.has(topic.image.figure) ? "ink" : "plain"} label={figureLabel}>
-                <Hero />
-              </FigureFrame>
+              <Figure id={topic.image.figure} caption={topic.image.alt} />
             </div>
           )}
 
           {/* --------------------------- Body and rail --------------------------- */}
           <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7 lg:col-start-2">
-              {Hero && topic.image && !heroWide && (
+              {topic.image && !heroWide && (
                 <div className="mb-10">
-                  <FigureFrame caption={topic.image.alt} label={figureLabel}>
-                    <Hero />
-                  </FigureFrame>
+                  <Figure id={topic.image.figure} caption={topic.image.alt} />
                 </div>
               )}
 

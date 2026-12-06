@@ -138,6 +138,7 @@ export const money: Topic[] = [
     },
     content: [
       { type: "p", text: "Add up the series 210,000 × (50 + 25 + 12.5 + …) and you get 21 million. Because [[satoshi-unit|satoshis]] can't be split on-chain, each halving rounds down, so the true maximum is about 20,999,999.98 BTC. The chart above is calculated from the actual issuance rule, not drawn by hand." },
+      { type: "figure", figure: "halving-scrubber", caption: "Drag through Bitcoin's whole issuance schedule. Rewards and totals are calculated from the protocol rule; dates after the last halving assume ten-minute blocks." },
       { type: "timeline", events: [
         { date: "2009", text: "Block reward: 50 BTC." },
         { date: "Nov 2012", text: "First halving, to 25 BTC." },

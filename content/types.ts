@@ -48,7 +48,22 @@ export type FigureId =
   | "invoice-anatomy"
   | "channel-balance"
   | "genesis-hex"
-  | "pizza-ledger";
+  | "pizza-ledger"
+  | "utxo-picker"
+  | "halving-scrubber"
+  | "retarget-sim"
+  | "ln-router"
+  | "live-network";
+
+/** A quick guess asked before an interactive figure shows its result. */
+export interface Prediction {
+  question: string;
+  options: string[];
+  /** Index into `options`. */
+  answer: number;
+  /** One or two sentences shown after the guess. */
+  explain: string;
+}
 
 export type Block =
   | { type: "p"; text: string }

@@ -13,7 +13,7 @@ export const history: Topic[] = [
       "Every Bitcoin block points back to the one before it, except one. The genesis block, block 0, was mined by Satoshi Nakamoto on 3 January 2009. It is written into the software itself, and it carries a message that has become part of Bitcoin's identity.",
     image: {
       figure: "genesis-hex",
-      alt: "The genesis block's coinbase data shown as raw hexadecimal bytes, with the embedded Times headline decoded beside it.",
+      alt: "The genesis block's coinbase data as raw hexadecimal bytes. Point at a byte, or use the arrow keys, to decode the hidden headline.",
       size: "wide",
     },
     content: [

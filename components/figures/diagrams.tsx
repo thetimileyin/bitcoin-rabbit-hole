@@ -506,50 +506,6 @@ export function InvoiceAnatomy() {
 }
 
 /* ------------------------------------------------------------------ */
-const GENESIS_MESSAGE = "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks";
-
-export function GenesisHex() {
-  const prefix = ["04", "ff", "ff", "00", "1d", "01", "04", "45"];
-  const msgBytes = Array.from(new TextEncoder().encode(GENESIS_MESSAGE)).map((b) =>
-    b.toString(16).padStart(2, "0"),
-  );
-  const all = [...prefix.map((b) => ({ b, msg: false, c: "" })), ...msgBytes.map((b, i) => ({ b, msg: true, c: GENESIS_MESSAGE[i] }))];
-  const rows: (typeof all)[] = [];
-  for (let i = 0; i < all.length; i += 16) rows.push(all.slice(i, i + 16));
-  return (
-    <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-end">
-      <div className="overflow-x-auto" tabIndex={0} aria-label="Hexadecimal bytes of the genesis block coinbase">
-        <table className="font-mono text-[11px] leading-6 sm:text-[13px]">
-          <tbody>
-            {rows.map((row, r) => (
-              <tr key={r}>
-                <td className="pr-4 text-[#f2f0ea]/65">{(r * 16).toString(16).padStart(4, "0")}</td>
-                {row.map((x, i) => (
-                  <td key={i} className={`pr-[0.6ch] ${x.msg ? "text-[#f2f0ea]" : "text-[#f2f0ea]/65"}`}>{x.b}</td>
-                ))}
-                {Array.from({ length: 16 - row.length }).map((_, i) => (
-                  <td key={`pad-${i}`} className="pr-[0.6ch]" aria-hidden="true" />
-                ))}
-                <td className="pl-4 whitespace-pre text-[#ff8a5c]">
-                  {row.map((x) => (x.msg ? x.c : "·")).join("")}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <p className="meta text-[#f2f0ea]/65">Decoded</p>
-        <p className="mt-3 max-w-[22ch] font-serif text-2xl italic leading-snug text-[#f2f0ea] sm:text-3xl">
-          “{GENESIS_MESSAGE}”
-        </p>
-        <p className="meta mt-4 text-[#f2f0ea]/65">Block 0 · 2009-01-03 18:15:05 UTC</p>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 export function PizzaLedger() {
   return (
     <div className="mx-auto max-w-md border-[0.5px] border-rule bg-paper font-mono text-[13px]">

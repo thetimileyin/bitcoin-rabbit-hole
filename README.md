@@ -24,6 +24,9 @@ Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript
 | `/topics/[slug]` | 25 statically generated topic pages |
 | `/map?focus=slug` | Exploration map (desktop canvas, mobile radial explorer) |
 | `/random` | "Take me somewhere" |
+| `/play` | Find the thread: get from one topic to another through their connections, in as few steps as you can |
+| `/fall` | Your fall: the path you've read, drawn across the map, with a downloadable image |
+| `/api/pulse` | Latest blocks and the next difficulty adjustment from mempool.space, cached for 30 seconds on the server |
 | `/contribute` | How to contribute, editorial standards, review process, credits |
 
 ## Contributions
@@ -59,11 +62,14 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
 - **Content is separate from UI.** Components read it through `lib/content.ts`, which validates it when the module loads, so a broken relationship fails `next build`.
 - **One relationship list** drives topic pages, "fall further" suggestions and the map, so they can't disagree.
 - **The map is custom SVG** (`components/map/`). It uses deterministic layouts (`lib/graph-layout.ts`), not a physics engine or a graph library.
-- **"Your trail"** is stored in `sessionStorage` (`lib/trail.ts`).
+- **"Your trail"** is stored in `sessionStorage` (`lib/trail.ts`). It also drives the header's depth counter and the page vignette (`components/Depth.tsx`).
 - **Figures** in `components/figures/` are built from real rules or data:
   - the supply curve is computed from the issuance schedule;
   - the genesis bytes are the actual coinbase message;
-  - the SHA-256 and proof-of-work demos use the browser's Web Crypto API.
+  - the SHA-256 and proof-of-work demos use the browser's Web Crypto API;
+  - the coin picker, halving scrubber, difficulty retarget and Lightning router (`toys.tsx`) follow the real rules: transaction sizes and dust, the halving schedule, the 2,016-block retarget with its ×4 limit, and routing fees worked backwards from the recipient;
+  - some figures ask for a guess first (`content/predictions.ts`, shown by `Predict.tsx`);
+  - the live network figure reads `/api/pulse`, so visitors' browsers only talk to this site.
 - **Icons** are [MingCute](https://www.mingcute.com/) (Core Regular, Apache-2.0), via `@mingcute/react`, wrapped in `components/icons.tsx`.
 - **Buttons** use a shared `.bloom` hover: an orange copy of the label, masked by a circle, opens from where the pointer entered, so the text changes colour exactly where the orange reaches (`components/BloomPointer.tsx`).
 - **Design tokens** (colour, type, motion) are CSS variables in `app/globals.css`, with a dark theme that follows the system setting. All motion respects `prefers-reduced-motion`.

@@ -108,6 +108,7 @@ export const technology: Topic[] = [
       { type: "p", text: "Think of UTXOs as banknotes of any size. You can't tear a note in half. To pay, you hand over whole notes and get change back. A [[bitcoin-transaction|transaction]] does exactly that: it consumes whole UTXOs as inputs and creates new ones as outputs. One output goes to the recipient, and usually one goes back to you as change." },
       { type: "h", text: "The fee is what's left over" },
       { type: "p", text: "Bitcoin transactions don't state a fee. The fee is simply the inputs minus the outputs. Forget to add a change output, and the whole difference goes to the miner. Wallets do this arithmetic for you." },
+      { type: "figure", figure: "utxo-picker", caption: "Pick which coins to spend. Fees here assume 10 sats per virtual byte and standard single-signature (P2WPKH) inputs and outputs." },
       { type: "h", text: "Why this design" },
       { type: "list", items: [
         "**Easy to verify.** A [[bitcoin-nodes|node]] only needs to check that each input exists in the UTXO set and is spent once.",

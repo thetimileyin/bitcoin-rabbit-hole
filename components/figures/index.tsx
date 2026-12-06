@@ -3,6 +3,8 @@ import type { ComponentType } from "react";
 import * as D from "./diagrams";
 import * as C from "./charts";
 import * as I from "./interactive";
+import * as T from "./toys";
+import { LiveNetworkFigure } from "@/components/LivePulse";
 
 export const FIGURES: Record<FigureId, ComponentType> = {
   "bitcoin-overview": D.BitcoinOverview,
@@ -25,12 +27,26 @@ export const FIGURES: Record<FigureId, ComponentType> = {
   "ln-route": D.LnRoute,
   "invoice-anatomy": D.InvoiceAnatomy,
   "channel-balance": I.ChannelBalance,
-  "genesis-hex": D.GenesisHex,
+  "genesis-hex": T.GenesisDecoder,
   "pizza-ledger": D.PizzaLedger,
+  "utxo-picker": T.UtxoPicker,
+  "halving-scrubber": T.HalvingScrubber,
+  "retarget-sim": T.RetargetSim,
+  "ln-router": T.LnRouter,
+  "live-network": LiveNetworkFigure,
 };
 
 /** Figures that read best on a dark "artefact" panel in both themes. */
 export const INK_FIGURES = new Set<FigureId>(["genesis-hex"]);
 
 /** Interactive figures get a different label so people know to touch them. */
-export const INTERACTIVE_FIGURES = new Set<FigureId>(["pow-miner", "sha256-live", "channel-balance"]);
+export const INTERACTIVE_FIGURES = new Set<FigureId>([
+  "pow-miner",
+  "sha256-live",
+  "channel-balance",
+  "genesis-hex",
+  "utxo-picker",
+  "halving-scrubber",
+  "retarget-sim",
+  "ln-router",
+]);
