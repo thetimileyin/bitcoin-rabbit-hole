@@ -244,7 +244,7 @@ export default function Home() {
                   <Link href={`/topics/${s.topic.slug}`} className="group flex items-baseline gap-4 border-t-[0.5px] border-rule py-3 md:gap-6">
                     <span className="meta w-6 shrink-0 text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <ViewTransition name={`title-${s.topic.slug}`} share="title-morph" default="none">
-                      <span className="display text-[1.5rem] leading-[1.05] transition-colors group-hover:text-accent md:text-[2rem]">
+                      <span className="display text-[1.25rem] leading-[1.1] transition-colors group-hover:text-accent sm:text-[1.5rem] sm:leading-[1.05] md:text-[2rem]">
                         {s.topic.title}
                       </span>
                     </ViewTransition>

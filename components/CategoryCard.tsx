@@ -18,7 +18,8 @@ export interface CategoryCardData {
  * A category as a card. At rest it shows what the category is about and a tiny map
  * of its topics (short stubs point to connections that leave the category).
  * On hover or keyboard focus the description gives way to the topic list, and
- * pointing at a topic lights up its dot. Touch screens always show the list.
+ * pointing at a topic lights up its dot. Touch screens show the list, except
+ * on phones, where the card stays compact and opens the category in the index.
  */
 export function CategoryCard({ data, wide = false }: { data: CategoryCardData; wide?: boolean }) {
   const [active, setActive] = useState<string | null>(null);
@@ -80,7 +81,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
       </div>
 
       {/* Name: a stretched link, so the whole card opens the category in the index. */}
-      <h3 className={`mt-auto pt-10 font-semibold tracking-[-0.025em] ${wide ? "text-[2.25rem] md:text-[2.75rem]" : "text-[1.5rem]"} leading-[1.05]`}>
+      <h3 className={`mt-auto pt-6 font-semibold sm:pt-10 tracking-[-0.025em] ${wide ? "text-[2.25rem] md:text-[2.75rem]" : "text-[1.5rem]"} leading-[1.05]`}>
         <Link href={`/topics#${data.id}`} className="cc-name outline-none after:absolute after:inset-0 after:content-['']">
           {data.name}
         </Link>

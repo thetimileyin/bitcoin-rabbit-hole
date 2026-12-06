@@ -180,7 +180,7 @@ a {
 
 /* Arrow nudges on hover for "go somewhere" links. */
 .arrow {
-  display: inline-block;
+  /* Icons are inline-block already; no display here, so utilities like "hidden" still apply. */
   transition: transform var(--dur) var(--ease-out);
 }
 .group:hover .arrow,
@@ -507,6 +507,15 @@ a {
   display: inline-block;
   transition: transform var(--dur-slow) var(--ease-out), color var(--dur) var(--ease-out);
 }
+/* Phones without hover: a compact card. The list lives in the index. */
+@media (max-width: 639px) and (hover: none), (max-width: 639px) and (pointer: coarse) {
+  .cat-card .cc-list {
+    display: none;
+  }
+  .cat-card .cc-hint {
+    display: block;
+  }
+}
 .cat-card:has(.cc-name:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -586,7 +595,22 @@ a {
 
 /* Homepage trail: each step indents further, like falling down stairs. */
 .step-indent {
-  margin-left: calc(var(--i) * 0.75rem);
+  margin-left: calc(var(--i) * 0.25rem);
+}
+@media (min-width: 640px) {
+  .step-indent {
+    margin-left: calc(var(--i) * 0.75rem);
+  }
+}
+
+/* Homepage map preview on phones: one tap target, no unreadable labels. */
+@media (max-width: 639px) {
+  .mp-label {
+    display: none;
+  }
+  .mp-node {
+    pointer-events: none;
+  }
 }
 @media (min-width: 768px) {
   .step-indent {

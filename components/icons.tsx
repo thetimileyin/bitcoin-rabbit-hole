@@ -27,9 +27,17 @@ import type { ComponentType, SVGProps } from "react";
 type IconProps = { className?: string };
 type Mingcute = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
 
+const DISPLAY = /(^|\s)([^\s:]+:)*(hidden|block|inline|inline-block|flex|grid)(\s|$)/;
+
 function wrap(Icon: Mingcute, name: string) {
   const C = ({ className = "" }: IconProps) => (
-    <Icon size="1.05em" aria-hidden="true" focusable="false" className={`inline-block shrink-0 align-[-0.15em] ${className}`} />
+    <Icon
+      size="1.05em"
+      aria-hidden="true"
+      focusable="false"
+      // Default to inline-block, unless the caller sets its own display (e.g. "hidden sm:inline").
+      className={`${DISPLAY.test(className) ? "" : "inline-block "}shrink-0 align-[-0.15em] ${className}`}
+    />
   );
   C.displayName = name;
   return C;

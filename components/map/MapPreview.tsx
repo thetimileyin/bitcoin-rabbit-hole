@@ -9,7 +9,9 @@ import { ATLAS_RADIUS, atlasLayout, curvedEdge, neighbours } from "@/lib/graph-l
 
 /**
  * Homepage preview of the whole map. Every node is a real link into the map.
- * Hover or focus a node to see what it connects to.
+ * Hover or focus a node to see what it connects to. On phones the dots are too
+ * small to tap and the labels too small to read, so the whole picture becomes
+ * one link to the map and the in-picture labels are hidden.
  */
 export function MapPreview({
   nodes,
@@ -50,7 +52,8 @@ export function MapPreview({
   }, [nodes, degree]);
 
   return (
-    <div className="relative">
+    <div>
+      <div className="relative">
       <svg viewBox={vb} className="h-auto w-full" aria-labelledby="mp-t">
         <title id="mp-t">{`A preview of the exploration map: ${nodes.length} topics and ${edges.length} connections.`}</title>
         <g aria-hidden="true">
@@ -78,7 +81,7 @@ export function MapPreview({
             const a = -Math.PI / 2 + (i / categories.length) * Math.PI * 2;
             const r = ATLAS_RADIUS + 168;
             return (
-              <text key={c.id} x={Math.cos(a) * r} y={Math.sin(a) * r} textAnchor="middle" dominantBaseline="middle" className="font-mono uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
+              <text key={c.id} x={Math.cos(a) * r} y={Math.sin(a) * r} textAnchor="middle" dominantBaseline="middle" className="mp-label font-mono uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
                 {c.name.replace(" & Economics", "")}
               </text>
             );
@@ -97,7 +100,7 @@ export function MapPreview({
               onPointerLeave={() => setActive((s) => (s === n.slug ? null : s))}
               onFocus={() => setActive(n.slug)}
               onBlur={() => setActive(null)}
-              className="outline-none"
+              className="mp-node outline-none"
             >
               <circle cx={p.x} cy={p.y} r={22} fill="transparent" />
               <circle
@@ -111,6 +114,7 @@ export function MapPreview({
               />
               {(isActive || isNear || (!active && hubs.has(n.slug))) && (
                 <text
+                  className="mp-label"
                   x={p.x}
                   y={p.y - (isActive ? 24 : 18)}
                   textAnchor="middle"
@@ -128,6 +132,9 @@ export function MapPreview({
           );
         })}
       </svg>
+      {/* Phones: the whole picture is one link to the map. */}
+      <Link href="/map" aria-label="Open the exploration map" className="absolute inset-0 sm:hidden" />
+      </div>
       {/* Anchored caption: a hairline under the map, counts left, prompt (or the hovered topic) right. */}
       <div className="meta -mt-2 flex min-h-11 items-center justify-between gap-4 border-t-[0.5px] border-rule pt-3 text-ink-3" aria-live="polite">
         <span>

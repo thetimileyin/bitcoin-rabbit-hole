@@ -6,15 +6,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/topics", label: "Topics", always: true },
-  { href: "/map", label: "Map", always: true },
-  { href: "/contribute", label: "Contribute", always: false },
+  { href: "/topics", label: "Topics" },
+  { href: "/map", label: "Map" },
+  { href: "/contribute", label: "Contribute" },
 ];
 
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+    <nav aria-label="Primary" className="flex items-center gap-0.5 md:gap-2">
       {links.map((l) => {
         const active = pathname === l.href || (l.href === "/topics" && pathname.startsWith("/topics/"));
         return (
@@ -22,14 +22,14 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`relative px-2 py-3 text-[15px] sm:px-3 transition-colors hover:text-ink ${l.always ? "" : "hidden md:inline-block"} ${
+            className={`relative px-0.5 py-3 text-[13px] transition-colors hover:text-ink min-[360px]:px-1.5 min-[360px]:text-[14px] md:px-3 md:text-[15px] ${
               active ? "text-ink" : "text-ink-2"
             }`}
           >
             {l.label}
             <span
               aria-hidden="true"
-              className={`absolute inset-x-2 bottom-2 sm:inset-x-3 h-px bg-ink transition-transform duration-300 ease-[var(--ease-out)] ${
+              className={`absolute inset-x-0.5 bottom-2 min-[360px]:inset-x-1.5 md:inset-x-3 h-px bg-ink transition-transform duration-300 ease-[var(--ease-out)] ${
                 active ? "scale-x-100" : "scale-x-0"
               }`}
               style={{ transformOrigin: "left" }}
@@ -39,11 +39,11 @@ export function NavLinks() {
       })}
       <Link
         href="/random"
-        className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2.5 py-2.5 text-[14px] font-medium text-paper bloom sm:ml-2 sm:px-4"
+        className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-1.5 py-2.5 text-[13px] font-medium min-[360px]:px-2 min-[360px]:text-[14px] text-paper bloom md:ml-2 md:px-4"
       >
-        <span className="hidden sm:inline">Take me somewhere</span>
-        <span className="whitespace-nowrap sm:hidden">Surprise me</span>
-        <IconArrowDownRight className="arrow" />
+        <span className="hidden md:inline">Take me somewhere</span>
+        <span className="whitespace-nowrap md:hidden">Surprise me</span>
+        <IconArrowDownRight className="arrow hidden min-[360px]:inline-block" />
       </Link>
     </nav>
   );
