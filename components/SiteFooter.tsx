@@ -19,9 +19,9 @@ export function SiteFooter() {
             Spotted a mistake? Help fix it <IconArrowRight className="arrow" />
           </Link>
         </div>
-        <nav aria-label="Categories" className="md:col-span-4 md:col-start-7">
+        <nav aria-label="Categories" className="md:col-span-3 md:col-start-8">
           <h2 className="meta text-ink-3">Categories</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px]">
+          <ul className="mt-4 space-y-2 text-[15px]">
             {categories.map((c) => (
               <li key={c.id}>
                 <Link href={`/topics#${c.id}`} className="topic-link no-underline hover:underline">
@@ -31,7 +31,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Explore" className="md:col-span-2">
+        <nav aria-label="Explore" className="md:col-span-2 md:col-start-11">
           <h2 className="meta text-ink-3">Explore</h2>
           <ul className="mt-4 space-y-2 text-[15px]">
             <li><Link className="topic-link no-underline hover:underline" href="/topics">All topics</Link></li>
