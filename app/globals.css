@@ -214,8 +214,11 @@ a {
     transform: translateY(-6px);
   }
 }
+/* Black in both themes (an ink-based scrim turns grey in dark mode), with a blur so the page recedes. */
 .search-dialog::backdrop {
-  background: color-mix(in oklab, var(--ink) 22%, transparent);
+  background: rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 html:has(.search-dialog[open]) {
   overflow: hidden;
