@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { GlossaryTerm } from "@/content/types";
 import { IconArrowRight, IconArrowUpRight, IconClose, IconSearch } from "./icons";
 import { RichText } from "./RichText";
@@ -13,6 +13,7 @@ const letterOf = (term: string) => {
   const c = term[0]?.toUpperCase() ?? "#";
   return c >= "A" && c <= "Z" ? c : "#";
 };
+const anchor = (L: string) => `letter-${L === "#" ? "0" : L.toLowerCase()}`;
 const fold = (s: string) =>
   s
     .toLowerCase()
@@ -37,6 +38,54 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
     const top = bar.current.getBoundingClientRect().top + window.scrollY - 64;
     if (window.scrollY > top + 1) window.scrollTo({ top });
   }, [q]);
+
+  // Which letter you're reading: the last section whose top has passed under the bar.
+  // Jumps land under the bar: the page's scroll-padding-top (5rem, for the header) plus each section's
+  // scroll margin (the bar's height, from md up, when it sticks).
+  const [current, setCurrent] = useState<string | null>(null);
+  const sticky = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const [marker, setMarker] = useState<{ left: number; width: number } | null>(null);
+  const filtering = q.trim().length > 0;
+
+  useEffect(() => {
+    if (filtering) {
+      setCurrent(null);
+      return;
+    }
+    // Cheap enough to run on every scroll event: a couple of dozen reads, no writes.
+    const measure = () => {
+      // 48px of slack: a jump lands a section just under the bar (or the header, on phones), so it counts at once.
+      // Measured from where the bar sits once stuck, so nothing lights up until you're into the list.
+      const bar = sticky.current;
+      const line = bar ? parseFloat(getComputedStyle(bar).top) + bar.offsetHeight + 48 : 112;
+      let now: string | null = null;
+      for (const el of document.querySelectorAll<HTMLElement>("[data-letter]")) {
+        if (el.getBoundingClientRect().top <= line) now = el.dataset.letter!;
+        else break;
+      }
+      setCurrent(now);
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [filtering]);
+
+  // Slide the marker under the current letter; on phones, keep that letter in view in the scrolling row.
+  useLayoutEffect(() => {
+    const row = nav.current;
+    const el = current ? row?.querySelector<HTMLElement>(`[data-key="${current}"]`) : null;
+    if (!row || !el) return setMarker(null);
+    setMarker({ left: el.offsetLeft, width: el.offsetWidth });
+    if (row.scrollWidth > row.clientWidth) {
+      const target = el.offsetLeft - row.clientWidth / 2 + el.offsetWidth / 2;
+      row.scrollTo({ left: target, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  }, [current]);
 
   const haystacks = useMemo(
     () => new Map(entries.map((e) => [e.slug, { name: fold([e.term, ...(e.aka ?? [])].join(" ")), body: fold(e.definition) }])),
@@ -68,7 +117,8 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
 
   return (
     <div ref={bar} className="settle-3">
-      <div className="z-30 -mx-4 mt-10 border-b-[0.5px] border-rule bg-paper px-4 py-4 md:sticky md:top-16 md:-mx-8 md:px-8">
+      {/* Sticky everywhere. On phones its top is pulled up so the filter row tucks behind the header and only the letters stay. */}
+      <div ref={sticky} className="sticky top-[var(--gloss-top)] z-30 -mx-4 mt-10 border-b-[0.5px] border-rule bg-paper px-4 py-4 [--gloss-top:-8px] md:-mx-8 md:px-8 md:[--gloss-top:4rem]">
         <div className="flex items-center gap-6">
         <div className="relative flex-1 md:max-w-80">
           <label htmlFor={`${id}-q`} className="sr-only">Filter the glossary</label>
@@ -99,10 +149,24 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
           {words.length ? `${shown.length} of ${entries.length}` : `${entries.length} terms`}
         </p>
         </div>
-        <nav aria-label="Jump to letter" className="no-scrollbar -mx-4 mt-3 flex overflow-x-auto px-3 md:mx-0 md:overflow-visible md:px-0">
+        <nav ref={nav} aria-label="Jump to letter" className="no-scrollbar relative -mx-4 mt-3 flex overflow-x-auto px-3 md:mx-0 md:overflow-visible md:px-0">
+          {/* The marker: slides to the letter you're reading. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-accent transition-[transform,width,opacity] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none"
+            style={{ width: marker?.width ?? 0, transform: `translateX(${marker?.left ?? 0}px)`, opacity: marker ? 1 : 0 }}
+          />
           {LETTERS.map((L) =>
             present.has(L) && !words.length ? (
-              <a key={L} href={`#letter-${L === "#" ? "0" : L.toLowerCase()}`} className="press grid h-9 min-w-8 shrink-0 place-items-center font-mono text-[13px] text-ink hover:text-accent md:min-w-0 md:flex-1">
+              <a
+                key={L}
+                data-key={L}
+                href={`#${anchor(L)}`}
+                aria-current={current === L ? "location" : undefined}
+                className={`press grid h-9 min-w-8 shrink-0 place-items-center font-mono text-[13px] transition-colors duration-200 hover:text-accent md:min-w-0 md:flex-1 ${
+                  current === L ? "font-semibold text-accent" : "text-ink"
+                }`}
+              >
                 {L}
               </a>
             ) : (
@@ -128,11 +192,17 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
           {[...groups].map(([L, list]) => (
             <section
               key={L}
-              id={`letter-${L === "#" ? "0" : L.toLowerCase()}`}
+              id={anchor(L)}
+              data-letter={L}
               aria-labelledby={`${id}-${L}`}
-              className="grid scroll-mt-24 border-b-[0.5px] border-rule py-8 last:border-b-0 md:scroll-mt-52 md:grid-cols-12 md:gap-8 md:py-10"
+              className="grid scroll-mt-9 border-b-[0.5px] border-rule py-8 last:border-b-0 md:scroll-mt-[112px] md:grid-cols-12 md:gap-8 md:py-10"
             >
-              <h2 id={`${id}-${L}`} className="display text-[2.75rem] leading-none md:col-span-2 md:text-[3.5rem]">
+              <h2
+                id={`${id}-${L}`}
+                className={`display self-start text-[2.75rem] leading-none transition-colors duration-300 md:sticky md:top-[14.5rem] md:col-span-2 md:text-[3.5rem] ${
+                  current === L ? "text-accent" : ""
+                }`}
+              >
                 {L}
               </h2>
               <ul className="mt-2 md:col-span-10 md:mt-0">{list.map((e) => <Entry key={e.slug} e={e} jump={jump} />)}</ul>
@@ -146,7 +216,7 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
 
 function Entry({ e, jump }: { e: GlossaryEntry; jump: (slug: string) => (ev: React.MouseEvent) => void }) {
   return (
-    <li id={e.slug} className="gloss-entry grid scroll-mt-24 gap-2 border-b-[0.5px] border-rule py-6 first:pt-4 last:border-b-0 md:scroll-mt-52 md:grid-cols-[minmax(0,14rem)_1fr] md:gap-10 md:first:pt-2">
+    <li id={e.slug} className="gloss-entry grid scroll-mt-12 gap-2 border-b-[0.5px] border-rule py-6 first:pt-4 last:border-b-0 md:scroll-mt-[124px] md:grid-cols-[minmax(0,14rem)_1fr] md:gap-10 md:first:pt-2">
       <div>
         <h3 className="text-[1.25rem] font-semibold leading-snug tracking-[-0.02em]">
           <a href={`#${e.slug}`} className="gloss-name hover:text-accent">{e.term}</a>
