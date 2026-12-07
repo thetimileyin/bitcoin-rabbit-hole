@@ -32,18 +32,18 @@ export const mining: Topic[] = [
       { type: "h", text: "One round of mining" },
       { type: "list", ordered: true, items: [
         "Pick transactions from the queue of unconfirmed ones, usually those paying the highest fee per byte.",
-        "Build a block header: a summary that includes the previous block's hash and a fingerprint of the chosen transactions.",
-        "Hash that header with [[sha-256|SHA-256]], again and again, changing a number called the *nonce* each time.",
+        "Build a {{block-header|block header}}: a summary that includes the previous block's hash and a fingerprint of the chosen transactions.",
+        "Hash that header with [[sha-256|SHA-256]], again and again, changing a number called the {{nonce|nonce}} each time.",
         "Stop when a hash falls below the network's target. Then broadcast the block so [[bitcoin-nodes|nodes]] can verify it.",
       ] },
       { type: "p", text: "Step 3 is where nearly all the energy goes. There is no shortcut: the only way to find a valid hash is to try enormous numbers of them. How many are tried across the network is the [[hash-rate|hash rate]], and how hard the target is to hit is the [[mining-difficulty|difficulty]]." },
       { type: "h", text: "The reward" },
-      { type: "p", text: "The first transaction in every block is the *coinbase* transaction, which pays the miner. Since the April 2024 halving the new-coin part, called the subsidy, has been 3.125 BTC per block. Fees are the other part, and as the subsidy shrinks toward zero around 2140, fees are expected to become miners' main income. This schedule is what produces the [[supply-cap|supply cap]]." },
+      { type: "p", text: "The first transaction in every block is the {{coinbase-transaction|coinbase}} transaction, which pays the miner. Since the April 2024 {{halving|halving}} the new-coin part, called the {{block-subsidy|subsidy}}, has been 3.125 BTC per block. Fees are the other part, and as the subsidy shrinks toward zero around 2140, fees are expected to become miners' main income. This schedule is what produces the [[supply-cap|supply cap]]." },
       { type: "p", text: "Because a single miner might go months without finding a block, most join [[mining-pools|mining pools]] and share rewards in proportion to their work." },
       { type: "p", text: "Mining uses a lot of electricity. That cost is what secures the ledger: rewriting history would mean redoing the work. Whether it is worth the energy, and where that energy comes from, is one of the most argued-about questions in Bitcoin." },
     ],
     interestingFact: {
-      text: "The first blocks in 2009 were mined on ordinary laptop and desktop processors. Chips built only for Bitcoin mining (ASICs) began shipping in 2013 and now do essentially all of it.",
+      text: "The first blocks in 2009 were mined on ordinary laptop and desktop processors. Chips built only for Bitcoin mining ({{asic|ASICs}}) began shipping in 2013 and now do essentially all of it.",
     },
     difficultyLevel: "Starter",
     sources: [
@@ -72,15 +72,15 @@ export const mining: Topic[] = [
       { type: "p", text: "A good proof of work has one key property: it is *asymmetric*. Producing it is hard, and verifying it is trivial. That lets thousands of [[bitcoin-nodes|nodes]] check a miner's work instantly, without trusting the miner." },
       { type: "h", text: "How the puzzle works" },
       { type: "p", text: "A [[sha-256|SHA-256]] hash looks random. Change one character of the input and the output changes completely. So there is no clever way to find an input whose hash starts with many zeros. You can only keep trying. Each extra zero in hexadecimal makes the search 16 times longer on average. Try it in the demonstration above." },
-      { type: "p", text: "In Bitcoin, the thing being hashed is an 80-byte block header, and the target is set by the [[mining-difficulty|difficulty]]. The miner changes the nonce, and other fields when the nonce runs out, until a hash comes in under the target." },
+      { type: "p", text: "In Bitcoin, the thing being hashed is an 80-byte {{block-header|block header}}, and the target is set by the [[mining-difficulty|difficulty]]. The miner changes the {{nonce|nonce}}, and other fields when the nonce runs out, until a hash comes in under the target." },
       { type: "figure", figure: "live-network", caption: "The real network, right now. Block data from mempool.space, refreshed every 30 seconds." },
       { type: "h", text: "Why it secures the ledger" },
-      { type: "p", text: "Nodes follow the chain with the most accumulated work. To rewrite a past transaction, an attacker would have to redo the work for that block and every block since, then overtake the honest network. As blocks pile up on top of a transaction, that becomes impractical. This is why waiting for several confirmations matters." },
+      { type: "p", text: "Nodes follow the chain with the most accumulated work. To rewrite a past transaction, an attacker would have to redo the work for that block and every block since, then overtake the honest network. As blocks pile up on top of a transaction, that becomes impractical. This is why waiting for several {{confirmation|confirmations}} matters." },
       { type: "quote", text: "The proof-of-work also solves the problem of determining representation in majority decision making.", cite: "Bitcoin whitepaper, section 4", href: "https://bitcoin.org/bitcoin.pdf" },
       { type: "p", text: "Majority by computing power rather than by number of identities prevents one person creating thousands of fake participants. That is called a *Sybil attack*." },
     ],
     interestingFact: {
-      text: "Bitcoin's proof of work builds on Hashcash, proposed by Adam Back in 1997 as a way to make sending spam email costly.",
+      text: "Bitcoin's proof of work builds on {{hashcash|Hashcash}}, proposed by Adam Back in 1997 as a way to make sending spam email costly.",
       source: { title: "Hashcash", publisher: "Bitcoin Wiki", url: "https://en.bitcoin.it/wiki/Hashcash" },
     },
     difficultyLevel: "Intermediate",
@@ -108,7 +108,7 @@ export const mining: Topic[] = [
       size: "wide",
     },
     content: [
-      { type: "p", text: "Each attempt in [[proof-of-work|proof of work]] is one *hash*: a double [[sha-256|SHA-256]] of a block header. Hash rate counts those attempts. Because the numbers are huge, they are written with metric prefixes: kilo, mega, giga, tera, peta and exa. Today the network total is measured in exahashes per second, billions of billions of guesses." },
+      { type: "p", text: "Each attempt in [[proof-of-work|proof of work]] is one *hash*: a double [[sha-256|SHA-256]] of a {{block-header|block header}}. Hash rate counts those attempts. Because the numbers are huge, they are written with metric prefixes: kilo, mega, giga, tera, peta and exa. Today the network total is measured in exahashes per second, billions of billions of guesses." },
       { type: "h", text: "Nobody measures it directly" },
       { type: "p", text: "Miners don't report their speed to anyone. The network's hash rate is *inferred*: if blocks are arriving faster than every ten minutes at the current difficulty, more hashing must be happening. That is why different charts show slightly different numbers, and why short-term jumps are often just luck." },
       { type: "h", text: "Why it matters" },
@@ -138,7 +138,7 @@ export const mining: Topic[] = [
     shortDescription:
       "A self-adjusting setting that keeps new blocks arriving about every ten minutes, however much mining there is.",
     introduction:
-      "Difficulty is how hard it is to find a valid block. Every 2,016 blocks, roughly two weeks, every node recalculates it from how quickly those blocks arrived. If blocks came too fast, the puzzle gets harder. If they came too slowly, it gets easier.",
+      "Difficulty is how hard it is to find a valid block. Every 2,016 blocks, roughly two weeks, every {{node|node}} recalculates it from how quickly those blocks arrived. If blocks came too fast, the puzzle gets harder. If they came too slowly, it gets easier.",
     image: {
       figure: "difficulty-epochs",
       alt: "Chart of difficulty stepping up and down at the end of each 2,016-block period, tracking changing hash rate.",
@@ -157,7 +157,7 @@ export const mining: Topic[] = [
       { type: "p", text: "The first block, the [[genesis-block|genesis block]], was mined at difficulty 1, the lowest the protocol allows. Every later difficulty is measured relative to that starting point." },
     ],
     interestingFact: {
-      text: "The ten-minute block time is a trade-off. Shorter intervals would mean more competing blocks found at the same time, wasting work; longer ones would mean slower confirmations.",
+      text: "The ten-minute block time is a trade-off. Shorter intervals would mean more competing blocks found at the same time, wasting work; longer ones would mean slower {{confirmation|confirmations}}.",
     },
     difficultyLevel: "Intermediate",
     sources: [
@@ -188,7 +188,7 @@ export const mining: Topic[] = [
       { type: "list", items: [
         "**Pay per share (PPS).** The pool pays a fixed amount for each share and absorbs the luck itself.",
         "**Pay per last N shares (PPLNS).** Only blocks actually found are paid out, split across the most recent shares.",
-        "**FPPS.** Like PPS, but transaction fees are shared as well as the subsidy.",
+        "**FPPS.** Like PPS, but transaction fees are shared as well as the {{block-subsidy|subsidy}}.",
       ] },
       { type: "h", text: "Who chooses what goes in a block?" },
       { type: "p", text: "In most pools today, the pool operator assembles the block template, choosing which [[bitcoin-transaction|transactions]] go in, and members simply hash it. That makes pools an important point of coordination. Newer protocols such as Stratum V2 let individual miners build their own templates." },

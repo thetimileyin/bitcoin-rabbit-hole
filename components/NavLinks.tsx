@@ -5,11 +5,13 @@ import { IconArrowDownRight } from "@/components/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DepthLink } from "./Depth";
+import { Search } from "./Search";
 
 const links = [
   { href: "/topics", label: "Topics" },
   { href: "/map", label: "Map" },
-  { href: "/contribute", label: "Contribute" },
+  // On phones the header has room for four things; Contribute lives in the footer there.
+  { href: "/contribute", label: "Contribute", wide: true },
 ];
 
 export function NavLinks() {
@@ -17,6 +19,7 @@ export function NavLinks() {
   return (
     <nav aria-label="Primary" className="flex items-center gap-0.5 md:gap-2">
       <DepthLink />
+      <Search />
       {links.map((l) => {
         const active = pathname === l.href || (l.href === "/topics" && pathname.startsWith("/topics/"));
         return (
@@ -24,7 +27,7 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`relative px-0.5 py-3 text-[13px] transition-colors hover:text-ink min-[360px]:px-1.5 min-[360px]:text-[14px] md:px-3 md:text-[15px] ${
+            className={`${"wide" in l ? "hidden sm:block " : ""}relative px-0.5 py-3 text-[13px] transition-colors hover:text-ink min-[360px]:px-1.5 min-[360px]:text-[14px] md:px-3 md:text-[15px] ${
               active ? "text-ink" : "text-ink-2"
             }`}
           >

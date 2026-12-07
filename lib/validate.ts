@@ -1,6 +1,7 @@
-import type { Block, Category, FigureId, Prediction, QuizQuestion, Relationship, Topic } from "@/content/types";
+import type { Block, Category, FigureId, GlossaryTerm, Prediction, QuizQuestion, Relationship, Topic } from "@/content/types";
 
 const LINK_RE = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
+const TERM_RE = /\{\{([^|}]+)\|([^}]+)\}\}/g;
 
 function textsOf(b: Block): string[] {
   switch (b.type) {
@@ -38,6 +39,7 @@ export function validateContent(
   categories: Category[],
   quizzes: Record<string, QuizQuestion[]> = {},
   predictions: Partial<Record<FigureId, Prediction>> = {},
+  glossary: GlossaryTerm[] = [],
 ): string[] {
   const problems: string[] = [];
   const slugs = new Set<string>();
@@ -46,6 +48,7 @@ export function validateContent(
     topics.filter((t) => t.publishedStatus === "published").map((t) => t.slug),
   );
   const catIds = new Set(categories.map((c) => c.id));
+  const termSlugs = new Set(glossary.map((g) => g.slug));
 
   for (const t of topics) {
     if (slugs.has(t.slug)) problems.push(`Duplicate slug: ${t.slug}`);
@@ -81,6 +84,12 @@ export function validateContent(
         else if (!published.has(target))
           problems.push(`${t.slug}: inline link to missing or unpublished topic "${target}"`);
       }
+      for (const m of text.matchAll(TERM_RE)) {
+        if (!termSlugs.has(m[1])) problems.push(`${t.slug}: glossary link to missing term "${m[1]}"`);
+      }
+      // The renderer doesn't nest marks: a term inside *italic* or **bold** would show its raw syntax.
+      if (/\*[^*"]*\{\{[^}]*\}\}[^*"]*\*/.test(text))
+        problems.push(`${t.slug}: glossary link inside *italic* or **bold**: move it outside the marks`);
     }
   }
 
@@ -119,6 +128,9 @@ export function validateContent(
         for (const m of text.matchAll(LINK_RE)) {
           if (!published.has(m[1])) problems.push(`${where}: link to missing topic "${m[1]}"`);
         }
+        for (const m of text.matchAll(TERM_RE)) {
+          if (!termSlugs.has(m[1])) problems.push(`${where}: glossary link to missing term "${m[1]}"`);
+        }
       }
     });
   }
@@ -131,6 +143,32 @@ export function validateContent(
     if (p.answer < 0 || p.answer >= p.options.length) problems.push(`${where}: answer index out of range`);
     for (const text of [p.question, p.explain, ...p.options]) {
       if (/[—–]/.test(text)) problems.push(`${where}: contains an em/en dash`);
+    }
+  }
+
+  // Glossary: unique, well-formed, sourced, short, house style, and every cross-reference resolves.
+  const seenTerms = new Set<string>();
+  const seenNames = new Set<string>();
+  for (const g of glossary) {
+    const where = `glossary "${g.slug}"`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.slug)) problems.push(`${where}: slug must be lowercase words joined by hyphens`);
+    if (seenTerms.has(g.slug)) problems.push(`${where}: duplicate slug`);
+    seenTerms.add(g.slug);
+    const name = g.term.toLowerCase();
+    if (seenNames.has(name)) problems.push(`${where}: duplicate term name "${g.term}"`);
+    seenNames.add(name);
+    if (g.definition.length > 320) problems.push(`${where}: definition is ${g.definition.length} characters; keep it under 320`);
+    if (!/^https:\/\//.test(g.source.url)) problems.push(`${where}: source must be an https URL`);
+    if (g.topic && !published.has(g.topic)) problems.push(`${where}: topic "${g.topic}" is missing or unpublished`);
+    for (const s of g.see ?? []) {
+      if (s === g.slug) problems.push(`${where}: lists itself under "see"`);
+      else if (!termSlugs.has(s)) problems.push(`${where}: "see" points to missing term "${s}"`);
+    }
+    for (const text of [g.term, g.definition, ...(g.aka ?? [])]) {
+      if (/[—–]/.test(text)) problems.push(`${where}: contains an em/en dash`);
+      for (const m of text.matchAll(LINK_RE)) {
+        if (!published.has(m[1])) problems.push(`${where}: link to missing topic "${m[1]}"`);
+      }
     }
   }
 

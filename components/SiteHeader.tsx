@@ -9,7 +9,7 @@ export function SiteHeader() {
         <Link href="/" className="group flex items-center gap-2.5 py-2" aria-label="Bitcoin Rabbit Hole, home">
           <RabbitMark className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:rotate-[-8deg]" />
           <span className="hidden whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] min-[480px]:inline">
-            <span className="hidden md:inline">Bitcoin </span>Rabbit Hole
+            <span className="hidden lg:inline">Bitcoin </span>Rabbit Hole
           </span>
         </Link>
         <NavLinks />

@@ -26,7 +26,7 @@ export const privacy: Topic[] = [
         "**Network leaks.** Wallets that query third-party servers reveal which addresses they care about.",
       ] },
       { type: "quote", text: "a new key pair should be used for each transaction", cite: "Bitcoin whitepaper, section 10: Privacy", href: "https://bitcoin.org/bitcoin.pdf" },
-      { type: "p", text: "Satoshi's own advice, in the whitepaper, was to use a fresh address for every payment. The whitepaper also admits that transactions with several inputs reveal common ownership. Privacy in Bitcoin is something you practise, not something you get by default. See [[transaction-privacy|how transaction privacy works]] and [[coinjoin|CoinJoin]]." },
+      { type: "p", text: "Satoshi's own advice, in the {{whitepaper|whitepaper}}, was to use a fresh address for every payment. The whitepaper also admits that transactions with several inputs reveal common ownership. Privacy in Bitcoin is something you practise, not something you get by default. See [[transaction-privacy|how transaction privacy works]] and [[coinjoin|CoinJoin]]." },
     ],
     interestingFact: {
       text: "Because the ledger is permanent, privacy mistakes are permanent too. A link made today can be analysed with better techniques years from now.",
@@ -105,10 +105,10 @@ export const privacy: Topic[] = [
         "**Fresh addresses.** Modern wallets generate a new address for every receipt automatically.",
         "**Coin control.** Choosing which [[utxos|UTXOs]] to spend, and not merging coins with different histories.",
         "**Your own node.** A wallet backed by your own [[bitcoin-nodes|node]] doesn't reveal your addresses to anyone else.",
-        "**Collaborative transactions.** [[coinjoin|CoinJoin]] breaks the common-input assumption, and PayJoin (BIP 78) mixes the sender's and receiver's inputs in a normal-looking payment.",
+        "**Collaborative transactions.** [[coinjoin|CoinJoin]] breaks the common-input assumption, and {{payjoin|PayJoin}} (BIP 78) mixes the sender's and receiver's inputs in a normal-looking payment.",
         "**Off-chain payments.** Individual [[lightning-network|Lightning]] payments aren't published on the blockchain at all.",
       ] },
-      { type: "p", text: "Protocol upgrades help too. Since Taproot (2021), many complex spending conditions look identical to simple payments, which gives analysts less to tell transactions apart." },
+      { type: "p", text: "Protocol upgrades help too. Since {{taproot|Taproot}} (2021), many complex spending conditions look identical to simple payments, which gives analysts less to tell transactions apart." },
       { type: "p", text: "None of this is absolute. Privacy is a spectrum, and each technique adds uncertainty for an observer rather than guaranteeing anonymity." },
     ],
     interestingFact: {

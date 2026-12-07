@@ -28,7 +28,7 @@ export const technology: Topic[] = [
       size: "wide",
     },
     content: [
-      { type: "p", text: "A block has two parts: a small *header* and a list of [[bitcoin-transaction|transactions]]. The header holds the previous block's hash, a timestamp, a summary of the transactions called the *Merkle root*, and the values used for [[proof-of-work|proof of work]]." },
+      { type: "p", text: "A block has two parts: a small *header* and a list of [[bitcoin-transaction|transactions]]. The header holds the previous block's hash, a timestamp, a summary of the transactions called the {{merkle-root|Merkle root}}, and the values used for [[proof-of-work|proof of work]]." },
       { type: "h", text: "Why the links matter" },
       { type: "p", text: "A block's hash is computed with [[sha-256|SHA-256]] over its header. Change one transaction in an old block and its Merkle root changes, so its hash changes. The next block no longer points to it, so that block's hash changes too, and so on to the tip of the chain. To make the edit stick, you would have to redo the proof of work for every block since." },
       { type: "h", text: "What it is not" },
@@ -69,7 +69,7 @@ export const technology: Topic[] = [
       { type: "p", text: "Hash functions are one-way. Given a fingerprint, there is no known practical way to work backwards to the input, or to find two different inputs with the same fingerprint. Bitcoin relies on both properties." },
       { type: "h", text: "Where Bitcoin uses it" },
       { type: "list", items: [
-        "**Linking blocks.** Each block header includes the previous header's hash, forming the [[blockchain|blockchain]].",
+        "**Linking blocks.** Each {{block-header|block header}} includes the previous header's hash, forming the [[blockchain|blockchain]].",
         "**Proof of work.** Mining is hashing block headers until a result falls below the target. See [[proof-of-work|proof of work]].",
         "**Transaction IDs.** A transaction's ID is the hash of its data.",
         "**Lightning payments.** A [[lightning-invoice|Lightning invoice]] carries a hash. The secret that produces it is the receipt.",
@@ -107,18 +107,18 @@ export const technology: Topic[] = [
     content: [
       { type: "p", text: "Think of UTXOs as banknotes of any size. You can't tear a note in half. To pay, you hand over whole notes and get change back. A [[bitcoin-transaction|transaction]] does exactly that: it consumes whole UTXOs as inputs and creates new ones as outputs. One output goes to the recipient, and usually one goes back to you as change." },
       { type: "h", text: "The fee is what's left over" },
-      { type: "p", text: "Bitcoin transactions don't state a fee. The fee is simply the inputs minus the outputs. Forget to add a change output, and the whole difference goes to the miner. Wallets do this arithmetic for you." },
+      { type: "p", text: "Bitcoin transactions don't state a fee. The fee is simply the inputs minus the outputs. Forget to add a {{change-output|change output}}, and the whole difference goes to the miner. Wallets do this arithmetic for you." },
       { type: "figure", figure: "utxo-picker", caption: "Pick which coins to spend. Fees here assume 10 sats per virtual byte and standard single-signature (P2WPKH) inputs and outputs." },
       { type: "h", text: "Why this design" },
       { type: "list", items: [
-        "**Easy to verify.** A [[bitcoin-nodes|node]] only needs to check that each input exists in the UTXO set and is spent once.",
+        "**Easy to verify.** A [[bitcoin-nodes|node]] only needs to check that each input exists in the {{utxo-set|UTXO set}} and is spent once.",
         "**Parallel.** Independent UTXOs can be checked independently.",
         "**Precise.** Each output has exactly one spending condition, from a simple signature to a multi-party contract, like a [[lightning-channels|Lightning channel]].",
       ] },
       { type: "p", text: "There is a privacy cost. When a wallet combines several UTXOs in one transaction, observers can reasonably guess they belong to the same person. That is the starting point for [[transaction-privacy|transaction privacy]] and [[coinjoin|CoinJoin]]." },
     ],
     interestingFact: {
-      text: "A full node keeps only the current UTXO set in fast storage, a few gigabytes, rather than the whole history. That is how it can check new transactions quickly.",
+      text: "A {{full-node|full node}} keeps only the current UTXO set in fast storage, a few gigabytes, rather than the whole history. That is how it can check new transactions quickly.",
     },
     difficultyLevel: "Intermediate",
     sources: [
@@ -146,14 +146,15 @@ export const technology: Topic[] = [
     content: [
       { type: "h", text: "Life of a transaction" },
       { type: "list", ordered: true, items: [
-        "Your wallet picks [[utxos|UTXOs]] to spend, sets outputs for the recipient and for change, and signs with your private key.",
-        "It broadcasts the transaction to [[bitcoin-nodes|nodes]], which check it and pass it on. It waits in each node's *mempool*.",
+        "Your wallet picks [[utxos|UTXOs]] to spend, sets outputs for the recipient and for change, and signs with your {{private-key|private key}}.",
+        "It broadcasts the transaction to [[bitcoin-nodes|nodes]], which check it and pass it on. It waits in each node's {{mempool|mempool}}.",
         "A [[bitcoin-mining|miner]] includes it in a block, usually choosing the transactions paying the most fee per byte.",
-        "It now has one confirmation. Each block added on top adds another and makes it harder to reverse.",
+        "It now has one {{confirmation|confirmation}}. Each block added on top adds another and makes it harder to reverse.",
       ] },
+      { type: "figure", figure: "payment-journey", caption: "Follow a payment from your wallet to six confirmations. The mempool is simulated, with blocks arriving every few seconds instead of every ten minutes." },
       { type: "h", text: "Signatures, not accounts" },
-      { type: "p", text: "Each output is locked by a small script, usually “whoever can produce a signature for this public key”. Each input unlocks a previous output by providing that signature. Nobody checks your identity. They check the mathematics." },
-      { type: "p", text: "Two upgrades changed how signatures are stored. SegWit (2017) moved signature data into a separate *witness* section, which fixed a long-standing bug and increased capacity. Taproot (2021) made complex spending conditions look like ordinary payments when they are used cooperatively." },
+      { type: "p", text: "Each output is locked by a small script, usually “whoever can produce a signature for this {{public-key|public key}}”. Each input unlocks a previous output by providing that signature. Nobody checks your identity. They check the mathematics." },
+      { type: "p", text: "Two upgrades changed how signatures are stored. {{segwit|SegWit}} (2017) moved signature data into a separate *witness* section, which fixed a long-standing bug and increased capacity. {{taproot|Taproot}} (2021) made complex spending conditions look like ordinary payments when they are used cooperatively." },
       { type: "p", text: "Because every transaction is public, how you build one affects your [[transaction-privacy|privacy]]. And because each one takes block space, fees rise when demand is high, one reason payments also move to the [[lightning-network|Lightning Network]]." },
     ],
     interestingFact: {

@@ -5,15 +5,19 @@ export function FigureFrame({
   children,
   tone = "plain",
   label = "Fig.",
+  id,
 }: {
   caption: string;
   children: ReactNode;
   tone?: "plain" | "ink";
   label?: string;
+  /** Anchor, so other pages can link straight to a figure. */
+  id?: string;
 }) {
   return (
     <figure
-      className={`border-[0.5px] ${
+      id={id}
+      className={`scroll-mt-24 border-[0.5px] ${
         tone === "ink" ? "border-[#161513] bg-[#161513] text-[#f2f0ea]" : "border-rule bg-paper-2/70 text-ink"
       }`}
     >

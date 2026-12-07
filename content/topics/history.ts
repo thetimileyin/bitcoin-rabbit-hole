@@ -17,7 +17,7 @@ export const history: Topic[] = [
       size: "wide",
     },
     content: [
-      { type: "p", text: "Miners can put arbitrary data in the coinbase transaction, the transaction that pays them. In the genesis block, Satoshi used that space for a headline from that day's edition of *The Times* of London:" },
+      { type: "p", text: "Miners can put arbitrary data in the {{coinbase-transaction|coinbase}} transaction, the transaction that pays them. In the genesis block, Satoshi used that space for a headline from that day's edition of *The Times* of London:" },
       { type: "quote", text: "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks", cite: "Coinbase data of block 0", href: "https://en.bitcoin.it/wiki/Genesis_block" },
       { type: "p", text: "The headline does two jobs. It proves the block could not have been mined before that date, a timestamp nobody can fake. And it points, deliberately or not, at the banking crisis that Bitcoin's design responds to. See [[fiat-money|fiat money]]." },
       { type: "h", text: "Odd details" },

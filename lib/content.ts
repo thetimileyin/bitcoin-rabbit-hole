@@ -1,4 +1,4 @@
-import { allTopics, categories, predictions, quizzes, relationships } from "@/content";
+import { allTopics, categories, glossary, predictions, quizzes, relationships } from "@/content";
 import type {
   QuizQuestion,
   Block,
@@ -14,7 +14,7 @@ import { RELATION_LABELS } from "./relations";
 /* ------------------------------------------------------------------ */
 /* Validation runs once at module load. A broken link fails the build. */
 /* ------------------------------------------------------------------ */
-const problems = validateContent(allTopics, relationships, categories, quizzes, predictions);
+const problems = validateContent(allTopics, relationships, categories, quizzes, predictions, glossary);
 if (problems.length > 0) {
   throw new Error(
     `Content validation failed:\n${problems.map((p) => `  - ${p}`).join("\n")}`,
@@ -143,7 +143,7 @@ export function suggestNext(slug: string, n = 3): Connection[] {
 
 /* ----------------------------- reading time ----------------------------- */
 
-function blockText(b: Block): string {
+export function blockText(b: Block): string {
   switch (b.type) {
     case "p":
     case "h":
@@ -166,6 +166,7 @@ function blockText(b: Block): string {
 export function plainText(s: string): string {
   return s
     .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, "$2")
+    .replace(/\{\{([^|}]+)\|([^}]+)\}\}/g, "$2")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\*([^*]+)\*/g, "$1");
 }

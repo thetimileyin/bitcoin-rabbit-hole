@@ -9,7 +9,7 @@ export function Figure({ id, caption }: { id: FigureId; caption: string }) {
   const F = FIGURES[id];
   const prediction = predictions[id];
   return (
-    <FigureFrame caption={caption} tone={INK_FIGURES.has(id) ? "ink" : "plain"} label={id === "live-network" ? "Live" : INTERACTIVE_FIGURES.has(id) ? "Try it" : "Fig."}>
+    <FigureFrame id={`fig-${id}`} caption={caption} tone={INK_FIGURES.has(id) ? "ink" : "plain"} label={id === "live-network" ? "Live" : INTERACTIVE_FIGURES.has(id) ? "Try it" : "Fig."}>
       {prediction ? (
         <Predict prediction={prediction}>
           <F />

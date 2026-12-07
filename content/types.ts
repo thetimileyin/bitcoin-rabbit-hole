@@ -53,7 +53,28 @@ export type FigureId =
   | "halving-scrubber"
   | "retarget-sim"
   | "ln-router"
+  | "payment-journey"
   | "live-network";
+
+/**
+ * One glossary entry: a short, sourced definition of a term people look up.
+ * Topics are for understanding; terms are for "what does this word mean?".
+ * Topic text can point at a term with {{term-slug|label}}, which shows the definition on hover.
+ */
+export interface GlossaryTerm {
+  /** URL-safe id, used in /glossary#slug and {{slug|label}}. */
+  slug: string;
+  term: string;
+  /** Other names people search for, e.g. "memory pool". */
+  aka?: string[];
+  /** One or two plain sentences. Supports [[topic|label]] links. */
+  definition: string;
+  /** The topic that explains this in depth. */
+  topic?: string;
+  /** Related term slugs. */
+  see?: string[];
+  source: Source;
+}
 
 /** A quick guess asked before an interactive figure shows its result. */
 export interface Prediction {

@@ -740,3 +740,288 @@ export function GenesisDecoder() {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Follow a payment: send, wait in the mempool, confirm, compare.      */
+/* ------------------------------------------------------------------ */
+type PoolTx = { id: number; rate: number; mine?: boolean };
+type Stage = "send" | "pool" | "confirming" | "done";
+interface Journey {
+  stage: Stage;
+  pool: PoolTx[];
+  height: number;
+  /** Simulated minutes since you sent it. */
+  minutes: number;
+  /** Blocks that left you behind. */
+  passed: number;
+  rate: number;
+  bumped: boolean;
+  /** Height when you bumped, to tell the story right after it. */
+  bumpedAt?: number;
+  firstConf?: number;
+  confs: number;
+  last?: { height: number; count: number; floor: number; took: number; mine: boolean };
+  nextId: number;
+}
+
+const TX_VB = 141; // a typical one-input, two-output SegWit payment
+const BLOCK_TXS = 30; // one block's worth, in this model
+const SHOWN = 60;
+const LEVELS = [
+  { label: "Low", rate: 2, note: "Cheapest; may wait hours" },
+  { label: "Normal", rate: 8, note: "Usually within a few blocks" },
+  { label: "Fast", rate: 25, note: "Aims for the next block" },
+];
+const AMOUNTS = [10_000, 100_000, 1_000_000];
+const BUMP = 25;
+
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+/** Fee rates people pay on a moderately busy day: most cluster around 6 sat/vB, a few pay far more. */
+const sampleRate = () => Math.max(1, Math.min(90, Math.round(Math.exp(Math.log(6) + 0.75 * gauss()))));
+const byRate = (a: PoolTx, b: PoolTx) => b.rate - a.rate || a.id - b.id;
+/** Minutes until the next block: random, ten on average, as in the real network. */
+const blockGap = () => Math.min(40, Math.max(1, Math.round(-Math.log(1 - Math.random()) * 10)));
+
+function freshPool(): PoolTx[] {
+  return Array.from({ length: 90 }, (_, i) => ({ id: i, rate: sampleRate() })).sort(byRate);
+}
+
+export function PaymentJourney() {
+  const reduced = useReducedMotion();
+  const [amount, setAmount] = useState(AMOUNTS[1]);
+  const [level, setLevel] = useState(1);
+  const [j, setJ] = useState<Journey>(() => ({ stage: "send", pool: [], height: 0, minutes: 0, passed: 0, rate: 0, bumped: false, confs: 0, nextId: 0 }));
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const mineIdx = j.pool.findIndex((t) => t.mine);
+  const fee = j.rate * TX_VB;
+
+  function send() {
+    const pool = freshPool();
+    const rate = LEVELS[level].rate;
+    pool.push({ id: pool.length, rate, mine: true });
+    // Ties go to whoever was first, so you queue behind anyone already paying the same.
+    pool.sort(byRate);
+    setJ({ stage: "pool", pool, height: heightNow(), minutes: 0, passed: 0, rate, bumped: false, confs: 0, nextId: pool.length, last: undefined });
+  }
+
+  function mineBlock() {
+    const took = blockGap();
+    const arrivals = Array.from({ length: 22 + Math.floor(Math.random() * 16) }, () => sampleRate());
+    setJ((s) => {
+      if (s.stage !== "pool" && s.stage !== "confirming") return s;
+      const height = s.height + 1;
+      const minutes = s.minutes + took;
+      const block = s.pool.slice(0, BLOCK_TXS);
+      const included = block.some((t) => t.mine);
+      // New payments arrive while miners work on the next block.
+      const rest = s.pool.slice(BLOCK_TXS);
+      const fresh = arrivals.map((rate, i) => ({ id: s.nextId + i, rate }));
+      const pool = [...rest, ...fresh].sort(byRate);
+      const last = { height, count: block.length, floor: block[block.length - 1]?.rate ?? 1, took, mine: included };
+      if (s.stage === "pool") {
+        if (included) return { ...s, stage: "confirming", pool, height, minutes, last, confs: 1, firstConf: minutes, nextId: s.nextId + fresh.length };
+        return { ...s, pool, height, minutes, last, passed: s.passed + 1, nextId: s.nextId + fresh.length };
+      }
+      const confs = s.confs + 1;
+      return { ...s, stage: confs >= 6 ? "done" : "confirming", pool, height, minutes, last, confs, nextId: s.nextId + fresh.length };
+    });
+  }
+
+  function bump() {
+    setJ((s) => ({ ...s, rate: BUMP, bumped: true, bumpedAt: s.height, pool: s.pool.map((t) => (t.mine ? { ...t, rate: BUMP } : t)).sort(byRate) }));
+  }
+
+  // Blocks arrive on their own, roughly every few seconds here (ten minutes in real life).
+  // With reduced motion nothing moves by itself: you step block by block.
+  useEffect(() => {
+    if (reduced || (j.stage !== "pool" && j.stage !== "confirming")) return;
+    const wait = j.stage === "pool" ? 2600 + Math.random() * 1800 : 1300 + Math.random() * 900;
+    timer.current = setTimeout(mineBlock, wait);
+    return () => clearTimeout(timer.current);
+    // A new block (height) or a bump (rate) restarts the wait.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [j.stage, j.height, j.rate, reduced]);
+
+  const steps = ["Send", "Mempool", "Confirm", "Compare"];
+  const stepNow = j.stage === "send" ? 0 : j.stage === "pool" ? 1 : j.stage === "confirming" ? 2 : 3;
+  const hours = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`);
+
+  return (
+    <div>
+      <ol className="meta grid grid-cols-4 gap-1.5 text-ink-3" aria-label="Where your payment is">
+        {steps.map((s, i) => (
+          <li key={s} aria-current={i === stepNow ? "step" : undefined} className={i === stepNow ? "text-ink" : i < stepNow ? "text-ink-2" : ""}>
+            <span aria-hidden="true" className={`block h-[2px] transition-colors ${i === stepNow ? "bg-accent" : i < stepNow ? "bg-ink-2" : "bg-rule"}`} />
+            <span className="mt-1.5 block truncate">{s}</span>
+          </li>
+        ))}
+      </ol>
+
+      {j.stage === "send" && (
+        <div className="mt-6">
+          <fieldset>
+            <legend className="meta text-ink-3">Amount</legend>
+            <div className="mt-2 grid grid-cols-3 gap-2">
+              {AMOUNTS.map((a) => (
+                <button key={a} type="button" aria-pressed={amount === a} onClick={() => setAmount(a)} className={`${btnQuiet} ${amount === a ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_var(--ink)]" : "text-ink-2"}`}>
+                  <span className="font-mono tabular-nums">{sats(a)}</span> <span className="text-ink-3">sats</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="mt-5">
+            <legend className="meta text-ink-3">Fee</legend>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {LEVELS.map((l, i) => (
+                <button key={l.label} type="button" aria-pressed={level === i} onClick={() => setLevel(i)} className={`${btnQuiet} text-left ${level === i ? "bg-paper-2 shadow-[inset_0_0_0_1px_var(--ink)]" : ""}`}>
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-medium text-ink">{l.label}</span>
+                    <span className="meta text-ink-3">{l.rate} sat/vB</span>
+                  </span>
+                  <span className="mt-0.5 block text-[13px] text-ink-2">{l.note}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule sm:grid-cols-3">
+            <Cell label="You send">{sats(amount)} sats</Cell>
+            <Cell label="Size">{TX_VB} vB</Cell>
+            <Cell label="Fee">{sats(LEVELS[level].rate * TX_VB)} sats</Cell>
+          </dl>
+          <p className="mt-3 text-[14px] leading-relaxed text-ink-2">
+            The fee depends on the payment’s size in bytes, not on how much it moves: {sats(LEVELS[level].rate * TX_VB)} sats whether you send {sats(AMOUNTS[0])} or {sats(AMOUNTS[2])}.
+          </p>
+          <button type="button" onClick={send} className={`${btnSolid} mt-5 w-full sm:w-auto`}>
+            Sign and broadcast
+          </button>
+        </div>
+      )}
+
+      {j.stage === "pool" && (
+        <div className="mt-6">
+          <MempoolGrid pool={j.pool} mineIdx={mineIdx} />
+          <p className="mt-4 min-h-[4.5em] text-[14px] leading-relaxed text-ink-2" aria-live="polite">
+            {j.bumpedAt === j.height
+              ? `Bumped to ${BUMP} sat/vB. That outbids almost everyone waiting, so the next block should take it. `
+              : j.last
+              ? `Block ${sats(j.last.height)} arrived after ${j.last.took} min and took the ${j.last.count} best-paying transactions, down to ${j.last.floor} sat/vB. Yours pays ${j.rate}, so it waits. `
+              : "Nodes have checked your signature and passed it on. It now waits with everyone else’s, best payers first. "}
+            You are #{mineIdx + 1} in line{j.passed > 0 && `, passed over ${j.passed} ${j.passed === 1 ? "time" : "times"}`}.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {j.passed >= 2 && !j.bumped && j.rate < BUMP && (
+              <button type="button" onClick={bump} className={btnSolid}>
+                Bump the fee to {BUMP} sat/vB
+              </button>
+            )}
+            <button type="button" onClick={() => { clearTimeout(timer.current); mineBlock(); }} className={btnQuiet}>
+              {reduced ? "Next block" : "Skip to the next block"}
+            </button>
+          </div>
+          {j.passed >= 2 && !j.bumped && j.rate < BUMP && (
+            <p className="mt-3 text-[13px] leading-relaxed text-ink-3">
+              Replace-by-fee: your wallet signs a new version of the same payment with a higher fee, and nodes swap it in. It costs {sats((BUMP - j.rate) * TX_VB)} sats more.
+            </p>
+          )}
+        </div>
+      )}
+
+      {(j.stage === "confirming" || j.stage === "done") && (
+        <div className="mt-6">
+          <div className="flex items-center gap-2" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, i) => (
+              <span key={i} className={`h-8 flex-1 border-[0.5px] transition-colors duration-300 ${i < j.confs ? (i === 0 ? "border-accent bg-accent" : "border-ink bg-ink") : "border-dashed border-ink-3"}`} />
+            ))}
+          </div>
+          <p className="meta mt-2 flex justify-between text-ink-3" aria-hidden="true">
+            <span>Your block</span>
+            <span>6 deep</span>
+          </p>
+          <p className="mt-4 text-[14px] leading-relaxed text-ink-2" aria-live="polite">
+            {j.confs === 1 && j.stage === "confirming"
+              ? `Mined in block ${sats(j.height)}, ${hours(j.firstConf!)} after you sent it. That is one confirmation: each block built on top adds another and makes it harder to undo.`
+              : j.stage === "confirming"
+                ? `${j.confs} confirmations. Rewriting it now would mean redoing ${j.confs} blocks of work faster than the rest of the network.`
+                : "Six confirmations: the usual bar for large amounts. Reversing it would take an attacker with most of the world’s mining power."}
+          </p>
+          {j.stage === "confirming" && reduced && (
+            <button type="button" onClick={mineBlock} className={`${btnQuiet} mt-3`}>
+              Next block
+            </button>
+          )}
+        </div>
+      )}
+
+      {j.stage === "done" && (
+        <div className="mt-6">
+          <dl className="grid grid-cols-2 gap-[0.5px] bg-rule sm:grid-cols-4">
+            <Cell label="1 confirmation">{hours(j.firstConf!)}</Cell>
+            <Cell label="6 confirmations">{hours(j.minutes)}</Cell>
+            <Cell label="Fee paid">{sats(fee)} sats</Cell>
+            <Cell label="Passed over">{j.passed} {j.passed === 1 ? "block" : "blocks"}</Cell>
+          </dl>
+          <h4 className="meta mt-8 text-ink-3">The same {sats(amount)} sats, three ways</h4>
+          <ul className="mt-3 border-t-[0.5px] border-rule text-[14px] leading-relaxed">
+            <li className="grid gap-1 border-b-[0.5px] border-rule py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <span className="font-medium text-ink">On-chain</span>
+              <span className="text-ink-2">
+                What you just did: {hours(j.firstConf!)} to the first confirmation, a fee of {sats(fee)} sats that doesn’t grow with the amount, and nobody can block it.
+              </span>
+            </li>
+            <li className="grid gap-1 border-b-[0.5px] border-rule py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <span className="font-medium text-ink">Lightning</span>
+              <span className="text-ink-2">
+                Usually settles in under a second, for a fee that is often a few sats, through channels that were opened on-chain earlier. It needs a route with enough balance along the way.
+              </span>
+            </li>
+            <li className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <span className="font-medium text-ink">Bank transfer</span>
+              <span className="text-ink-2">
+                At home it is often instant now, through schemes such as Faster Payments in the UK or SEPA Instant in Europe. Abroad it commonly takes one to five working days, passing through several banks that can each take a fee, and the bank can hold or refuse it.
+              </span>
+            </li>
+          </ul>
+          <button type="button" onClick={() => setJ((s) => ({ ...s, stage: "send" }))} className={`${btnQuiet} mt-5`}>
+            Send another
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The queue as miners see it: best payers first, ten to a row, three rows to a block. */
+function MempoolGrid({ pool, mineIdx }: { pool: PoolTx[]; mineIdx: number }) {
+  const shown = pool.slice(0, SHOWN);
+  const beyond = mineIdx >= SHOWN;
+  const rows = [shown.slice(0, BLOCK_TXS), shown.slice(BLOCK_TXS)];
+  const cell = (t: PoolTx) =>
+    t.mine ? (
+      <span key={t.id} className="grid h-6 place-items-center bg-accent font-mono text-[10px] font-medium text-on-accent">
+        You
+      </span>
+    ) : (
+      <span key={t.id} className="h-6 bg-ink" style={{ opacity: Math.min(0.85, 0.1 + t.rate / 40) }} />
+    );
+  return (
+    <div role="img" aria-label={`Mempool: ${pool.length} transactions waiting. Yours is number ${mineIdx + 1}; the next block takes about ${BLOCK_TXS}.`}>
+      {rows.map((r, i) => (
+        <div key={i} className={i ? "mt-3" : ""}>
+          <p className="meta mb-1.5 flex justify-between text-ink-3">
+            <span>{i ? "The block after" : "Next block"}</span>
+            {r.length > 0 && <span>{r[r.length - 1].rate === r[0].rate ? r[0].rate : `${r[r.length - 1].rate}–${r[0].rate}`} sat/vB</span>}
+          </p>
+          <div className="grid grid-cols-10 gap-[3px]">{r.map(cell)}</div>
+        </div>
+      ))}
+      {beyond && (
+        <div className="mt-3 flex items-center gap-3">
+          <span className="meta flex-1 text-ink-3">{sats(mineIdx - SHOWN)} more ahead of you, then</span>
+          <span className="w-[calc((100%-27px)/10)] min-w-10">{cell(pool[mineIdx])}</span>
+        </div>
+      )}
+      <p className="meta mt-2 text-ink-3">Bolder squares pay more per byte. {sats(pool.length)} waiting.</p>
+    </div>
+  );
+}

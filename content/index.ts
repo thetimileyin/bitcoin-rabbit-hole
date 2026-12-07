@@ -11,6 +11,7 @@ export { categories } from "./categories.ts";
 export { relationships } from "./relationships.ts";
 export { quizzes } from "./quizzes.ts";
 export { predictions } from "./predictions.ts";
+export { glossary } from "./glossary.ts";
 
 export const allTopics: Topic[] = [
   ...basics,

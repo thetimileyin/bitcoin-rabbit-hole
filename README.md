@@ -22,10 +22,12 @@ Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript
 | `/` | Homepage: hero, category sentence, live map preview, featured questions, a real seven-step trail, all categories |
 | `/topics` | The index, grouped by category |
 | `/topics/[slug]` | 25 statically generated topic pages |
+| `/glossary` | About 100 short, sourced definitions, A to Z, with a filter; each links to the topic that explains it |
 | `/map?focus=slug` | Exploration map (desktop canvas, mobile radial explorer) |
 | `/random` | "Take me somewhere" |
 | `/play` | Find the thread: get from one topic to another through their connections, in as few steps as you can |
 | `/fall` | Your fall: the path you've read, drawn across the map, with a downloadable image |
+| `/search-index.json` | The search index (topics, glossary terms, pages), built once at build time |
 | `/api/pulse` | Latest blocks and the next difficulty adjustment from mempool.space, cached for 30 seconds on the server |
 | `/contribute` | How to contribute, editorial standards, review process, credits |
 
@@ -45,13 +47,16 @@ When a contribution is accepted, add the contributor to that topic's `contributo
 
 1. Add an object to the right file in `content/topics/`. The fields are typed in `content/types.ts`.
 2. Connect it in `content/relationships.ts`, with a type and a one-line note saying why the topics connect.
-3. Link other topics inline with `[[slug|label]]`.
+3. Link other topics inline with `[[slug|label]]`, and glossary terms with `{{term-slug|label}}` (the definition shows on hover). Keep term links to a first mention, and outside `*italic*` or `**bold**`.
 4. Run `npm run validate`. It fails on:
    - missing or unpublished link targets
    - self-links or duplicate relationships
    - topics with fewer than 3 connections
    - topics with no sources
    - em or en dashes in copy
+   - glossary terms with a missing topic, a broken "see" link, no https source or a definition over 320 characters
+
+Glossary terms live in `content/glossary.ts`: one or two plain sentences, one source each, and the topic that covers the term in depth.
 
 Set `publishedStatus: "draft"` to hide a topic everywhere: pages, map, index and random discovery.
 
@@ -60,6 +65,7 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
 ## Architecture notes
 
 - **Content is separate from UI.** Components read it through `lib/content.ts`, which validates it when the module loads, so a broken relationship fails `next build`.
+- **Search** (`components/Search.tsx`, `lib/search.ts`) opens from the header, ⌘K / Ctrl+K or `/`. It fetches the static index on first open and ranks results in the browser: names and other names first, then headings, summaries and body text, with every word required.
 - **One relationship list** drives topic pages, "fall further" suggestions and the map, so they can't disagree.
 - **The map is custom SVG** (`components/map/`). It uses deterministic layouts (`lib/graph-layout.ts`), not a physics engine or a graph library.
 - **"Your trail"** is stored in `sessionStorage` (`lib/trail.ts`). It also drives the header's depth counter and the page vignette (`components/Depth.tsx`).
@@ -68,6 +74,8 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
   - the genesis bytes are the actual coinbase message;
   - the SHA-256 and proof-of-work demos use the browser's Web Crypto API;
   - the coin picker, halving scrubber, difficulty retarget and Lightning router (`toys.tsx`) follow the real rules: transaction sizes and dust, the halving schedule, the 2,016-block retarget with its ×4 limit, and routing fees worked backwards from the recipient;
+  - "Follow a payment" (`PaymentJourney` in `toys.tsx`) simulates a mempool: miners take the best fee rates first, blocks come at random intervals averaging ten minutes, a low fee can be bumped with replace-by-fee, and confirmations climb to six;
+  - every figure has an anchor (`#fig-<id>`), which the "Try it" links on `/topics` use;
   - some figures ask for a guess first (`content/predictions.ts`, shown by `Predict.tsx`);
   - the live network figure reads `/api/pulse`, so visitors' browsers only talk to this site.
 - **Icons** are [MingCute](https://www.mingcute.com/) (Core Regular, Apache-2.0), via `@mingcute/react`, wrapped in `components/icons.tsx`.

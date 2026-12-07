@@ -2,7 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { PageFall } from "@/components/PageFall";
-import { degree, getCategories, getTopicsByCategory, readingTime } from "@/lib/content";
+import { IconArrowRight } from "@/components/icons";
+import type { CategoryId, FigureId } from "@/content/types";
+import { degree, getCategories, getTopic, getTopicsByCategory, readingTime } from "@/lib/content";
+
+/** One hands-on figure per category, where there is one worth starting with. */
+const TRY: Partial<Record<CategoryId, { topic: string; figure: FigureId; label: string }>> = {
+  mining: { topic: "proof-of-work", figure: "pow-miner", label: "Mine a block by hand" },
+  money: { topic: "supply-cap", figure: "halving-scrubber", label: "Scrub through every halving" },
+  technology: { topic: "bitcoin-transaction", figure: "payment-journey", label: "Follow a payment" },
+  payments: { topic: "lightning-network", figure: "ln-router", label: "Route a Lightning payment" },
+  history: { topic: "genesis-block", figure: "genesis-hex", label: "Decode the first block" },
+};
+
+/** Only link a figure that is really on that page, so a content edit can't leave a dead "Try it". */
+function tryFor(id: CategoryId) {
+  const t = TRY[id];
+  const topic = t && getTopic(t.topic);
+  if (!t || !topic) return null;
+  const there = topic.image?.figure === t.figure || topic.content.some((b) => b.type === "figure" && b.figure === t.figure);
+  return there ? t : null;
+}
 
 export const metadata: Metadata = {
   title: "All topics",
@@ -17,7 +37,8 @@ export default function TopicsIndex() {
       <header className="pt-14 md:pt-20">
         <h1 className="display settle text-[clamp(3rem,9vw,8rem)]">The index</h1>
         <p className="settle-2 mt-6 max-w-[48ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2">
-          Every topic, grouped by category. There is no correct order. Start wherever you are curious.
+          Every topic, grouped by category. There is no correct order. Start wherever you are curious, or look up a single word in the{" "}
+          <Link href="/glossary" className="topic-link">glossary</Link>.
         </p>
         <nav aria-label="Jump to category" className="settle-3 no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
           {categories.map((c) => (
@@ -38,6 +59,17 @@ export default function TopicsIndex() {
                   {c.name}
                 </h2>
                 <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-ink-2">{c.description}</p>
+                {tryFor(c.id) && (
+                  <Link
+                    href={`/topics/${tryFor(c.id)!.topic}#fig-${tryFor(c.id)!.figure}`}
+                    className="group mt-5 inline-flex items-baseline gap-3 text-[15px] font-medium hover:text-accent"
+                  >
+                    <span className="meta text-accent">Try it</span>
+                    <span>
+                      {tryFor(c.id)!.label} <IconArrowRight className="arrow" />
+                    </span>
+                  </Link>
+                )}
               </div>
               <ul className="md:col-span-8">
                 {topics.length === 0 && (

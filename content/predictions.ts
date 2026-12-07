@@ -47,4 +47,10 @@ export const predictions: Partial<Record<FigureId, Prediction>> = {
     answer: 1,
     explain: "Every hop is locked to the same secret. Bob can only claim his incoming payment by forwarding the outgoing one.",
   },
+  "payment-journey": {
+    question: "You send a payment with the lowest fee you can. What happens to it on a busy day?",
+    options: ["It goes in the next block like any other", "It waits until blocks have room for it", "The network rejects it"],
+    answer: 1,
+    explain: "Miners fill each block with the best-paying transactions first. A low fee waits for a quiet spell, unless you bump it.",
+  },
 };

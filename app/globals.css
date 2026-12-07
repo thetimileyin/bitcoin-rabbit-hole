@@ -178,6 +178,60 @@ a {
   text-decoration-color: var(--accent);
 }
 
+/* A glossary term in running text: dotted, so it reads differently from a link to a topic. */
+.term-link {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, var(--ink) 45%, transparent);
+  cursor: help;
+  transition: color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-fast) var(--ease-out);
+}
+.term-link:hover,
+.term-link[aria-describedby] {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+@media (hover: none) {
+  .term-link { cursor: pointer; }
+}
+
+/* Search dialog: drops in from just above, over a soft scrim. */
+.search-dialog {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out),
+    overlay 180ms allow-discrete, display 180ms allow-discrete;
+}
+.search-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .search-dialog[open] {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.search-dialog::backdrop {
+  background: color-mix(in oklab, var(--ink) 22%, transparent);
+}
+html:has(.search-dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-dialog { transition: none; transform: none; }
+}
+
+/* The glossary entry you jumped to. */
+.gloss-entry:target .gloss-name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
 /* Arrow nudges on hover for "go somewhere" links. */
 .arrow {
   /* Icons are inline-block already; no display here, so utilities like "hidden" still apply. */

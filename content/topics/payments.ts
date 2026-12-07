@@ -38,7 +38,7 @@ export const payments: Topic[] = [
       ] },
       { type: "figure", figure: "ln-router", caption: "Send a payment to Dave across real-looking channels. Each routing node charges 1 sat plus 0.1% of what it forwards. Balances are illustrative." },
       { type: "h", text: "The trade-offs" },
-      { type: "p", text: "Lightning needs online nodes, enough liquidity on each side of every channel, and routes that can carry the amount. Large payments are harder to route than small ones. Many people use custodial Lightning wallets for convenience, which brings back a trusted third party. Lightning is best understood as an extra layer for payments, not a replacement for on-chain bitcoin." },
+      { type: "p", text: "Lightning needs online {{node|nodes}}, enough liquidity on each side of every channel, and routes that can carry the amount. Large payments are harder to route than small ones. Many people use custodial Lightning wallets for convenience, which brings back a trusted third party. Lightning is best understood as an extra layer for payments, not a replacement for on-chain bitcoin." },
     ],
     interestingFact: {
       text: "The Lightning Network was described in a paper by Joseph Poon and Thaddeus Dryja that first circulated in 2015. Working implementations reached Bitcoin's main network in 2018.",
@@ -64,11 +64,11 @@ export const payments: Topic[] = [
       size: "wide",
     },
     content: [
-      { type: "p", text: "The standard format is defined in the Lightning specification BOLT 11. An invoice is encoded in bech32, the same family of encoding used by modern Bitcoin addresses, and signed by the recipient's node so it can't be tampered with." },
+      { type: "p", text: "The standard format is defined in the Lightning specification BOLT 11. An invoice is encoded in bech32, the same family of encoding used by modern Bitcoin addresses, and signed by the recipient's {{node|node}} so it can't be tampered with." },
       { type: "h", text: "What is inside" },
       { type: "list", items: [
         "**Prefix.** “lnbc” for Bitcoin mainnet, followed by an optional amount with a multiplier. For example, 2500u means 2,500 micro-bitcoin.",
-        "**Payment hash.** The [[sha-256|SHA-256]] hash of a secret (the *preimage*) that only the recipient knows.",
+        "**Payment hash.** The [[sha-256|SHA-256]] hash of a secret (the {{preimage|preimage}}) that only the recipient knows.",
         "**Expiry.** How long the invoice is valid. The default is one hour.",
         "**Description, routing hints and signature.**",
       ] },
@@ -111,7 +111,7 @@ export const payments: Topic[] = [
         "**Close.** Either side broadcasts the latest commitment, or both cooperate on a clean closing transaction, and the balances are paid out on-chain.",
       ] },
       { type: "h", text: "What stops cheating?" },
-      { type: "p", text: "Every time the balance changes, each party hands over a key that *revokes* the previous state. If someone later broadcasts an old, more favourable state, the other side has a window of time to use that revocation key and claim the entire channel balance as a penalty. That makes cheating a losing bet, provided someone is watching the chain, either you or a *watchtower* service." },
+      { type: "p", text: "Every time the balance changes, each party hands over a key that *revokes* the previous state. If someone later broadcasts an old, more favourable state, the other side has a window of time to use that revocation key and claim the entire channel balance as a penalty. That makes cheating a losing bet, provided someone is watching the chain, either you or a {{watchtower|watchtower}} service." },
       { type: "h", text: "Capacity and liquidity" },
       { type: "p", text: "A channel's *capacity* is fixed when it is opened. How it is split matters: you can only send what is on your side, and receive what is on the other. Managing that balance, called liquidity, is the main practical skill of running a [[lightning-network|Lightning]] node." },
     ],

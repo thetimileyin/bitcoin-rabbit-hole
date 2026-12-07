@@ -3,15 +3,16 @@
  * Validates topics and relationships, then reports the graph shape.
  * (The same validation also runs inside `next build`.)
  */
-import { allTopics, categories, predictions, quizzes, relationships } from "../content/index.ts";
+import { allTopics, categories, glossary, predictions, quizzes, relationships } from "../content/index.ts";
 import { validateContent } from "../lib/validate.ts";
 
-const problems = validateContent(allTopics, relationships, categories, quizzes, predictions);
+const problems = validateContent(allTopics, relationships, categories, quizzes, predictions, glossary);
 const published = allTopics.filter((t) => t.publishedStatus === "published");
 
 console.log(`Topics: ${allTopics.length} (${published.length} published)`);
 console.log(`Relationships: ${relationships.length}`);
 console.log(`Quiz questions: ${Object.values(quizzes).flat().length}`);
+console.log(`Glossary terms: ${glossary.length}`);
 for (const t of published) {
   const d = relationships.filter((r) => r.from === t.slug || r.to === t.slug).length;
   console.log(`  ${String(d).padStart(2)}  ${t.slug}`);

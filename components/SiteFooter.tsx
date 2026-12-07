@@ -36,6 +36,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2 text-[15px]">
             <li><Link className="topic-link no-underline hover:underline" href="/topics">All topics</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/map">Exploration map</Link></li>
+            <li><Link className="topic-link no-underline hover:underline" href="/glossary">Glossary</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/random">Take me somewhere</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/play">Find the thread</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/fall">Your fall</Link></li>

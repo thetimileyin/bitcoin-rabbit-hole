@@ -33,6 +33,7 @@ export const FIGURES: Record<FigureId, ComponentType> = {
   "halving-scrubber": T.HalvingScrubber,
   "retarget-sim": T.RetargetSim,
   "ln-router": T.LnRouter,
+  "payment-journey": T.PaymentJourney,
   "live-network": LiveNetworkFigure,
 };
 
@@ -49,4 +50,5 @@ export const INTERACTIVE_FIGURES = new Set<FigureId>([
   "halving-scrubber",
   "retarget-sim",
   "ln-router",
+  "payment-journey",
 ]);

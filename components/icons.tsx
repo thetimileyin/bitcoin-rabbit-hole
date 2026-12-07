@@ -19,6 +19,7 @@ import {
   GithubRegular,
   GitPullRequestRegular,
   Refresh2Regular,
+  Search2Regular,
   ShuffleRegular,
   SubtractRegular,
 } from "@mingcute/react/core-regular";
@@ -60,3 +61,4 @@ export const IconPullRequest = wrap(GitPullRequestRegular, "IconPullRequest");
 export const IconEdit = wrap(Edit2Regular, "IconEdit");
 export const IconLink = wrap(Link2Regular, "IconLink");
 export const IconBulb = wrap(BulbRegular, "IconBulb");
+export const IconSearch = wrap(Search2Regular, "IconSearch");

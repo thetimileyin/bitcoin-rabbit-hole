@@ -23,7 +23,7 @@ export const basics: Topic[] = [
       size: "wide",
     },
     content: [
-      { type: "p", text: "Before Bitcoin, sending money online meant trusting an intermediary. A bank or payment company keeps the ledger, checks that you have the funds, and stops you spending the same money twice. Bitcoin's insight was a way to solve that *double-spending* problem with no intermediary at all." },
+      { type: "p", text: "Before Bitcoin, sending money online meant trusting an intermediary. A bank or payment company keeps the ledger, checks that you have the funds, and stops you spending the same money twice. Bitcoin's insight was a way to solve that {{double-spend|double-spending}} problem with no intermediary at all." },
       { type: "h", text: "Three ideas working together" },
       { type: "list", items: [
         "**A public ledger.** Every transaction is recorded in the [[blockchain|blockchain]], a history that anyone can download and check.",
@@ -37,7 +37,7 @@ export const basics: Topic[] = [
       { type: "p", text: "The system was described in a nine-page paper published in October 2008 by the pseudonymous [[satoshi-nakamoto|Satoshi Nakamoto]]. The network started on 3 January 2009 with the [[genesis-block|genesis block]], and it has been producing blocks ever since." },
     ],
     interestingFact: {
-      text: "The whitepaper never uses the word “blockchain”. It describes a “chain of blocks”, and the single word only became common years later.",
+      text: "The {{whitepaper|whitepaper}} never uses the word “blockchain”. It describes a “chain of blocks”, and the single word only became common years later.",
       source: WHITEPAPER,
     },
     difficultyLevel: "Starter",
@@ -57,7 +57,7 @@ export const basics: Topic[] = [
     shortDescription:
       "The pseudonymous creator of Bitcoin, who wrote the whitepaper and the first software, then disappeared.",
     introduction:
-      "Satoshi Nakamoto is the name signed on the Bitcoin whitepaper. Nobody has publicly proven who used that name. Satoshi wrote the first software, guided the project for about two years, then stopped communicating in 2011.",
+      "Satoshi Nakamoto is the name signed on the Bitcoin {{whitepaper|whitepaper}}. Nobody has publicly proven who used that name. Satoshi wrote the first software, guided the project for about two years, then stopped communicating in 2011.",
     content: [
       { type: "p", text: "Everything we know about Satoshi comes from their writing: the whitepaper, the code, hundreds of forum posts and a set of emails with early contributors. Those texts show someone fluent in cryptography and economics, careful about security, and deliberately private about their identity." },
       { type: "h", text: "The public record" },
@@ -146,7 +146,7 @@ export const basics: Topic[] = [
       ] },
       { type: "p", text: "This is why miners cannot simply change the rules. A miner who produces a block awarding itself extra bitcoin has wasted its work: nodes reject the block, and the rest of the network carries on without it." },
       { type: "h", text: "Running your own" },
-      { type: "p", text: "Bitcoin Core, the most widely used node software, runs on an ordinary computer. A *pruned* node verifies the entire history, then deletes old blocks to save space. Because it still checked everything itself, it offers the same security." },
+      { type: "p", text: "{{bitcoin-core|Bitcoin Core}}, the most widely used node software, runs on an ordinary computer. A {{pruned-node|pruned}} node verifies the entire history, then deletes old blocks to save space. Because it still checked everything itself, it offers the same security." },
       { type: "p", text: "A wallet connected to your own node also helps [[transaction-privacy|privacy]]. Without one, your wallet asks somebody else's server about your addresses, which tells that server which addresses are yours." },
     ],
     interestingFact: {

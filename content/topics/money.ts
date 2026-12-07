@@ -65,7 +65,7 @@ export const money: Topic[] = [
       { type: "h", text: "What causes it" },
       { type: "p", text: "Economists disagree about the weights, but the usual explanations include rising demand, rising costs (such as energy), expectations of future inflation, and growth in the money supply relative to the goods and services available. Many people use “inflation” loosely to mean growth in the money supply itself. Economists usually keep the two ideas separate." },
       { type: "h", text: "Bitcoin's own inflation" },
-      { type: "p", text: "Bitcoin also has inflation in the monetary sense: new coins are issued with every block. The difference is that the schedule is fixed and public. The new supply halves every 210,000 blocks, and since the 2024 halving it has been under 1% a year. It will approach zero as Bitcoin nears its [[supply-cap|supply cap]]." },
+      { type: "p", text: "Bitcoin also has inflation in the monetary sense: new coins are issued with every block. The difference is that the schedule is fixed and public. The new supply halves every 210,000 blocks, and since the 2024 {{halving|halving}} it has been under 1% a year. It will approach zero as Bitcoin nears its [[supply-cap|supply cap]]." },
       { type: "p", text: "That makes bitcoin's *supply* predictable. It does not make its *price* stable. Measured in dollars, bitcoin has been far more volatile than any major fiat currency." },
     ],
     interestingFact: {
@@ -150,7 +150,7 @@ export const money: Topic[] = [
       { type: "h", text: "Why a cap at all?" },
       { type: "p", text: "Satoshi never fully explained the number 21 million. The design goal is clear, though: issuance that is predictable and not up to anyone's judgement, the opposite of how [[fiat-money|fiat money]] is managed. Early issuance was fast to spread coins widely and reward early [[bitcoin-mining|miners]]. Later issuance shrinks so that fees take over." },
       { type: "h", text: "Could it change?" },
-      { type: "p", text: "Technically, the rule is just code. In practice, raising the cap would need the economic majority of [[bitcoin-nodes|node]] operators to run software that accepts more coins, and everyone holding bitcoin has a strong reason to refuse. That social agreement, enforced by nodes, is what actually protects the cap." },
+      { type: "p", text: "Technically, the rule is just code. In practice, raising the cap would need the economic majority of [[bitcoin-nodes|node]] operators to run software that accepts more coins, and everyone holding bitcoin has a strong reason to refuse. That social agreement, enforced by {{node|nodes}}, is what actually protects the cap." },
     ],
     interestingFact: {
       text: "The 50 BTC reward in the genesis block can never be spent, so arguably the usable maximum is 50 bitcoin lower still.",
