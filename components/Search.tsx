@@ -128,11 +128,13 @@ export function Search() {
         onPointerEnter={() => void loadIndex().catch(() => {})}
         aria-label="Search"
         aria-keyshortcuts="Meta+K Control+K /"
-        className="press group flex h-10 items-center gap-2 px-1.5 text-ink-2 transition-colors hover:text-ink min-[360px]:px-2 lg:mr-1 lg:h-9 lg:border-[0.5px] lg:border-rule lg:pl-3 lg:pr-2"
+        className="press group flex h-10 items-center gap-2 px-1.5 text-ink-2 transition-colors hover:text-ink min-[360px]:px-2 lg:mr-2 lg:w-56 lg:border-[0.5px] lg:border-rule lg:pl-3.5 lg:pr-2 lg:hover:border-ink-3 xl:w-72"
       >
         <IconSearch className="text-[17px] lg:text-[15px]" />
-        <span className="hidden text-[14px] lg:inline">Search</span>
-        <kbd className="meta hidden min-w-[2.25rem] border-[0.5px] border-rule px-1.5 py-0.5 text-center text-[11px] text-ink-3 lg:inline-block">
+        <span className="hidden text-[14px] text-ink-3 transition-colors group-hover:text-ink-2 lg:inline">
+          Search<span className="hidden xl:inline"> topics and terms</span>
+        </span>
+        <kbd className="meta ml-auto hidden min-w-[2.25rem] border-[0.5px] border-rule px-1.5 py-0.5 text-center text-[11px] text-ink-3 lg:inline-block">
           {mac ? "⌘K" : "Ctrl K"}
         </kbd>
       </button>
