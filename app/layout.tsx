@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BloomPointer } from "@/components/BloomPointer";
 import { DepthShade } from "@/components/Depth";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -17,12 +18,16 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  metadataBase: SITE_URL,
   title: {
-    default: "Bitcoin Rabbit Hole",
-    template: "%s · Bitcoin Rabbit Hole",
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // No canonical here: pages set their own, so none inherits the home page's.
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_GB", title: SITE_NAME, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
 };
 
 export const viewport: Viewport = {

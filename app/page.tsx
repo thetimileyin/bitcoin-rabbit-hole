@@ -1,4 +1,5 @@
 import { IconArrowDownRight, IconArrowRight, IconArrowUpRight } from "@/components/icons";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
 import { Fragment, ViewTransition } from "react";
@@ -17,6 +18,10 @@ import {
   readingTime,
 } from "@/lib/content";
 import { relationLabel } from "@/lib/relations";
+import { pageMeta, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+
+const home = pageMeta({ title: SITE_NAME, description: SITE_DESCRIPTION, path: "/" });
+export const metadata: Metadata = { ...home, title: { absolute: SITE_NAME } };
 
 /** A real chain through the content graph. Each step must be an existing relationship. */
 const DEMO_TRAIL = [

@@ -13,7 +13,19 @@ npm run build      # validates content, type-checks, pre-renders every topic
 npm run validate   # content check on its own: links, relationships, sources, house style
 ```
 
-Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript support). No database, accounts, API keys or environment variables.
+Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript support). No database, accounts or API keys.
+
+## Deploy
+
+The site needs a Node host, not static files, because `/api/pulse` fetches live network data. Vercel works with no setup: import the repository and every push to `main` deploys.
+
+Set one environment variable once there's a domain:
+
+| Variable | Example | Used for |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://example.com` | Canonical links, link previews, `sitemap.xml` and `robots.txt` |
+
+Until it's set, Vercel's production address is used (and `http://localhost:3000` locally).
 
 ## What's inside
 
@@ -28,6 +40,7 @@ Requires Node 22.6 or later (the validate script uses Node's built-in TypeScript
 | `/play` | Find the thread: get from one topic to another through their connections, in as few steps as you can |
 | `/fall` | Your fall: the path you've read, drawn across the map, with a downloadable image |
 | `/search-index.json` | The search index (topics, glossary terms, pages), built once at build time |
+| `/sitemap.xml`, `/robots.txt` | For search engines. The sitemap leaves out `/fall` and `/random`; robots blocks `/api/` |
 | `/api/pulse` | Latest blocks and the next difficulty adjustment from mempool.space, cached for 30 seconds on the server |
 | `/contribute` | How to contribute, editorial standards, review process, credits |
 
@@ -78,6 +91,7 @@ To give a topic a visual, set `image.figure` to one of the figures in `component
   - every figure has an anchor (`#fig-<id>`), which the "Try it" links on `/topics` use;
   - some figures ask for a guess first (`content/predictions.ts`, shown by `Predict.tsx`);
   - the live network figure reads `/api/pulse`, so visitors' browsers only talk to this site.
+- **Link previews** come from `pageMeta()` in `lib/site.ts`. Share images are drawn at build time from `lib/og.tsx`: one for the site (`app/opengraph-image.tsx`) and one per topic with its title and category (`app/topics/[slug]/opengraph-image.tsx`). They use Geist from `assets/fonts/` (SIL Open Font License) with kerning hidden, because the image renderer measures text without it and would otherwise space words unevenly.
 - **Icons** are [MingCute](https://www.mingcute.com/) (Core Regular, Apache-2.0), via `@mingcute/react`, wrapped in `components/icons.tsx`.
 - **Buttons** use a shared `.bloom` hover: an orange copy of the label, masked by a circle, opens from where the pointer entered, so the text changes colour exactly where the orange reaches (`components/BloomPointer.tsx`).
 - **Design tokens** (colour, type, motion) are CSS variables in `app/globals.css`, with a dark theme that follows the system setting. All motion respects `prefers-reduced-motion`.

@@ -4,12 +4,13 @@ import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
 import { Section } from "@/components/Section";
 import { getEdges, getPublishedTopics, getQuiz } from "@/lib/content";
-import { formatReviewDate, formatShortDate, issueUrl, LAUNCH_REVIEW, REPO_URL, type IssueTemplate } from "@/lib/site";
+import { formatReviewDate, formatShortDate, issueUrl, LAUNCH_REVIEW, pageMeta, REPO_URL, type IssueTemplate } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contribute",
   description: "Help keep Bitcoin Rabbit Hole accurate: report errors, suggest sources, connections and new topics.",
-};
+  path: "/contribute",
+});
 
 const WAYS: { template: IssueTemplate; title: string; body: string; Icon: (p: { className?: string }) => React.ReactNode }[] = [
   { template: "correction", title: "Report an error", body: "Something wrong, out of date or misleading. Quote it, fix it, link a source.", Icon: IconEdit },

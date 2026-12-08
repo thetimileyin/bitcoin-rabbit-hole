@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import { glossary } from "@/content/glossary";
 import { GlossaryList, type GlossaryEntry } from "@/components/GlossaryList";
 import { PageFall } from "@/components/PageFall";
 import { getTopic } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Glossary",
   description: "Short, sourced definitions of the words you meet in Bitcoin, each linked to the topic that explains it.",
-};
+  path: "/glossary",
+});
 
 export default function GlossaryPage() {
   const terms = [...glossary].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));

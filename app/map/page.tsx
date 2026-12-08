@@ -1,12 +1,14 @@
 import { PageFall } from "@/components/PageFall";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { ExplorationMap } from "@/components/map/ExplorationMap";
 import { getCategories, getGraph, getTopic } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Exploration map",
   description: "See how Bitcoin's ideas connect, and wander from one to the next.",
-};
+  path: "/map",
+});
 
 const DEFAULT_FOCUS = "what-is-bitcoin";
 

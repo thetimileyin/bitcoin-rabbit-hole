@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { PageFall } from "@/components/PageFall";
@@ -24,10 +25,11 @@ function tryFor(id: CategoryId) {
   return there ? t : null;
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "All topics",
   description: "Every topic in Bitcoin Rabbit Hole, grouped by category.",
-};
+  path: "/topics",
+});
 
 export default function TopicsIndex() {
   const categories = getCategories();

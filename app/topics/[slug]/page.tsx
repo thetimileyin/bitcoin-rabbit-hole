@@ -2,6 +2,7 @@ import { IconArrowDownRight, IconArrowUpRight } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/site";
 import { Suspense, ViewTransition } from "react";
 import { Blocks } from "@/components/Blocks";
 import { Figure } from "@/components/figures/Figure";
@@ -37,7 +38,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const topic = getTopic(slug);
   if (!topic) return {};
-  return { title: topic.title, description: topic.shortDescription };
+  return pageMeta({ title: topic.title, description: topic.shortDescription, path: `/topics/${topic.slug}`, article: true });
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ slug: string }> }) {
