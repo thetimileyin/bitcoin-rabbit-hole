@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/lib/site";
 
-/** Share images: the site's paper, ink and accent, in Geist. Rendered once at build time. */
+/** Share images: the site's paper, ink and accent, in its two faces (Anton, Inter Tight). Rendered once at build time. */
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -16,9 +16,11 @@ const C = { paper: "#f2f0ea", ink: "#161513", ink2: "#45423b", ink3: "#67635a", 
  */
 function withoutKerning(buf: Buffer): Buffer {
   const out = Buffer.from(buf);
-  const tables = out.readUInt16BE(4);
+  // TrueType/OpenType: table count at 4, 16-byte records from 12. WOFF: count at 12, 20-byte records from 44.
+  const woff = out.toString("latin1", 0, 4) === "wOFF";
+  const tables = out.readUInt16BE(woff ? 12 : 4);
   for (let i = 0; i < tables; i++) {
-    const at = 12 + i * 16;
+    const at = woff ? 44 + i * 20 : 12 + i * 16;
     const tag = out.toString("latin1", at, at + 4);
     if (tag === "GPOS" || tag === "kern") out.write(tag === "GPOS" ? "xPOS" : "xern", at, "latin1");
   }
@@ -39,18 +41,19 @@ export function Mark({ size, stroke = 1.5, ink = C.ink, dot = true }: { size: nu
   );
 }
 
-/** Title sizes that keep long topic names to three lines. */
+/** Title sizes that keep long topic names to three lines. Anton is condensed, so it runs large. */
 function titleSize(title: string) {
-  if (title.length <= 22) return 112;
-  if (title.length <= 40) return 88;
-  return 72;
+  if (title.length <= 22) return 140;
+  if (title.length <= 30) return 112;
+  if (title.length <= 40) return 96;
+  return 88;
 }
 
 export async function shareCard({ title, body, kicker }: { title: string; body: string; kicker?: string }) {
-  const [semibold, regular, mono] = await Promise.all([
-    fontData("Geist-SemiBold.ttf"),
-    fontData("Geist-Regular.ttf"),
-    fontData("GeistMono-Regular.ttf"),
+  const [anton, regular, semibold] = await Promise.all([
+    fontData("Anton-Regular.woff"),
+    fontData("InterTight-Regular.woff"),
+    fontData("InterTight-SemiBold.woff"),
   ]);
   const size = titleSize(title);
 
@@ -66,7 +69,7 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
           padding: "64px 72px",
           background: C.paper,
           color: C.ink,
-          fontFamily: "Geist",
+          fontFamily: "Inter Tight",
           position: "relative",
         }}
       >
@@ -78,13 +81,13 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <Mark size={44} />
-            <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.6 }}>{SITE_NAME}</div>
+            <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.4 }}>{SITE_NAME}</div>
           </div>
-          {kicker && <div style={{ fontFamily: "Geist Mono", fontSize: 24, color: C.ink3 }}>{kicker}</div>}
+          {kicker && <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: 2.2, textTransform: "uppercase", color: C.accent }}>{kicker}</div>}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
-          <div style={{ fontSize: size, fontWeight: 600, lineHeight: 0.98, letterSpacing: -size * 0.035 }}>{title}</div>
+          <div style={{ fontFamily: "Anton", fontSize: size, lineHeight: 0.92, textTransform: "uppercase" }}>{title}</div>
           <div style={{ marginTop: 32, fontSize: 32, lineHeight: 1.35, color: C.ink2, maxWidth: 780 }}>{body}</div>
         </div>
       </div>
@@ -92,9 +95,9 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Geist", data: semibold, weight: 600, style: "normal" },
-        { name: "Geist", data: regular, weight: 400, style: "normal" },
-        { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
+        { name: "Anton", data: anton, weight: 400, style: "normal" },
+        { name: "Inter Tight", data: regular, weight: 400, style: "normal" },
+        { name: "Inter Tight", data: semibold, weight: 600, style: "normal" },
       ],
     },
   );

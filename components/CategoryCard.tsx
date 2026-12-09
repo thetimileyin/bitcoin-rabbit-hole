@@ -38,7 +38,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
       {/* Top row: symbol and count on the left, the category's own mini map on the right. */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-baseline gap-3">
-          <span aria-hidden="true" className="cc-glyph font-mono text-[1.75rem] leading-none text-ink-3">
+          <span aria-hidden="true" className="cc-glyph font-sans tabular-nums text-[1.75rem] leading-none text-ink-3">
             {data.glyph}
           </span>
           <span className="meta text-ink-3">{n} topics</span>

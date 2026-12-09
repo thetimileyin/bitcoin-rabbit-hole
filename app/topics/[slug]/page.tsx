@@ -75,7 +75,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
             <header className="pt-12 md:pt-20">
               <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
-                <span aria-hidden="true" className="font-mono">{category.glyph}</span>
+                <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
                 {category.name}
               </Link>
               <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
@@ -86,7 +86,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
               {/* Standfirst on the left, the particulars on the right. */}
               <div className="settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 lg:grid-cols-12">
-                <p className="max-w-[46ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem] lg:col-span-7">
+                <p className="max-w-[46ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem] lg:col-span-7">
                   <RichText text={topic.introduction} />
                 </p>
                 <dl className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right">
@@ -124,7 +124,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                   {category.glyph}
                 </span>
                 <h2 id="fact" className="meta relative text-paper/70">Worth knowing</h2>
-                <p className="relative mt-4 max-w-[40ch] pr-16 font-serif text-[1.5rem] leading-snug md:pr-28 md:text-[1.875rem]">
+                <p className="relative mt-4 max-w-[40ch] pr-16 font-sans text-[1.5rem] leading-snug md:pr-28 md:text-[1.875rem]">
                   <RichText text={topic.interestingFact.text} />
                 </p>
                 {topic.interestingFact.source && (
@@ -190,7 +190,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               <ol className="mt-4 space-y-3">
                 {topic.sources.map((s, i) => (
                   <li key={s.url} className="grid grid-cols-[2rem_1fr] text-[14px] leading-snug">
-                    <span className="font-mono text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-sans tabular-nums text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <span>
                       <a href={s.url} target="_blank" rel="noreferrer" className="topic-link">
                         {s.title}

@@ -163,14 +163,14 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
                 data-key={L}
                 href={`#${anchor(L)}`}
                 aria-current={current === L ? "location" : undefined}
-                className={`press grid h-9 min-w-8 shrink-0 place-items-center font-mono text-[13px] transition-colors duration-200 hover:text-accent md:min-w-0 md:flex-1 ${
+                className={`press grid h-9 min-w-8 shrink-0 place-items-center font-sans tabular-nums text-[13px] transition-colors duration-200 hover:text-accent md:min-w-0 md:flex-1 ${
                   current === L ? "font-semibold text-accent" : "text-ink"
                 }`}
               >
                 {L}
               </a>
             ) : (
-              <span key={L} aria-hidden="true" className="grid h-9 min-w-8 shrink-0 place-items-center font-mono text-[13px] text-ink-3 opacity-50 md:min-w-0 md:flex-1">
+              <span key={L} aria-hidden="true" className="grid h-9 min-w-8 shrink-0 place-items-center font-sans tabular-nums text-[13px] text-ink-3 opacity-50 md:min-w-0 md:flex-1">
                 {L}
               </span>
             ),

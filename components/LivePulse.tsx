@@ -98,7 +98,7 @@ export function LivePulse({ compact = false }: { compact?: boolean }) {
           <span className="relative h-3 w-3 rounded-full bg-accent" />
         </span>
         <p className={`font-semibold tracking-[-0.02em] ${compact ? "text-[1.5rem]" : "text-[clamp(1.75rem,4vw,2.75rem)]"} leading-none`}>
-          Block <span className="font-mono tabular-nums">{tip.height.toLocaleString("en-US")}</span>
+          Block <span className="font-sans tabular-nums">{tip.height.toLocaleString("en-US")}</span>
         </p>
         <p className="text-[15px] text-ink-2" aria-live="polite">
           {fresh ? "Just found." : `Found ${ago(now - tip.time)}`} · {tip.txs.toLocaleString("en-US")} transactions
@@ -106,7 +106,7 @@ export function LivePulse({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Its hash: the proof of work, visible as leading zeros */}
-      <p className="mt-5 break-all font-mono text-[12px] leading-relaxed sm:text-[13px]">
+      <p className="mt-5 break-all font-sans tabular-nums text-[12px] leading-relaxed sm:text-[13px]">
         <span className="text-accent">{tip.hash.slice(0, zeros)}</span>
         <span className="text-ink-3">{tip.hash.slice(zeros)}</span>
       </p>
@@ -143,7 +143,7 @@ export function LivePulse({ compact = false }: { compact?: boolean }) {
             <p className="meta text-ink-3">Next difficulty adjustment</p>
             <p className="text-ink-2">
               in {r.remaining.toLocaleString("en-US")} blocks, about {etaDays < 1 ? "a day" : `${Math.round(etaDays)} days`} · estimated{" "}
-              <span className="font-mono text-ink">
+              <span className="font-sans tabular-nums text-ink">
                 {r.change >= 0 ? "+" : "−"}
                 {Math.abs(r.change).toFixed(1)}%
               </span>

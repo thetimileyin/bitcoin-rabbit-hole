@@ -89,7 +89,7 @@ export default function Home() {
           <h1 className="display settle text-[clamp(3.25rem,8.6vw,8.25rem)] leading-[0.9]">
             Where do you want to fall?
           </h1>
-          <p className="settle-2 mt-8 max-w-[34ch] font-serif text-[1.375rem] leading-[1.4] text-ink-2 md:text-[1.625rem]">
+          <p className="settle-2 mt-8 max-w-[34ch] font-sans text-[1.375rem] leading-[1.4] text-ink-2 md:text-[1.625rem]">
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
           <div className="settle-3 mt-10 flex flex-wrap gap-3">
@@ -153,11 +153,11 @@ export default function Home() {
             {/* Decorative: the genesis headline's raw bytes, drawn as SVG so it stays out of the reading order. */}
             <svg aria-hidden="true" className="pointer-events-none absolute -right-6 top-16 w-[20rem] md:w-[24rem]" viewBox="0 0 260 130">
               {["5468652054696d6573203033", "2f4a616e2f32303039204368", "616e63656c6c6f72206f6e20", "6272696e6b206f6620736563", "6f6e64206261696c6f757420", "666f722062616e6b73"].map((l, i) => (
-                <text key={l} x="0" y={14 + i * 20} className="font-mono" fontSize="12.5" fill="#f2f0ea" fillOpacity="0.1">{l}</text>
+                <text key={l} x="0" y={14 + i * 20} className="font-sans tabular-nums" fontSize="12.5" fill="#f2f0ea" fillOpacity="0.1">{l}</text>
               ))}
             </svg>
             <span className="relative">
-              <span className="block max-w-[22ch] font-serif text-[1.5rem] italic leading-snug text-[#ff8a5c] md:text-[1.875rem]">
+              <span className="block max-w-[22ch] font-sans text-[1.5rem] italic leading-snug text-[#ff8a5c] md:text-[1.875rem]">
                 “Chancellor on brink of second bailout for banks”
               </span>
               <span className="mt-6 block max-w-[16ch] text-[2.25rem] font-semibold leading-[1] tracking-[-0.03em] md:text-[3.25rem]">
@@ -173,7 +173,7 @@ export default function Home() {
           <Link href={`/topics/${pow.slug}`} className="group flex flex-col justify-between gap-10 border-[0.5px] border-rule p-6 transition-colors hover:bg-paper-2 md:p-8 lg:col-span-5">
             <span className="meta text-ink-3">Mining · interactive</span>
             <span>
-              <span className="block font-mono text-[15px] text-ink-3">
+              <span className="block font-sans tabular-nums text-[15px] text-ink-3">
                 <span className="bg-accent px-0.5 text-on-accent">000</span>4f1c9e…
               </span>
               <span className="mt-4 block text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[2.25rem]">

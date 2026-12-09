@@ -133,7 +133,7 @@ export function TopicQuiz({
                     >
                       <span
                         aria-hidden="true"
-                        className={`grid h-7 w-7 shrink-0 place-items-center border-[0.5px] font-mono text-[12px] transition-colors ${
+                        className={`grid h-7 w-7 shrink-0 place-items-center border-[0.5px] font-sans tabular-nums text-[12px] transition-colors ${
                           answered && isAnswer
                             ? "border-accent bg-accent text-on-accent"
                             : answered && isPick

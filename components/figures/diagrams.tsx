@@ -19,7 +19,7 @@ export function BitcoinOverview() {
         <div key={it.k} className="relative bg-paper-2 p-5 sm:p-6">
           <div className="flex items-baseline justify-between">
             <Tag>{it.k}</Tag>
-            <span aria-hidden="true" className="font-mono text-2xl text-ink-3">{it.glyph}</span>
+            <span aria-hidden="true" className="font-sans tabular-nums text-2xl text-ink-3">{it.glyph}</span>
           </div>
           <p className="mt-10 text-xl font-semibold tracking-[-0.02em]">{it.t}</p>
           <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{it.d}</p>
@@ -60,14 +60,14 @@ export function SatsScale() {
       <ol>
         {rows.map((r, i) => (
           <li key={r.btc} className={`${cols} py-1.5`}>
-            <span className="min-w-0 truncate font-mono text-[13px] sm:text-[15px]">{r.btc}</span>
+            <span className="min-w-0 truncate font-sans tabular-nums text-[13px] sm:text-[15px]">{r.btc}</span>
             <span className="min-w-0" aria-hidden="true">
               <span
                 className={`block h-2 ${i === rows.length - 1 ? "bg-accent" : "bg-ink"}`}
                 style={{ width: `${Math.max(2, (8 - i) * 12.5)}%` }}
               />
             </span>
-            <span className="text-right font-mono text-[13px] tabular-nums sm:text-[15px]">{r.sats}</span>
+            <span className="text-right font-sans tabular-nums text-[13px] tabular-nums sm:text-[15px]">{r.sats}</span>
             {r.note && <span className="col-span-2 col-start-2 text-[12px] text-ink-3">{r.note}</span>}
           </li>
         ))}
@@ -98,12 +98,12 @@ export function NodeNetwork() {
       {nodes.map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r={i === 0 ? 13 : 9} fill={i === 0 ? "var(--accent)" : "var(--paper)"} stroke="var(--ink)" strokeWidth="1.5" />
-          <text x={x} y={y - 18} textAnchor="middle" className="font-mono" fontSize="11" fill="var(--ink-3)">
+          <text x={x} y={y - 18} textAnchor="middle" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">
             {i === 0 ? "you" : `+${hops[i]}`}
           </text>
         </g>
       ))}
-      <text x="300" y="362" textAnchor="middle" className="font-mono" fontSize="11" fill="var(--ink-3)">
+      <text x="300" y="362" textAnchor="middle" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">
         numbers show hops away from the sender
       </text>
     </svg>
@@ -156,7 +156,7 @@ export function HashrateScale() {
               className={`mb-auto block w-full ${i === 6 ? "bg-accent" : "bg-ink"}`}
               style={{ height: `${4 + i * 9}px` }}
             />
-            <span className="font-mono text-[11px] opacity-70 sm:text-[12px]">{x.p}</span>
+            <span className="font-sans tabular-nums text-[11px] opacity-70 sm:text-[12px]">{x.p}</span>
             <span className="text-[13px] font-semibold sm:text-[15px]">{x.u}</span>
           </li>
         ))}
@@ -164,7 +164,7 @@ export function HashrateScale() {
       <ul className="mt-4 grid gap-2 sm:grid-cols-3">
         {units.filter((u) => u.note).map((u) => (
           <li key={u.u} className="text-[13px] text-ink-2">
-            <span className="font-mono text-ink">{u.u}</span> · {u.note}
+            <span className="font-sans tabular-nums text-ink">{u.u}</span> · {u.note}
           </li>
         ))}
       </ul>
@@ -195,8 +195,8 @@ export function DifficultyEpochs() {
       {hash.map((v, i) => (
         <circle key={i} cx={x(i + 0.5)} cy={y(v)} r="3" fill="var(--accent)" />
       ))}
-      <text x={pad} y={H - 12} className="font-mono" fontSize="11" fill="var(--ink-3)">each column = 2,016 blocks ≈ 2 weeks</text>
-      <g className="font-mono" fontSize="11">
+      <text x={pad} y={H - 12} className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">each column = 2,016 blocks ≈ 2 weeks</text>
+      <g className="font-sans tabular-nums" fontSize="11">
         <rect x={W - 210} y={10} width="10" height="3" fill="var(--ink)" />
         <text x={W - 194} y={15} fill="var(--ink-2)">difficulty</text>
         <rect x={W - 110} y={10} width="10" height="3" fill="var(--accent)" />
@@ -216,7 +216,7 @@ export function PoolShares() {
       <ul className="space-y-1.5">
         {miners.map((m, i) => (
           <li key={m} className="flex items-center gap-3">
-            <span className="w-16 font-mono text-[12px] text-ink-3">miner {m}</span>
+            <span className="w-16 font-sans tabular-nums text-[12px] text-ink-3">miner {m}</span>
             <span className="flex flex-1 flex-wrap gap-[3px]" role="img" aria-label={`${shares[i]} shares`}>
               {Array.from({ length: shares[i] }).map((_, j) => (
                 <span key={j} className="h-2.5 w-2.5 bg-ink" />
@@ -230,7 +230,7 @@ export function PoolShares() {
         <Tag>Pool finds a block</Tag>
         <p className="mt-3 text-[15px] leading-snug">
           The reward is split by shares. Miner A submitted {shares[0]} of {total} shares, so it gets{" "}
-          <span className="font-mono text-accent">{Math.round((shares[0] / total) * 100)}%</span>, minus the pool fee.
+          <span className="font-sans tabular-nums text-accent">{Math.round((shares[0] / total) * 100)}%</span>, minus the pool fee.
         </p>
         <p className="mt-3 text-[12px] text-ink-3">Example numbers. A share is a hash that meets the pool's easier target.</p>
       </div>
@@ -252,10 +252,10 @@ export function ChainOfBlocks() {
           <li key={b.h} className="relative md:pr-8">
             <div className="border-[0.5px] border-rule bg-paper">
               <div className="flex items-baseline justify-between border-b-[0.5px] border-rule px-3 py-2">
-                <span className="font-mono text-[12px]">block {b.h}</span>
+                <span className="font-sans tabular-nums text-[12px]">block {b.h}</span>
                 <Tag>header</Tag>
               </div>
-              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 px-3 py-3 font-mono text-[12px]">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 px-3 py-3 font-sans tabular-nums text-[12px]">
                 <dt className="text-ink-3">prev</dt>
                 <dd className={i > 0 ? "text-accent" : ""}>{b.prev}</dd>
                 <dt className="text-ink-3">merkle</dt>
@@ -263,22 +263,22 @@ export function ChainOfBlocks() {
                 <dt className="text-ink-3">nonce</dt>
                 <dd>found by work</dd>
               </dl>
-              <div className="border-t-[0.5px] border-rule px-3 py-2 font-mono text-[12px]">
+              <div className="border-t-[0.5px] border-rule px-3 py-2 font-sans tabular-nums text-[12px]">
                 <span className="text-ink-3">hash </span>
                 <span className={i < 2 ? "text-accent" : ""}>{b.self}</span>
               </div>
             </div>
             {i < 2 && (
-              <IconArrowLeft className="absolute right-0 top-1/2 hidden w-8 -translate-y-1/2 text-center font-mono text-accent md:block" />
+              <IconArrowLeft className="absolute right-0 top-1/2 hidden w-8 -translate-y-1/2 text-center font-sans tabular-nums text-accent md:block" />
             )}
             {i < 2 && (
-              <IconArrowDown className="block py-1 text-center font-mono text-accent md:hidden" />
+              <IconArrowDown className="block py-1 text-center font-sans tabular-nums text-accent md:hidden" />
             )}
           </li>
         ))}
       </ol>
       <p className="mt-4 text-[13px] text-ink-2">
-        Each block's <span className="font-mono text-accent">prev</span> field is the previous block's hash. Change anything in block 839,998 and both later links break. Hashes are shortened, and transaction counts are examples.
+        Each block's <span className="font-sans tabular-nums text-accent">prev</span> field is the previous block's hash. Change anything in block 839,998 and both later links break. Hashes are shortened, and transaction counts are examples.
       </p>
     </div>
   );
@@ -296,7 +296,7 @@ export function UtxoFlow() {
       <Arrow />
       <div className="flex flex-col justify-center border-[0.5px] border-rule bg-paper p-4">
         <Tag>Transaction</Tag>
-        <p className="mt-2 font-mono text-[13px] leading-relaxed">
+        <p className="mt-2 font-sans tabular-nums text-[13px] leading-relaxed">
           in&nbsp;&nbsp;0.800<br />
           out 0.799<br />
           <span className="text-accent">fee 0.001</span>
@@ -315,14 +315,14 @@ export function UtxoFlow() {
 function Coin({ amount, label, muted }: { amount: string; label: string; muted?: boolean }) {
   return (
     <div className={`flex items-baseline justify-between gap-3 border-[0.5px] px-3 py-2.5 ${muted ? "border-dashed border-rule" : "border-rule"}`}>
-      <span className="font-mono text-[15px] font-medium">{amount} <span className="text-ink-3">BTC</span></span>
+      <span className="font-sans tabular-nums text-[15px] font-medium">{amount} <span className="text-ink-3">BTC</span></span>
       <span className="text-right text-[12px] text-ink-3">{label}</span>
     </div>
   );
 }
 function Arrow() {
   return (
-    <div aria-hidden="true" className="grid place-items-center font-mono text-ink-3">
+    <div aria-hidden="true" className="grid place-items-center font-sans tabular-nums text-ink-3">
       <IconArrowRight className="hidden md:inline-block" />
       <IconArrowDown className="md:hidden" />
     </div>
@@ -342,8 +342,8 @@ export function TxAnatomy() {
     <ol className="divide-y-[0.5px] divide-rule border-y-[0.5px] border-rule">
       {parts.map((p) => (
         <li key={p.k} className="grid gap-1 py-3 sm:grid-cols-[8rem_12rem_1fr] sm:gap-4">
-          <span className={`font-mono text-[13px] ${p.hot ? "text-accent" : ""}`}>{p.k}</span>
-          <span className="font-mono text-[13px] text-ink-3">{p.v}</span>
+          <span className={`font-sans tabular-nums text-[13px] ${p.hot ? "text-accent" : ""}`}>{p.k}</span>
+          <span className="font-sans tabular-nums text-[13px] text-ink-3">{p.v}</span>
           <span className="text-[14px] text-ink-2">{p.d}</span>
         </li>
       ))}
@@ -399,23 +399,23 @@ export function CoinjoinMix() {
         )),
       )}
       <rect x={270} y={20} width={60} height={250} fill="var(--paper)" stroke="var(--ink)" />
-      <text x={300} y={150} textAnchor="middle" className="font-mono" fontSize="11" fill="var(--ink-3)" transform="rotate(-90 300 150)">one transaction</text>
+      <text x={300} y={150} textAnchor="middle" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)" transform="rotate(-90 300 150)">one transaction</text>
       {ins.map((v, i) => (
         <g key={i}>
           <rect x={30} y={yIn(i) - 14} width={120} height={28} fill="var(--paper)" stroke="var(--ink)" />
-          <text x={42} y={yIn(i) + 4} className="font-mono" fontSize="13" fill="var(--ink)">{v.toFixed(2)}</text>
-          <text x={140} y={yIn(i) + 4} textAnchor="end" className="font-mono" fontSize="10" fill="var(--ink-3)">{String.fromCharCode(65 + i)}</text>
+          <text x={42} y={yIn(i) + 4} className="font-sans tabular-nums" fontSize="13" fill="var(--ink)">{v.toFixed(2)}</text>
+          <text x={140} y={yIn(i) + 4} textAnchor="end" className="font-sans tabular-nums" fontSize="10" fill="var(--ink-3)">{String.fromCharCode(65 + i)}</text>
         </g>
       ))}
       {ins.map((_, j) => (
         <g key={j}>
           <rect x={450} y={yIn(j) - 14} width={120} height={28} fill="var(--accent)" />
-          <text x={462} y={yIn(j) + 4} className="font-mono" fontSize="13" fill="var(--on-accent)">0.10</text>
-          <text x={560} y={yIn(j) + 4} textAnchor="end" className="font-mono" fontSize="10" fill="var(--on-accent)">?</text>
+          <text x={462} y={yIn(j) + 4} className="font-sans tabular-nums" fontSize="13" fill="var(--on-accent)">0.10</text>
+          <text x={560} y={yIn(j) + 4} textAnchor="end" className="font-sans tabular-nums" fontSize="10" fill="var(--on-accent)">?</text>
         </g>
       ))}
-      <text x={30} y={H - 6} className="font-mono" fontSize="11" fill="var(--ink-3)">inputs (BTC) · change outputs not shown</text>
-      <text x={570} y={H - 6} textAnchor="end" className="font-mono" fontSize="11" fill="var(--ink-3)">equal outputs</text>
+      <text x={30} y={H - 6} className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">inputs (BTC) · change outputs not shown</text>
+      <text x={570} y={H - 6} textAnchor="end" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">equal outputs</text>
     </svg>
   );
 }
@@ -427,18 +427,18 @@ export function CommonInput() {
       <div className="space-y-2">
         <Tag>Spent together</Tag>
         {["bc1q…8f2k", "bc1q…x7wa", "bc1q…m3d0"].map((a) => (
-          <div key={a} className="border-[0.5px] border-accent bg-accent-soft/50 px-3 py-2 font-mono text-[13px]">{a}</div>
+          <div key={a} className="border-[0.5px] border-accent bg-accent-soft/50 px-3 py-2 font-sans tabular-nums text-[13px]">{a}</div>
         ))}
         <p className="flex items-center gap-1.5 text-[12px] text-accent"><IconArrowRight /> probably the same owner</p>
       </div>
-      <div aria-hidden="true" className="grid place-items-center font-mono text-ink-3">
+      <div aria-hidden="true" className="grid place-items-center font-sans tabular-nums text-ink-3">
         <IconArrowRight className="hidden md:inline-block" />
         <IconArrowDown className="md:hidden" />
       </div>
       <div className="space-y-2">
         <Tag>Outputs</Tag>
-        <div className="flex justify-between border-[0.5px] border-rule px-3 py-2 font-mono text-[13px]"><span>0.0500 0000</span><span className="text-ink-3">round: payment?</span></div>
-        <div className="flex justify-between border-[0.5px] border-dashed border-rule px-3 py-2 font-mono text-[13px]"><span>0.0318 4127</span><span className="text-ink-3">odd: change?</span></div>
+        <div className="flex justify-between border-[0.5px] border-rule px-3 py-2 font-sans tabular-nums text-[13px]"><span>0.0500 0000</span><span className="text-ink-3">round: payment?</span></div>
+        <div className="flex justify-between border-[0.5px] border-dashed border-rule px-3 py-2 font-sans tabular-nums text-[13px]"><span>0.0318 4127</span><span className="text-ink-3">odd: change?</span></div>
         <p className="text-[12px] text-ink-3">Example addresses and amounts.</p>
       </div>
     </div>
@@ -487,7 +487,7 @@ export function InvoiceAnatomy() {
   ];
   return (
     <div>
-      <p className="overflow-x-auto whitespace-nowrap border-[0.5px] border-rule bg-paper px-4 py-3 font-mono text-[14px] sm:text-[16px]" tabIndex={0} aria-label="Example invoice string">
+      <p className="overflow-x-auto whitespace-nowrap border-[0.5px] border-rule bg-paper px-4 py-3 font-sans tabular-nums text-[14px] sm:text-[16px]" tabIndex={0} aria-label="Example invoice string">
         {parts.map((p, i) => (
           <span key={i} className={p.hot ? "text-accent" : i % 2 ? "text-ink-2" : "text-ink"}>{p.s}</span>
         ))}
@@ -495,7 +495,7 @@ export function InvoiceAnatomy() {
       <dl className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
         {parts.map((p) => (
           <div key={p.s} className="flex gap-3 text-[13px]">
-            <dt className={`w-20 shrink-0 font-mono ${p.hot ? "text-accent" : ""}`}>{p.s}</dt>
+            <dt className={`w-20 shrink-0 font-sans tabular-nums ${p.hot ? "text-accent" : ""}`}>{p.s}</dt>
             <dd className="text-ink-2">{p.d}</dd>
           </div>
         ))}
@@ -508,7 +508,7 @@ export function InvoiceAnatomy() {
 /* ------------------------------------------------------------------ */
 export function PizzaLedger() {
   return (
-    <div className="mx-auto max-w-md border-[0.5px] border-rule bg-paper font-mono text-[13px]">
+    <div className="mx-auto max-w-md border-[0.5px] border-rule bg-paper font-sans tabular-nums text-[13px]">
       <div className="flex justify-between border-b-[0.5px] border-rule px-4 py-2">
         <span>RECEIPT</span>
         <span>22 MAY 2010</span>

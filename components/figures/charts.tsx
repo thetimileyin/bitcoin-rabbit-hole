@@ -41,7 +41,7 @@ export function SupplyCurve() {
         {[0, 5, 10, 15, 21].map((m) => (
           <g key={m}>
             <line x1={L} x2={W - R} y1={y(m * 1e6)} y2={y(m * 1e6)} stroke="var(--rule)" strokeDasharray={m === 21 ? "0" : "2 4"} />
-            <text x={L - 8} y={y(m * 1e6) + 4} textAnchor="end" className="font-mono" fontSize="11" fill="var(--ink-3)">{m}M</text>
+            <text x={L - 8} y={y(m * 1e6) + 4} textAnchor="end" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">{m}M</text>
           </g>
         ))}
         <path d={area} fill="var(--ink)" fillOpacity="0.06" />
@@ -49,14 +49,14 @@ export function SupplyCurve() {
         {s.map((v, i) => (
           <g key={i}>
             <circle cx={x(i)} cy={y(v)} r={i === todayIdx ? 5 : 3} fill={i === todayIdx ? "var(--accent)" : "var(--ink)"} />
-            <text x={x(i)} y={H - B + 18} textAnchor="middle" className="font-mono" fontSize="11" fill="var(--ink-3)">{HALVING_YEARS[i]}</text>
+            <text x={x(i)} y={H - B + 18} textAnchor="middle" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">{HALVING_YEARS[i]}</text>
           </g>
         ))}
-        <text x={x(todayIdx) + 10} y={y(s[todayIdx]) + 20} className="font-mono" fontSize="11" fill="var(--accent)">
+        <text x={x(todayIdx) + 10} y={y(s[todayIdx]) + 20} className="font-sans tabular-nums" fontSize="11" fill="var(--accent)">
           2024 halving · {s[todayIdx].toLocaleString("en-US")} BTC issued
         </text>
-        <text x={W - R} y={y(21e6) - 8} textAnchor="end" className="font-mono" fontSize="11" fill="var(--ink-2)">limit ≈ {final.toLocaleString("en-US", { maximumFractionDigits: 4 })} BTC</text>
-        <text x={L} y={H - 8} className="font-mono" fontSize="11" fill="var(--ink-3)">each step = 210,000 blocks</text>
+        <text x={W - R} y={y(21e6) - 8} textAnchor="end" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-2)">limit ≈ {final.toLocaleString("en-US", { maximumFractionDigits: 4 })} BTC</text>
+        <text x={L} y={H - 8} className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">each step = 210,000 blocks</text>
       </svg>
     </div>
   );
@@ -84,11 +84,11 @@ export function PurchasingPower() {
       {[0, 25, 50, 75, 100].map((v) => (
         <g key={v}>
           <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--rule)" strokeDasharray="2 4" />
-          <text x={L - 8} y={y(v) + 4} textAnchor="end" className="font-mono" fontSize="11" fill="var(--ink-3)">{v}</text>
+          <text x={L - 8} y={y(v) + 4} textAnchor="end" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">{v}</text>
         </g>
       ))}
       {[0, 10, 20, 30].map((t) => (
-        <text key={t} x={x(t)} y={H - B + 18} textAnchor="middle" className="font-mono" fontSize="11" fill="var(--ink-3)">{t === 0 ? "today" : `${t} yrs`}</text>
+        <text key={t} x={x(t)} y={H - B + 18} textAnchor="middle" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">{t === 0 ? "today" : `${t} yrs`}</text>
       ))}
       {series.map((s) => {
         const end = 100 / Math.pow(1 + s.r, years);
@@ -96,8 +96,8 @@ export function PurchasingPower() {
           <g key={s.r}>
             <path d={pathFor(s.r)} fill="none" stroke={s.color} strokeWidth="2.25" />
             <circle cx={x(years)} cy={y(end)} r="3.5" fill={s.color} />
-            <text x={x(years) + 8} y={y(end) - 2} className="font-mono" fontSize="12" fill={s.color}>{end.toFixed(0)}</text>
-            <text x={x(years) + 8} y={y(end) + 12} className="font-mono" fontSize="10" fill="var(--ink-3)">{s.label}</text>
+            <text x={x(years) + 8} y={y(end) - 2} className="font-sans tabular-nums" fontSize="12" fill={s.color}>{end.toFixed(0)}</text>
+            <text x={x(years) + 8} y={y(end) + 12} className="font-sans tabular-nums" fontSize="10" fill="var(--ink-3)">{s.label}</text>
           </g>
         );
       })}

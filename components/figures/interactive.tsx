@@ -73,7 +73,7 @@ export function Sha256Live() {
         onChange={(e) => setText(e.target.value)}
         spellCheck={false}
         autoComplete="off"
-        className="mt-2 w-full border-[0.5px] border-rule bg-paper px-4 py-3 font-mono text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-2 w-full border-[0.5px] border-rule bg-paper px-4 py-3 font-sans tabular-nums text-[16px] text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       <div className="mt-6 flex items-baseline justify-between">
         <span className="meta text-ink-3">SHA-256{double ? "d" : ""} output · 256 bits</span>
@@ -84,7 +84,7 @@ export function Sha256Live() {
       {error ? (
         <p className="mt-2 text-[14px] text-ink-2">Your browser doesn't allow cryptography on this page (it needs a secure connection), so the live demo is unavailable.</p>
       ) : (
-        <p className="mt-2 break-all font-mono text-[15px] leading-relaxed sm:text-[18px]" aria-live="polite" aria-atomic="true">
+        <p className="mt-2 break-all font-sans tabular-nums text-[15px] leading-relaxed sm:text-[18px]" aria-live="polite" aria-atomic="true">
           {hash
             ? hash.split("").map((c, i) => (
                 <span key={i} className={prev && prev[i] !== c ? "text-accent" : "text-ink"}>
@@ -174,7 +174,7 @@ export function PowMiner() {
               setData(e.target.value);
               if (state !== "idle") reset();
             }}
-            className="mt-2 h-[50px] w-full border-[0.5px] border-rule bg-paper px-4 font-mono text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-2 h-[50px] w-full border-[0.5px] border-rule bg-paper px-4 font-sans tabular-nums text-[16px] text-ink outline-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
         </div>
         <div>
@@ -191,7 +191,7 @@ export function PowMiner() {
                   setZeros(z);
                   if (state !== "idle") reset();
                 }}
-                className={`press h-[48px] w-12 font-mono text-[15px] transition-colors disabled:opacity-60 [&:not(:first-child)]:border-l-[0.5px] [&:not(:first-child)]:border-rule ${
+                className={`press h-[48px] w-12 font-sans tabular-nums text-[15px] transition-colors disabled:opacity-60 [&:not(:first-child)]:border-l-[0.5px] [&:not(:first-child)]:border-rule ${
                   zeros === z ? "bg-accent text-on-accent" : "bg-paper hover:bg-paper-3"
                 }`}
               >
@@ -209,7 +209,7 @@ export function PowMiner() {
       </div>
 
       <p className="meta mt-6 text-ink-3">sha256( data + nonce )</p>
-      <p className="mt-1 break-all font-mono text-[14px] leading-relaxed sm:text-[16px]" aria-live="polite" aria-atomic="true">
+      <p className="mt-1 break-all font-sans tabular-nums text-[14px] leading-relaxed sm:text-[16px]" aria-live="polite" aria-atomic="true">
         {hash ? (
           <>
             <span className={state === "found" ? "bg-accent text-on-accent" : "text-ink-3"}>{hash.slice(0, zeros)}</span>
@@ -231,7 +231,7 @@ export function PowMiner() {
           </button>
         )}
         <p className="text-[14px] text-ink-2" role="status">
-          {state === "found" && <>Found it: nonce <span className="font-mono">{nonce.toLocaleString("en-US")}</span>. Checking it takes one hash.</>}
+          {state === "found" && <>Found it: nonce <span className="font-sans tabular-nums">{nonce.toLocaleString("en-US")}</span>. Checking it takes one hash.</>}
           {state === "mining" && "Guessing…"}
           {state === "stopped" && "Stopped."}
         </p>
@@ -247,7 +247,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-paper-2 px-4 py-3">
       <p className="meta text-ink-3">{label}</p>
-      <p className="mt-1 font-mono text-[18px] tabular-nums">{value}</p>
+      <p className="mt-1 font-sans tabular-nums text-[18px] tabular-nums">{value}</p>
     </div>
   );
 }
@@ -276,12 +276,12 @@ export function ChannelBalance() {
       <div className="flex items-baseline justify-between">
         <div>
           <p className="font-semibold">Alice</p>
-          <p className="font-mono text-[15px] tabular-nums">{alice.toLocaleString("en-US")} sats</p>
+          <p className="font-sans tabular-nums text-[15px] tabular-nums">{alice.toLocaleString("en-US")} sats</p>
         </div>
         <p className="meta hidden text-ink-3 sm:block">capacity {CAPACITY.toLocaleString("en-US")} sats</p>
         <div className="text-right">
           <p className="font-semibold">Bob</p>
-          <p className="font-mono text-[15px] tabular-nums">{bob.toLocaleString("en-US")} sats</p>
+          <p className="font-sans tabular-nums text-[15px] tabular-nums">{bob.toLocaleString("en-US")} sats</p>
         </div>
       </div>
 
@@ -319,15 +319,15 @@ export function ChannelBalance() {
       <dl className="mt-6 grid gap-[0.5px] bg-rule sm:grid-cols-3">
         <div className="bg-paper-2 px-4 py-3">
           <dt className="meta text-ink-3">Channel state</dt>
-          <dd className="mt-1 font-mono text-[18px] tabular-nums" aria-live="polite">#{states}</dd>
+          <dd className="mt-1 font-sans tabular-nums text-[18px] tabular-nums" aria-live="polite">#{states}</dd>
         </div>
         <div className="bg-paper-2 px-4 py-3">
           <dt className="meta text-ink-3">On-chain transactions</dt>
-          <dd className="mt-1 font-mono text-[18px]">1 <span className="text-[13px] text-ink-3">(the opening)</span></dd>
+          <dd className="mt-1 font-sans tabular-nums text-[18px]">1 <span className="text-[13px] text-ink-3">(the opening)</span></dd>
         </div>
         <div className="bg-paper-2 px-4 py-3">
           <dt className="meta text-ink-3">Old states revoked</dt>
-          <dd className="mt-1 font-mono text-[18px] tabular-nums">{states - 1}</dd>
+          <dd className="mt-1 font-sans tabular-nums text-[18px] tabular-nums">{states - 1}</dd>
         </div>
       </dl>
       <p className="mt-4 text-[13px] text-ink-3">

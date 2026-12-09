@@ -81,7 +81,7 @@ export function MapPreview({
             const a = -Math.PI / 2 + (i / categories.length) * Math.PI * 2;
             const r = ATLAS_RADIUS + 168;
             return (
-              <text key={c.id} x={Math.cos(a) * r} y={Math.sin(a) * r} textAnchor="middle" dominantBaseline="middle" className="mp-label font-mono uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
+              <text key={c.id} x={Math.cos(a) * r} y={Math.sin(a) * r} textAnchor="middle" dominantBaseline="middle" className="mp-label font-sans tabular-nums uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
                 {c.name.replace(" & Economics", "")}
               </text>
             );

@@ -47,7 +47,7 @@ Written before implementation. It records what the research showed and why the p
 
 **Design read:** an editorial knowledge product for curious adults. It combines a scientific encyclopedia with Swiss information design and a museum's object labels. Dials: variance 7, motion 4, density 3.
 
-- **Type.** *Anton* (heavy, condensed, set in capitals) for headlines, like a poster. *Inter Tight* for the interface and supporting text. *Source Serif 4* for reading. This is an encyclopedia, and long-form explanation reads better in a serif with optical sizes. *Geist Mono* for technical metadata: hashes, block heights, units, reading time. Emphasis uses italic in the same family, never a mixed family.
+- **Type.** Two faces only. *Anton* (heavy, condensed, set in capitals) for headlines, like a poster. *Inter Tight* for everything else: reading text, interface and small labels, which use even-width figures so numbers line up. Emphasis uses Inter Tight italic.
 - **Colour.** Paper `#F2F0EA`, ink `#161513`, graphite neutrals, and **one accent: signal vermilion `#C8410B`** (4.9:1 on paper). It nods to Bitcoin without being Bitcoin orange `#F7931A`, which appears nowhere. The accent is used for: the current node, inline links on hover, the random-discovery action and data marks in diagrams. A dark theme follows the system setting.
 - **Shape.** Square corners everywhere (radius 0). Hairline 1px rules instead of cards. Elevation only for floating panels on the map.
 - **Imagery.** Instead of stock photos, every topic gets a real **figure**: a diagram, chart or interactive demo built from accurate data (live SHA-256 in the browser, a supply curve computed from the issuance schedule, the genesis block's actual coinbase bytes, a payment channel whose balance you can move). Every topic header also carries a small constellation of its own connections, so topics without a figure still open with a meaningful visual rather than an empty frame.
@@ -68,8 +68,7 @@ Written before implementation. It records what the research showed and why the p
 ## 5. Refinement pass
 
 - **Category voices.** The same system speaks differently per category:
-  - *History* is an archive plate (dark ground, serif italic title).
-  - *Money* is an essay (serif title).
+  - *History* is an archive plate (dark ground).
   - *Technology* sits on engineering paper.
   - *Mining* has a fading field of hash dots.
   - *Privacy* titles arrive redacted, then the bar lifts.

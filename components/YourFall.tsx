@@ -140,7 +140,7 @@ export function YourFall({
       <section className="mx-auto max-w-[1400px] px-4 pb-10 pt-14 md:px-8 md:pt-24">
         <p className="kicker text-accent">Your fall</p>
         <h1 className="display mt-3 max-w-[16ch] text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98]">You haven't fallen yet.</h1>
-        <p className="mt-6 max-w-[48ch] font-serif text-[1.25rem] leading-relaxed text-ink-2">
+        <p className="mt-6 max-w-[48ch] font-sans text-[1.25rem] leading-relaxed text-ink-2">
           Read a topic, then another. Your path appears here, drawn across the whole map, ready to save as an image.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
@@ -164,7 +164,7 @@ export function YourFall({
           <h1 className="display mt-3 text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98]">
             {steps.length} {steps.length === 1 ? "topic" : "topics"} deep.
           </h1>
-          <p className="mt-4 max-w-[52ch] font-serif text-[1.25rem] leading-relaxed text-ink-2">
+          <p className="mt-4 max-w-[52ch] font-sans text-[1.25rem] leading-relaxed text-ink-2">
             From {first.shortTitle} to {last.shortTitle}
             {cats.size > 1 ? `, across ${cats.size} categories` : ""}.
           </p>

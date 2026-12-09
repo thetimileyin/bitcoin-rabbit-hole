@@ -144,7 +144,7 @@ export function ThreadGame({
     <section className="mx-auto max-w-[1400px] px-4 pb-10 pt-14 md:px-8 md:pt-20">
       <p className="kicker text-accent">Play</p>
       <h1 className="display mt-3 text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.98]">Find the thread.</h1>
-      <p className="mt-4 max-w-[52ch] font-serif text-[1.25rem] leading-relaxed text-ink-2">
+      <p className="mt-4 max-w-[52ch] font-sans text-[1.25rem] leading-relaxed text-ink-2">
         Every topic connects to others. Get from one to the other through those connections, in as few steps as you can.
       </p>
 

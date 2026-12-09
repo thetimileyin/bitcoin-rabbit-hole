@@ -27,7 +27,7 @@ function Cell({ label, children, live }: { label: string; children: ReactNode; l
   return (
     <div className="min-w-0 bg-paper-2 px-4 py-3">
       <dt className="meta text-ink-3">{label}</dt>
-      <dd className="mt-1 font-mono text-[17px] tabular-nums" aria-live={live ? "polite" : undefined}>
+      <dd className="mt-1 font-sans tabular-nums text-[17px] tabular-nums" aria-live={live ? "polite" : undefined}>
         {children}
       </dd>
     </div>
@@ -85,7 +85,7 @@ export function UtxoPicker() {
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <p className="text-[15px]">
-          Pay the shop <span className="font-mono font-semibold">{btc(PAY)} BTC</span>
+          Pay the shop <span className="font-sans tabular-nums font-semibold">{btc(PAY)} BTC</span>
         </p>
         <p className="meta text-ink-3">Fee rate {RATE} sat/vB</p>
       </div>
@@ -104,7 +104,7 @@ export function UtxoPicker() {
                   on ? "border-ink bg-ink text-paper" : "border-rule bg-paper hover:bg-paper-2"
                 }`}
               >
-                <span className="font-mono text-[17px] font-semibold tabular-nums">{btc(c.sats)}</span>
+                <span className="font-sans tabular-nums text-[17px] font-semibold tabular-nums">{btc(c.sats)}</span>
                 <span className={`text-[12px] leading-snug ${on ? "text-paper/75" : "text-ink-3"}`}>{c.note}</span>
               </button>
             </li>
@@ -123,7 +123,7 @@ export function UtxoPicker() {
             ) : (
               <>
                 Short by{" "}
-                <span className="font-mono text-ink">{result.short < 1_000_000 ? `${sats(result.short)} sats` : `${btc(result.short)} BTC`}</span>,
+                <span className="font-sans tabular-nums text-ink">{result.short < 1_000_000 ? `${sats(result.short)} sats` : `${btc(result.short)} BTC`}</span>,
                 counting the fee. Add another coin.
               </>
             )}
@@ -133,7 +133,7 @@ export function UtxoPicker() {
           <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
             <div>
               <p className="meta text-ink-3">In · {chosen.length} {chosen.length === 1 ? "coin" : "coins"}</p>
-              <ul className="mt-2 space-y-1 font-mono text-[14px] tabular-nums">
+              <ul className="mt-2 space-y-1 font-sans tabular-nums text-[14px] tabular-nums">
                 {chosen.map((c) => (
                   <li key={c.id}>{btc(c.sats)} BTC</li>
                 ))}
@@ -145,17 +145,17 @@ export function UtxoPicker() {
               <ul className="mt-2 space-y-1 text-[14px]">
                 <li className="flex justify-between gap-4">
                   <span>Shop</span>
-                  <span className="font-mono tabular-nums">{btc(PAY)} BTC</span>
+                  <span className="font-sans tabular-nums">{btc(PAY)} BTC</span>
                 </li>
                 {result.outputs === 2 && (
                   <li className="flex justify-between gap-4">
                     <span>Change to you</span>
-                    <span className="font-mono tabular-nums">{btc(result.change)} BTC</span>
+                    <span className="font-sans tabular-nums">{btc(result.change)} BTC</span>
                   </li>
                 )}
                 <li className="flex justify-between gap-4 border-t-[0.5px] border-rule pt-1 text-accent">
                   <span>Fee to the miner</span>
-                  <span className="font-mono tabular-nums">{sats(result.fee)} sats</span>
+                  <span className="font-sans tabular-nums">{sats(result.fee)} sats</span>
                 </li>
               </ul>
             </div>
@@ -254,7 +254,7 @@ export function HalvingScrubber() {
           return <line key={i} x1={x} x2={x} y1={P} y2={HH - P} stroke="var(--rule)" strokeDasharray="2 4" />;
         })}
         <line x1={P} x2={W - P} y1={P} y2={P} stroke="var(--rule)" />
-        <text x={W - P} y={P + 14} textAnchor="end" className="font-mono" fontSize="11" fill="var(--ink-3)">21M</text>
+        <text x={W - P} y={P + 14} textAnchor="end" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">21M</text>
         <path d={curve} fill="none" stroke="var(--ink)" strokeWidth="2" />
         <line x1={mx} x2={mx} y1={my} y2={HH - P} stroke="var(--accent)" strokeWidth="1.5" />
         <circle cx={mx} cy={my} r="6" fill="var(--accent)" />
@@ -557,7 +557,7 @@ export function LnRouter() {
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
         <div className="min-w-0 flex-1">
           <label htmlFor={`${id}-amt`} className="meta text-ink-3">
-            Amount: <span className="font-mono text-ink">{sats(amount)} sats</span>
+            Amount: <span className="font-sans tabular-nums text-ink">{sats(amount)} sats</span>
           </label>
           <input
             id={`${id}-amt`}
@@ -599,10 +599,10 @@ export function LnRouter() {
             <li key={`${c.a}-${c.b}`} className="text-[13px]">
               <div className="flex justify-between gap-3">
                 <span>
-                  {LN_NAME[c.a]} <span className="font-mono tabular-nums text-ink-2">{sats(c.balA)}</span>
+                  {LN_NAME[c.a]} <span className="font-sans tabular-nums text-ink-2">{sats(c.balA)}</span>
                 </span>
                 <span>
-                  <span className="font-mono tabular-nums text-ink-2">{sats(c.balB)}</span> {LN_NAME[c.b]}
+                  <span className="font-sans tabular-nums text-ink-2">{sats(c.balB)}</span> {LN_NAME[c.b]}
                 </span>
               </div>
               <div className="mt-1 flex h-2 border-[0.5px] border-rule" aria-hidden="true">
@@ -678,7 +678,7 @@ export function GenesisDecoder() {
           aria-label="Hexadecimal bytes of the genesis block's coinbase. Use the arrow keys to decode one byte at a time."
           className="overflow-x-auto outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff8a5c]"
         >
-          <table className="font-mono text-[11px] leading-7 sm:text-[13px]">
+          <table className="font-sans tabular-nums text-[11px] leading-7 sm:text-[13px]">
             <tbody>
               {rows.map((row, r) => (
                 <tr key={r}>
@@ -717,7 +717,7 @@ export function GenesisDecoder() {
         <p className="meta text-[#f2f0ea]/65">
           Decoded · {revealed.size} of {GENESIS_MESSAGE.length}
         </p>
-        <p className="mt-3 max-w-[24ch] break-words font-serif text-2xl italic leading-snug text-[#f2f0ea] sm:text-3xl" aria-hidden={!done}>
+        <p className="mt-3 max-w-[24ch] break-words font-sans text-2xl italic leading-snug text-[#f2f0ea] sm:text-3xl" aria-hidden={!done}>
           {Array.from(GENESIS_MESSAGE, (ch, k) => (
             <span key={k} className={revealed.has(k + MSG_START) ? "" : "text-[#f2f0ea]/20"}>
               {revealed.has(k + MSG_START) ? ch : ch === " " ? " " : "·"}
@@ -865,7 +865,7 @@ export function PaymentJourney() {
             <div className="mt-2 grid grid-cols-3 gap-2">
               {AMOUNTS.map((a) => (
                 <button key={a} type="button" aria-pressed={amount === a} onClick={() => setAmount(a)} className={`${btnQuiet} ${amount === a ? "bg-paper-2 text-ink shadow-[inset_0_0_0_1px_var(--ink)]" : "text-ink-2"}`}>
-                  <span className="font-mono tabular-nums">{sats(a)}</span> <span className="text-ink-3">sats</span>
+                  <span className="font-sans tabular-nums">{sats(a)}</span> <span className="text-ink-3">sats</span>
                 </button>
               ))}
             </div>
@@ -998,7 +998,7 @@ function MempoolGrid({ pool, mineIdx }: { pool: PoolTx[]; mineIdx: number }) {
   const rows = [shown.slice(0, BLOCK_TXS), shown.slice(BLOCK_TXS)];
   const cell = (t: PoolTx) =>
     t.mine ? (
-      <span key={t.id} className="grid h-6 place-items-center bg-accent font-mono text-[10px] font-medium text-on-accent">
+      <span key={t.id} className="grid h-6 place-items-center bg-accent font-sans tabular-nums text-[10px] font-medium text-on-accent">
         You
       </span>
     ) : (

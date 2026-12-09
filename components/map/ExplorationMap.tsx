@@ -425,7 +425,7 @@ function DesktopMap({
               categories.map((c, i) => {
                 const a = -Math.PI / 2 + (i / categories.length) * Math.PI * 2;
                 return (
-                  <text key={c.id} x={Math.cos(a) * (ATLAS_RADIUS - 165)} y={Math.sin(a) * (ATLAS_RADIUS - 165)} textAnchor="middle" dominantBaseline="middle" className="font-mono uppercase" fontSize="11" letterSpacing="0.08em" fill="var(--ink-3)" stroke="var(--paper)" strokeWidth={5} paintOrder="stroke" aria-hidden="true">
+                  <text key={c.id} x={Math.cos(a) * (ATLAS_RADIUS - 165)} y={Math.sin(a) * (ATLAS_RADIUS - 165)} textAnchor="middle" dominantBaseline="middle" className="font-sans tabular-nums uppercase" fontSize="11" letterSpacing="0.08em" fill="var(--ink-3)" stroke="var(--paper)" strokeWidth={5} paintOrder="stroke" aria-hidden="true">
                     {c.name}
                   </text>
                 );
@@ -491,7 +491,7 @@ function DesktopMap({
                     return (
                       <g key={`l-${e.from}-${e.to}`} opacity={Math.min(a.o, b.o)} transform={`translate(${x} ${y}) scale(${1 / Math.max(0.8, view.k)})`}>
                         <rect x={-w / 2} y={-9} width={w} height={18} fill={hot ? "var(--accent)" : "var(--paper)"} stroke={hot ? "var(--accent)" : "var(--rule)"} />
-                        <text textAnchor="middle" y={4} className="font-mono" fontSize="10.5" fill={hot ? "var(--on-accent)" : "var(--ink-2)"}>
+                        <text textAnchor="middle" y={4} className="font-sans tabular-nums" fontSize="10.5" fill={hot ? "var(--on-accent)" : "var(--ink-2)"}>
                           {label}
                         </text>
                       </g>
@@ -632,7 +632,7 @@ function DesktopMap({
 
           <p className="kicker mt-6 text-accent">{categories.find((c) => c.id === focusNode.category)?.name}</p>
           <h1 className="display mt-3 text-[2.25rem] leading-[1]">{focusNode.title}</h1>
-          <p className="mt-4 font-serif text-[1.0625rem] leading-relaxed text-ink-2">{focusNode.shortDescription}</p>
+          <p className="mt-4 font-sans text-[1.0625rem] leading-relaxed text-ink-2">{focusNode.shortDescription}</p>
           <Link
             href={`/topics/${focus}`}
             className="press group mt-6 flex items-center justify-between bg-ink px-4 py-3 text-[15px] font-medium text-paper bloom"
@@ -797,7 +797,7 @@ function MobileExplorer({
 
       <p className="kicker mt-2 text-accent">Centre</p>
       <h1 className="display mt-2 text-[2.25rem] leading-[1]">{node.title}</h1>
-      <p className="mt-3 font-serif text-[1.0625rem] leading-relaxed text-ink-2">{node.shortDescription}</p>
+      <p className="mt-3 font-sans text-[1.0625rem] leading-relaxed text-ink-2">{node.shortDescription}</p>
       <Link href={`/topics/${focus}`} className="press group mt-5 flex items-center justify-between bg-ink px-4 py-3.5 text-[15px] font-medium text-paper bloom">
         Read this topic · {node.readingTime} min <IconArrowRight className="arrow" />
       </Link>

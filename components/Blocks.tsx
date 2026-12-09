@@ -6,7 +6,7 @@ import { Figure } from "./figures/Figure";
 /** Renders a topic's body. Each block type has its own typographic treatment. */
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="prose-serif">
+    <div className="prose-body">
       {blocks.map((b, i) => (
         <BlockView key={i} block={b} first={i === 0} />
       ))}
@@ -35,7 +35,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
           {b.items.map((item, i) => (
             <li key={i} className="grid grid-cols-[1.75rem_1fr] gap-1">
               {b.ordered ? (
-                <span aria-hidden="true" className="pt-[0.35em] font-mono text-[0.7em] text-ink-3">
+                <span aria-hidden="true" className="pt-[0.35em] font-sans tabular-nums text-[0.7em] text-ink-3">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               ) : (
@@ -52,7 +52,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
     case "quote":
       return (
         <figure className="my-12 border-l-2 border-accent pl-6">
-          <blockquote className="font-serif text-[1.5rem] italic leading-snug tracking-[-0.01em] md:text-[1.75rem]">
+          <blockquote className="font-sans text-[1.5rem] italic leading-snug tracking-[-0.01em] md:text-[1.75rem]">
             “{b.text}”
           </blockquote>
           <figcaption className="meta mt-4 text-ink-3">
@@ -91,7 +91,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
           <span aria-hidden="true" className="absolute bottom-[25px] left-[calc(6.5rem+1.25rem)] top-[25px] hidden w-[0.5px] bg-rule sm:block" />
           {b.events.map((e, i) => (
             <li key={i} className="relative grid gap-1 py-3 sm:grid-cols-[6.5rem_1fr] sm:gap-10">
-              <span className="font-mono text-[13px] leading-[26px] text-ink-3 sm:text-right">{e.date}</span>
+              <span className="font-sans tabular-nums text-[13px] leading-[26px] text-ink-3 sm:text-right">{e.date}</span>
               <span aria-hidden="true" className="absolute left-[calc(6.5rem+1.25rem-3.5px)] top-[21.5px] hidden h-[7px] w-[7px] bg-ink sm:block" />
               <span className="text-[16px] leading-[26px]">
                 <RichText text={e.text} />
@@ -104,7 +104,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       return (
         <div className="my-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y-[0.5px] border-rule py-4 font-sans">
           <span className="text-[1.25rem] font-semibold tracking-[-0.02em]">{b.term}</span>
-          <span className="break-all font-mono text-[15px] text-ink-2">{b.text}</span>
+          <span className="break-all font-sans tabular-nums text-[15px] text-ink-2">{b.text}</span>
         </div>
       );
     case "figure":
