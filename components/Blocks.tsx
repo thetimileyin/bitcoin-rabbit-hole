@@ -18,13 +18,13 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
   switch (b.type) {
     case "p":
       return (
-        <p className={`mt-5 ${first ? "first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-sans first-letter:text-[3.6em] first-letter:font-semibold first-letter:leading-[0.8] first-letter:tracking-tight" : ""}`}>
+        <p className={`mt-5 ${first ? "first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.9em] first-letter:font-normal first-letter:uppercase first-letter:leading-[0.78]" : ""}`}>
           <RichText text={b.text} />
         </p>
       );
     case "h":
       return (
-        <h2 className="mt-14 font-sans text-[1.5rem] font-semibold leading-tight tracking-[-0.025em] md:text-[1.75rem]">
+        <h2 className="display mt-16 text-[2.25rem] md:text-[2.75rem]">
           <RichText text={b.text} />
         </h2>
       );
@@ -51,7 +51,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
     }
     case "quote":
       return (
-        <figure className="my-12 border-l-2 border-accent pl-6 md:-ml-[1.625rem]">
+        <figure className="my-12 border-l-2 border-accent pl-6">
           <blockquote className="font-serif text-[1.5rem] italic leading-snug tracking-[-0.01em] md:text-[1.75rem]">
             “{b.text}”
           </blockquote>
@@ -68,7 +68,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "compare":
       return (
-        <div className="my-10 grid gap-[0.5px] bg-rule font-sans sm:grid-cols-2 md:-mx-8">
+        <div className="my-10 grid gap-[0.5px] bg-rule font-sans sm:grid-cols-2">
           {b.columns.map((c) => (
             <div key={c.title} className="bg-paper p-5 md:p-6">
               <h3 className="text-[15px] font-semibold tracking-[-0.01em]">{c.title}</h3>
@@ -109,7 +109,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "figure":
       return (
-        <div className="my-12 font-sans md:-mx-8">
+        <div className="my-12 font-sans">
           <Figure id={b.figure} caption={b.caption} />
         </div>
       );

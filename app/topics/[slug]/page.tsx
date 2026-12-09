@@ -60,9 +60,10 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         <TrailRecorder slug={slug} />
 
         {/* ------------------------------- Header ------------------------------- */}
+        {/* Everything on this page shares one left edge: the trail, the headline, the standfirst, the body. */}
         <div className="cat-header" data-cat={topic.category}>
           <div className="relative mx-auto max-w-[1400px] px-4 pb-12 pt-6 md:px-8 md:pb-16">
-            {/* One row: where you came from, and (if relevant) that chance brought you here. */}
+            {/* The corners: where you came from, and (if relevant) that chance brought you here. */}
             <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
               <div className="min-w-0 flex-1 basis-[18rem]">
                 <TrailBreadcrumb current={slug} titles={titles} />
@@ -72,29 +73,27 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               </Suspense>
             </div>
 
-            <header className="grid gap-10 pt-10 md:pt-14 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
-                  <span aria-hidden="true" className="font-mono">{category.glyph}</span>
-                  {category.name}
-                </Link>
-                <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
-                  <h1 className="display settle mt-4 text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[0.95]">
-                    <span className="redact">{topic.title}</span>
-                  </h1>
-                </ViewTransition>
-                <p className="settle-2 mt-8 max-w-[44ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
+            <header className="pt-12 md:pt-20">
+              <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
+                <span aria-hidden="true" className="font-mono">{category.glyph}</span>
+                {category.name}
+              </Link>
+              <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
+                <h1 className="display settle mt-4 max-w-[20ch] text-[clamp(3.25rem,10.5vw,10.5rem)] leading-[0.88]">
+                  <span className="redact">{topic.title}</span>
+                </h1>
+              </ViewTransition>
+
+              {/* Standfirst on the left, the particulars on the right. */}
+              <div className="settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 lg:grid-cols-12">
+                <p className="max-w-[46ch] font-serif text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem] lg:col-span-7">
                   <RichText text={topic.introduction} />
                 </p>
-                <dl className="settle-3 mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t-[0.5px] border-rule pt-4">
+                <dl className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right">
                   <Meta label="Reading" value={`${minutes} min`} />
                   <Meta label="Level" value={topic.difficultyLevel} />
                   <Meta label="Sources" value={String(topic.sources.length)} />
                 </dl>
-              </div>
-
-              <div className="settle-2 mx-auto w-full max-w-md lg:col-span-5 lg:col-start-8 lg:max-w-none">
-                <TopicConstellation topic={topic} connections={connections} />
               </div>
             </header>
           </div>
@@ -109,8 +108,8 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           )}
 
           {/* --------------------------- Body and rail --------------------------- */}
-          <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7 lg:col-start-2">
+          <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
+            <div className="min-w-0 lg:col-span-7">
               {topic.image && !heroWide && (
                 <div className="mb-10">
                   <Figure id={topic.image.figure} caption={topic.image.alt} />
@@ -120,7 +119,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               <Blocks blocks={topic.content} />
 
               {/* Curiosity */}
-              <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:-mx-8 md:p-10">
+              <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:p-10">
                 <span aria-hidden="true" className="display pointer-events-none absolute -right-3 -top-7 select-none text-[7rem] leading-none text-paper/[0.07] sm:-right-4 sm:-top-10 sm:text-[11rem]">
                   {category.glyph}
                 </span>
@@ -147,8 +146,12 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               />
             </div>
 
-            <aside aria-labelledby="conn" className="lg:col-span-3 lg:col-start-10">
-              <div className="lg:sticky lg:top-24">
+            {/* The rail: this topic's place in the web, then the list of connections, which stays in view. */}
+            <aside aria-labelledby="conn" className="lg:col-span-4 lg:col-start-9">
+              <div className="mx-auto w-full max-w-md lg:max-w-none">
+                <TopicConstellation topic={topic} connections={connections} />
+              </div>
+              <div className="mt-12 lg:sticky lg:top-24">
                 <h2 id="conn" className="text-lg font-semibold tracking-[-0.02em]">
                   Connected to
                 </h2>
@@ -182,7 +185,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
           {/* ------------------------- Sources and contributions ------------------------- */}
           <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-y-16">
-            <section aria-labelledby="sources" className="lg:col-span-10 lg:col-start-2">
+            <section aria-labelledby="sources" className="lg:col-span-7">
               <h2 id="sources" className="meta text-ink-3">Sources</h2>
               <ol className="mt-4 space-y-3">
                 {topic.sources.map((s, i) => (
@@ -198,7 +201,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 ))}
               </ol>
             </section>
-            <div className="lg:col-span-10 lg:col-start-2">
+            <div className="lg:col-span-12">
               <ImprovePage topic={topic} />
             </div>
           </div>

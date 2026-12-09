@@ -61,6 +61,7 @@
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
 
   --radius-none: 0;
   --shadow-float: var(--shadow);
@@ -127,11 +128,13 @@ a {
    ===================================================================== */
 
 @layer components {
+/* Headlines: a heavy condensed face, set in capitals, like a poster. */
 .display {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.92;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -386,7 +389,7 @@ html:has(.search-dialog[open]) {
    Category personalities. Same system, different voice.
    ===================================================================== */
 
-/* History: an archive drawer. Dark plate, serif title, catalogue numbering. */
+/* History: an archive drawer. Dark plate. */
 .cat-header[data-cat="history"] {
   background: #161513;
   color: #f2f0ea;
@@ -397,20 +400,6 @@ html:has(.search-dialog[open]) {
   --paper: #161513;
   --paper-2: #201f1b;
   --accent: #ff8a5c;
-}
-.cat-header[data-cat="history"] h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  font-style: italic;
-}
-
-/* Money: an essay. Serif headline, generous measure. */
-.cat-header[data-cat="money"] h1 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1;
 }
 
 /* Technology: engineering paper. */
