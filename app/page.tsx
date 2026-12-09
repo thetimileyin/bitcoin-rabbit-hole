@@ -147,13 +147,13 @@ export default function Home() {
           {/* Feature: the genesis block as an artefact. The inset ring keeps its edge visible on a dark page. */}
           <Link
             href={`/topics/${genesis.slug}`}
-            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#161513] p-6 text-[#f2f0ea] ring-[0.5px] ring-inset ring-[#424242] md:p-10 lg:col-span-7 lg:row-span-2"
+            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#141414] p-6 text-[#ececec] ring-[0.5px] ring-inset ring-[#424242] md:p-10 lg:col-span-7 lg:row-span-2"
           >
-            <span className="meta relative text-[#f2f0ea]/60">History · {readingTime(genesis)} min</span>
+            <span className="meta relative text-[#ececec]/60">History · {readingTime(genesis)} min</span>
             {/* Decorative: the genesis headline's raw bytes, drawn as SVG so it stays out of the reading order. */}
             <svg aria-hidden="true" className="pointer-events-none absolute -right-6 top-16 w-[20rem] md:w-[24rem]" viewBox="0 0 260 130">
               {["5468652054696d6573203033", "2f4a616e2f32303039204368", "616e63656c6c6f72206f6e20", "6272696e6b206f6620736563", "6f6e64206261696c6f757420", "666f722062616e6b73"].map((l, i) => (
-                <text key={l} x="0" y={14 + i * 20} className="font-sans tabular-nums" fontSize="12.5" fill="#f2f0ea" fillOpacity="0.1">{l}</text>
+                <text key={l} x="0" y={14 + i * 20} className="font-sans tabular-nums" fontSize="12.5" fill="#ececec" fillOpacity="0.1">{l}</text>
               ))}
             </svg>
             <span className="relative">
@@ -163,7 +163,7 @@ export default function Home() {
               <span className="mt-6 block max-w-[16ch] text-[2.25rem] font-semibold leading-[1] tracking-[-0.03em] md:text-[3.25rem]">
                 What was hidden in Bitcoin's first block?
               </span>
-              <span className="mt-6 flex items-center gap-2 text-[15px] text-[#f2f0ea]/80">
+              <span className="mt-6 flex items-center gap-2 text-[15px] text-[#ececec]/80">
                 {genesis.title} <IconArrowRight className="arrow" />
               </span>
             </span>

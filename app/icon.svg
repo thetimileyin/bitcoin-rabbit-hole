@@ -3,7 +3,7 @@
     .r { fill: none; stroke: #161513; stroke-width: 2; }
     .d { fill: #b23a09; }
     @media (prefers-color-scheme: dark) {
-      .r { stroke: #ece9e1; }
+      .r { stroke: #e6e6e6; }
       .d { fill: #ff7240; }
     }
   </style>

@@ -682,7 +682,7 @@ export function GenesisDecoder() {
             <tbody>
               {rows.map((row, r) => (
                 <tr key={r}>
-                  <td className="pr-4 text-[#f2f0ea]/65">{(r * 16).toString(16).padStart(4, "0")}</td>
+                  <td className="pr-4 text-[#ececec]/65">{(r * 16).toString(16).padStart(4, "0")}</td>
                   {row.map((i) => {
                     const cell = CELLS[i];
                     const on = active === i;
@@ -693,7 +693,7 @@ export function GenesisDecoder() {
                         onPointerEnter={() => look(i)}
                         onPointerDown={() => look(i)}
                         className={`cursor-default px-[0.3ch] transition-colors ${
-                          on ? "bg-[#ff8a5c] text-[#161513]" : seen ? "text-[#ff8a5c]" : cell.c === null ? "text-[#f2f0ea]/50" : "text-[#f2f0ea]"
+                          on ? "bg-[#ff8a5c] text-[#141414]" : seen ? "text-[#ff8a5c]" : cell.c === null ? "text-[#ececec]/50" : "text-[#ececec]"
                         }`}
                       >
                         {cell.b}
@@ -705,7 +705,7 @@ export function GenesisDecoder() {
             </tbody>
           </table>
         </div>
-        <p className="meta mt-3 min-h-5 text-[#f2f0ea]/70" aria-live="polite">
+        <p className="meta mt-3 min-h-5 text-[#ececec]/70" aria-live="polite">
           {a
             ? a.c === null
               ? `0x${a.b} · part of the block's technical header`
@@ -714,23 +714,23 @@ export function GenesisDecoder() {
         </p>
       </div>
       <div>
-        <p className="meta text-[#f2f0ea]/65">
+        <p className="meta text-[#ececec]/65">
           Decoded · {revealed.size} of {GENESIS_MESSAGE.length}
         </p>
-        <p className="mt-3 max-w-[24ch] break-words font-sans text-2xl italic leading-snug text-[#f2f0ea] sm:text-3xl" aria-hidden={!done}>
+        <p className="mt-3 max-w-[24ch] break-words font-sans text-2xl italic leading-snug text-[#ececec] sm:text-3xl" aria-hidden={!done}>
           {Array.from(GENESIS_MESSAGE, (ch, k) => (
-            <span key={k} className={revealed.has(k + MSG_START) ? "" : "text-[#f2f0ea]/20"}>
+            <span key={k} className={revealed.has(k + MSG_START) ? "" : "text-[#ececec]/20"}>
               {revealed.has(k + MSG_START) ? ch : ch === " " ? " " : "·"}
             </span>
           ))}
         </p>
         {done ? (
-          <p className="meta mt-4 text-[#f2f0ea]/65">Block 0 · 2009-01-03 18:15:05 UTC</p>
+          <p className="meta mt-4 text-[#ececec]/65">Block 0 · 2009-01-03 18:15:05 UTC</p>
         ) : (
           <button
             type="button"
             onClick={decodeAll}
-            className="press mt-5 border-[0.5px] border-[#f2f0ea]/40 px-4 py-2.5 text-[14px] text-[#f2f0ea] hover:border-[#ff8a5c] hover:text-[#ff8a5c]"
+            className="press mt-5 border-[0.5px] border-[#ececec]/40 px-4 py-2.5 text-[14px] text-[#ececec] hover:border-[#ff8a5c] hover:text-[#ff8a5c]"
           >
             Decode it all
           </button>

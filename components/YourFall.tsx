@@ -80,7 +80,7 @@ export function YourFall({
       const p = pos.get(slug)!;
       return { x: ox + p.x * k, y: oy + p.y * k, angle: p.angle };
     };
-    const ink = "#ece9e1", dim = "#9d988c", accent = "#ff7240", bg = "#131311";
+    const ink = "#e6e6e6", dim = "#939393", accent = "#ff7240", bg = "#181818";
     const font = "font-family='-apple-system, Helvetica Neue, Helvetica, Arial, sans-serif'";
     let svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}'><rect width='100%' height='100%' fill='${bg}'/>`;
     svg += `<text x='60' y='96' ${font} font-size='26' letter-spacing='3' fill='${accent}'>MY FALL DOWN THE BITCOIN RABBIT HOLE</text>`;

@@ -30,17 +30,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #131311;
-    --paper-2: #1c1b18;
-    --paper-3: #26241f;
-    --ink: #ece9e1;
-    --ink-2: #c3beb2;
-    --ink-3: #9d988c;
-    --rule: #424242; /* same contrast to the dark paper as #b3b3b3 has to the light paper */
-    --rule-strong: #ece9e1;
+    /* Soft neutral: plain grey, no tint, so the accent is the only warm colour. */
+    --paper: #181818;
+    --paper-2: #202020;
+    --paper-3: #2a2a2a;
+    --ink: #e6e6e6;
+    --ink-2: #bbbbbb;
+    --ink-3: #939393;
+    --rule: #424242;
+    --rule-strong: #e6e6e6;
     --accent: #ff7240;
     --accent-soft: #3a1f14;
-    --on-accent: #131311;
+    --on-accent: #181818;
     --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
   }
 }
@@ -118,6 +119,7 @@ a {
   .grain::before {
     mix-blend-mode: screen;
     opacity: 0.18;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.4  0 0 0 0 0.4  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 }
 
@@ -392,14 +394,14 @@ html:has(.search-dialog[open]) {
 
 /* History: an archive drawer. Dark plate. */
 .cat-header[data-cat="history"] {
-  background: #161513;
-  color: #f2f0ea;
-  --ink: #f2f0ea;
-  --ink-2: #cfcabd;
-  --ink-3: #a7a296;
+  background: #141414;
+  color: #ececec;
+  --ink: #ececec;
+  --ink-2: #c4c4c4;
+  --ink-3: #9c9c9c;
   --rule: #424242; /* same contrast to the dark paper as #b3b3b3 has to the light paper */
-  --paper: #161513;
-  --paper-2: #201f1b;
+  --paper: #141414;
+  --paper-2: #1e1e1e;
   --accent: #ff8a5c;
 }
 

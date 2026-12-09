@@ -18,16 +18,16 @@ export function FigureFrame({
     <figure
       id={id}
       className={`scroll-mt-24 border-[0.5px] ${
-        tone === "ink" ? "border-[#161513] bg-[#161513] text-[#f2f0ea]" : "border-rule bg-paper-2/70 text-ink"
+        tone === "ink" ? "border-[#141414] bg-[#141414] text-[#ececec]" : "border-rule bg-paper-2/70 text-ink"
       }`}
     >
       <div className="p-4 sm:p-6 md:p-8">{children}</div>
       <figcaption
         className={`flex gap-3 border-t-[0.5px] px-4 py-3 text-[13px] leading-snug sm:px-6 md:px-8 ${
-          tone === "ink" ? "border-[#f2f0ea]/20 text-[#f2f0ea]/75" : "border-rule text-ink-2"
+          tone === "ink" ? "border-[#ececec]/20 text-[#ececec]/75" : "border-rule text-ink-2"
         }`}
       >
-        <span className={`meta shrink-0 pt-px ${tone === "ink" ? "text-[#f2f0ea]/60" : "text-ink-3"}`}>{label}</span>
+        <span className={`meta shrink-0 pt-px ${tone === "ink" ? "text-[#ececec]/60" : "text-ink-3"}`}>{label}</span>
         <span>{caption}</span>
       </figcaption>
     </figure>
