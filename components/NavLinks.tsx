@@ -7,11 +7,11 @@ import { usePathname } from "next/navigation";
 import { DepthLink } from "./Depth";
 import { Search } from "./Search";
 
+// Narrow screens drop links rather than shorten the main button; each dropped link is in the footer.
 const links = [
-  { href: "/topics", label: "Topics" },
-  { href: "/map", label: "Map" },
-  // On phones the header has room for four things; Contribute lives in the footer there.
-  { href: "/contribute", label: "Contribute", wide: true },
+  { href: "/topics", label: "Topics", show: "" },
+  { href: "/map", label: "Map", show: "hidden min-[400px]:block " },
+  { href: "/contribute", label: "Contribute", show: "hidden sm:block " },
 ];
 
 export function NavLinks() {
@@ -27,7 +27,7 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`${"wide" in l ? "hidden sm:block " : ""}relative px-0.5 py-3 text-[13px] transition-colors hover:text-ink min-[360px]:px-1.5 min-[360px]:text-[14px] md:px-3 md:text-[15px] ${
+            className={`${l.show}relative px-0.5 py-3 text-[13px] transition-colors hover:text-ink min-[360px]:px-1.5 min-[360px]:text-[14px] md:px-3 md:text-[15px] ${
               active ? "text-ink" : "text-ink-2"
             }`}
           >
