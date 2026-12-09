@@ -79,7 +79,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 {category.name}
               </Link>
               <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
-                <h1 className="display settle mt-4 max-w-[20ch] text-[clamp(3.25rem,10.5vw,10.5rem)] leading-[0.88]">
+                <h1 className="display settle mt-4 max-w-[20ch] text-[clamp(3.25rem,10.5vw,10.5rem)] leading-[0.98]">
                   <span className="redact">{topic.title}</span>
                 </h1>
               </ViewTransition>
