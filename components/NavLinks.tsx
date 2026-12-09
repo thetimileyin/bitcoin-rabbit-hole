@@ -46,8 +46,7 @@ export function NavLinks() {
         href="/random"
         className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-1.5 py-2.5 text-[13px] font-medium min-[360px]:px-2 min-[360px]:text-[14px] text-paper bloom md:ml-2 md:px-4"
       >
-        <span className="hidden md:inline">Take me somewhere</span>
-        <span className="whitespace-nowrap md:hidden">Surprise me</span>
+        Take me somewhere
         <IconArrowDownRight className="arrow hidden min-[360px]:inline-block" />
       </Link>
     </nav>
