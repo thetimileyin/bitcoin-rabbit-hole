@@ -58,7 +58,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
   --font-display: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
