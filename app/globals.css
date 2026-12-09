@@ -327,6 +327,26 @@ html:has(.search-dialog[open]) {
   animation: settle var(--dur-slow) var(--ease-out) 160ms both;
 }
 
+/* Phone menu: a quick fade and drop from under the header. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-in {
+  animation: menu-in 180ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-in {
+    animation: none;
+  }
+}
+
 /* Map preview: connections draw themselves in once, on load. */
 @keyframes draw {
   from {

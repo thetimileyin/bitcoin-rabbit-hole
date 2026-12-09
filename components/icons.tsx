@@ -15,6 +15,7 @@ import {
   CloseRegular,
   Edit2Regular,
   Link2Regular,
+  MenuRegular,
   BulbRegular,
   GithubRegular,
   GitPullRequestRegular,
@@ -62,3 +63,4 @@ export const IconEdit = wrap(Edit2Regular, "IconEdit");
 export const IconLink = wrap(Link2Regular, "IconLink");
 export const IconBulb = wrap(BulbRegular, "IconBulb");
 export const IconSearch = wrap(Search2Regular, "IconSearch");
+export const IconMenu = wrap(MenuRegular, "IconMenu");
