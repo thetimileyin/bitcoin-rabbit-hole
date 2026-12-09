@@ -84,11 +84,14 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 </h1>
               </ViewTransition>
 
-              {/* Standfirst on the left, the particulars on the right. */}
+              {/* The TL;DR on the left, the particulars on the right. */}
               <div className="settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 lg:grid-cols-12">
-                <p className="max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] md:leading-[1.32] tracking-[-0.01em] text-ink md:text-[1.875rem] lg:col-span-7">
-                  <RichText text={topic.introduction} />
-                </p>
+                <div className="lg:col-span-7">
+                  <p className="kicker text-ink-3">TL;DR</p>
+                  <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
+                    {topic.shortDescription}
+                  </p>
+                </div>
                 <dl className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right">
                   <Meta label="Reading" value={`${minutes} min`} />
                   <Meta label="Level" value={topic.difficultyLevel} />
@@ -116,7 +119,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 </div>
               )}
 
-              <Blocks blocks={topic.content} />
+              <Blocks intro={topic.introduction} blocks={topic.content} />
 
               {/* Curiosity */}
               <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:p-10">

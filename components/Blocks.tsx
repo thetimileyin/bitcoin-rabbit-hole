@@ -3,12 +3,13 @@ import type { Block } from "@/content/types";
 import { RichText } from "./RichText";
 import { Figure } from "./figures/Figure";
 
-/** Renders a topic's body. Each block type has its own typographic treatment. */
-export function Blocks({ blocks }: { blocks: Block[] }) {
+/** Renders a topic's body. Each block type has its own typographic treatment. An intro, when given, opens it with the drop cap. */
+export function Blocks({ blocks, intro }: { blocks: Block[]; intro?: string }) {
   return (
     <div className="prose-body">
+      {intro && <BlockView block={{ type: "p", text: intro }} first />}
       {blocks.map((b, i) => (
-        <BlockView key={i} block={b} first={i === 0} />
+        <BlockView key={i} block={b} first={!intro && i === 0} />
       ))}
     </div>
   );
