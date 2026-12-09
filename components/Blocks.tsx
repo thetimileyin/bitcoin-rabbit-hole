@@ -53,7 +53,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
     case "quote":
       return (
         <figure className="my-12 border-l-2 border-accent pl-6">
-          <blockquote className="font-sans text-[1.5rem] italic leading-snug tracking-[-0.01em] md:text-[1.75rem]">
+          <blockquote className="font-quote text-[1.875rem] italic leading-[1.15] md:text-[2.375rem]">
             “{b.text}”
           </blockquote>
           <figcaption className="meta mt-4 text-ink-3">
