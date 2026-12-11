@@ -37,7 +37,7 @@ export default function TopicsIndex() {
     <PageFall>
     <div className="mx-auto max-w-[1400px] px-4 md:px-8">
       <header className="pt-14 md:pt-20">
-        <h1 className="display settle text-[clamp(3rem,9vw,8rem)]">The index</h1>
+        <h1 className="display settle text-[clamp(2.75rem,7.5vw,6.5rem)]">The index</h1>
         <p className="settle-2 mt-6 max-w-[48ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2">
           Every topic, grouped by category. There is no correct order. Start wherever you are curious, or look up a single word in the{" "}
           <Link href="/glossary" className="topic-link">glossary</Link>.

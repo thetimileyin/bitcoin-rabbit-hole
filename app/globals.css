@@ -60,7 +60,7 @@
   --color-on-accent: var(--on-accent);
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 
   --radius-none: 0;
   --shadow-float: var(--shadow);
@@ -128,13 +128,12 @@ a {
    ===================================================================== */
 
 @layer components {
-/* Headlines: a heavy condensed face, set in capitals, like a poster. */
+/* Headlines: a heavy grotesk in sentence case, tight but easy to read. */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 0.92;
-  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 

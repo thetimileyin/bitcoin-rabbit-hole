@@ -28,7 +28,7 @@ export default function GlossaryPage() {
     <PageFall>
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
         <header className="pt-14 md:pt-20">
-          <h1 className="display settle text-[clamp(3rem,9vw,8rem)]">Glossary</h1>
+          <h1 className="display settle text-[clamp(2.75rem,7.5vw,6.5rem)]">Glossary</h1>
           <p className="settle-2 mt-6 max-w-[48ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2">
             The words you meet down the hole, in a sentence or two. When one needs more than that, it links to the{" "}
             <Link href="/topics" className="topic-link">topic</Link> that explains it properly.

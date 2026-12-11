@@ -19,13 +19,13 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
   switch (b.type) {
     case "p":
       return (
-        <p className={`mt-5 ${first ? "first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.9em] first-letter:font-normal first-letter:uppercase first-letter:leading-[0.78]" : ""}`}>
+        <p className={`mt-5 ${first ? "first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6em] first-letter:font-extrabold first-letter:leading-[0.8]" : ""}`}>
           <RichText text={b.text} />
         </p>
       );
     case "h":
       return (
-        <h2 className="display mt-16 text-[2.25rem] md:text-[2.75rem]">
+        <h2 className="display mt-14 text-[1.75rem] md:text-[2.125rem]">
           <RichText text={b.text} />
         </h2>
       );

@@ -46,7 +46,7 @@ export default function ContributePage() {
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
         <header className="grid gap-10 pt-14 md:pt-20 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <h1 className="display settle text-[clamp(3rem,8vw,7rem)]">Help keep it accurate.</h1>
+            <h1 className="display settle text-[clamp(2.5rem,6.5vw,5.5rem)]">Help keep it accurate.</h1>
             <p className="settle-2 mt-8 max-w-[46ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
               Bitcoin Rabbit Hole is curated, not generated. Readers catch mistakes, find better sources and suggest where to explore next. Every accepted contribution is reviewed in public and credited.
             </p>

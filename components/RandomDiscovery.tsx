@@ -125,7 +125,7 @@ export function RandomDiscovery({ topics }: { topics: T[] }) {
     >
       <p className="kicker text-ink-3">{phase === "landed" ? "Landing in" : "Falling…"}</p>
       <h1
-        className="display mt-6 min-h-[2.1em] max-w-[16ch] text-[clamp(2.75rem,8vw,7rem)] text-ink"
+        className="display mt-6 min-h-[2.1em] max-w-[16ch] text-[clamp(2.5rem,6.5vw,5.5rem)] text-ink"
       >
         <span className="sr-only">{phase === "landed" && target ? `Taking you to ${target.title}` : "Choosing a topic"}</span>
         <span aria-hidden="true">

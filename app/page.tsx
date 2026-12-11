@@ -86,7 +86,7 @@ export default function Home() {
       {/* One message, one action, one image. Everything else lives in the sections below. */}
       <section className="mx-auto grid max-w-[1400px] gap-12 px-4 pb-16 pt-12 md:px-8 md:pt-20 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-12 lg:items-center lg:pt-10">
         <div className="lg:col-span-6">
-          <h1 className="display settle text-[clamp(3.25rem,8.6vw,8.25rem)] leading-[0.9]">
+          <h1 className="display settle text-[clamp(2.75rem,7vw,6.75rem)] leading-[1]">
             Where do you want to fall?
           </h1>
           <p className="settle-2 mt-8 max-w-[34ch] font-sans text-[1.375rem] leading-[1.4] text-ink-2 md:text-[1.625rem]">

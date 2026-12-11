@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_NAME } from "@/lib/site";
 
-/** Share images: the site's paper, ink and accent, in its two faces (Anton, Inter Tight). Rendered once at build time. */
+/** Share images: the site's paper, ink and accent, in its two faces (Schibsted Grotesk, Inter Tight). Rendered once at build time. */
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -41,17 +41,17 @@ export function Mark({ size, stroke = 1.5, ink = C.ink, dot = true }: { size: nu
   );
 }
 
-/** Title sizes that keep long topic names to three lines. Anton is condensed, so it runs large. */
+/** Title sizes that keep long topic names to three lines. */
 function titleSize(title: string) {
-  if (title.length <= 22) return 140;
-  if (title.length <= 30) return 112;
-  if (title.length <= 40) return 96;
-  return 88;
+  if (title.length <= 22) return 104;
+  if (title.length <= 30) return 88;
+  if (title.length <= 40) return 76;
+  return 68;
 }
 
 export async function shareCard({ title, body, kicker }: { title: string; body: string; kicker?: string }) {
-  const [anton, regular, semibold] = await Promise.all([
-    fontData("Anton-Regular.woff"),
+  const [display, regular, semibold] = await Promise.all([
+    fontData("SchibstedGrotesk-ExtraBold.woff"),
     fontData("InterTight-Regular.woff"),
     fontData("InterTight-SemiBold.woff"),
   ]);
@@ -87,7 +87,7 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
-          <div style={{ fontFamily: "Anton", fontSize: size, lineHeight: 0.92, textTransform: "uppercase" }}>{title}</div>
+          <div style={{ fontFamily: "Schibsted Grotesk", fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -0.03 * size }}>{title}</div>
           <div style={{ marginTop: 32, fontSize: 32, lineHeight: 1.35, color: C.ink2, maxWidth: 780 }}>{body}</div>
         </div>
       </div>
@@ -95,7 +95,7 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Anton", data: anton, weight: 400, style: "normal" },
+        { name: "Schibsted Grotesk", data: display, weight: 800, style: "normal" },
         { name: "Inter Tight", data: regular, weight: 400, style: "normal" },
         { name: "Inter Tight", data: semibold, weight: 600, style: "normal" },
       ],

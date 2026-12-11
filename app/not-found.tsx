@@ -7,7 +7,7 @@ export default function NotFound() {
     <PageFall>
     <section className="mx-auto flex min-h-[70dvh] max-w-[1400px] flex-col justify-center px-4 md:px-8">
       <p className="kicker text-ink-3">404</p>
-      <h1 className="display mt-4 max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)]">This hole doesn't go anywhere.</h1>
+      <h1 className="display mt-4 max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)]">This hole doesn't go anywhere.</h1>
       <p className="mt-6 max-w-[44ch] font-sans text-xl leading-relaxed text-ink-2">
         The page you were looking for doesn't exist, or it has moved. Try the index, or let chance decide.
       </p>
