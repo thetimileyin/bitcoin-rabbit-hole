@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Anton, Inter_Tight } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BloomPointer } from "@/components/BloomPointer";
@@ -7,10 +7,9 @@ import { DepthShade } from "@/components/Depth";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Anton for headlines, Instrument Serif for quotes, Inter Tight for everything else.
+// Two faces only: Anton for headlines, Inter Tight for everything else.
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap", style: ["normal", "italic"] });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
-const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument-serif", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
@@ -34,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${interTight.variable} ${anton.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${interTight.variable} ${anton.variable}`}>
       <body className="grain min-h-[100dvh] bg-paper text-ink antialiased">
         <a
           href="#main"
