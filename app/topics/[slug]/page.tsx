@@ -53,7 +53,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const next = suggestNext(slug, 3);
   const minutes = readingTime(topic);
   const titles = Object.fromEntries(getPublishedTopics().map((t) => [t.slug, t.shortTitle]));
-  const heroWide = topic.image?.size !== "inset";
+  const fig = topic.image;
 
   return (
     <ViewTransition key={slug} enter="fall" exit="fall" default="none">
@@ -75,54 +75,58 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               </Suspense>
             </div>
 
-            <header className="pt-12 md:pt-20">
-              <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
-                <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
-                {category.name}
-              </Link>
-              <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
-                <h1 className="display settle mt-4 max-w-[20ch] text-[clamp(2.5rem,7.5vw,7rem)] leading-[1]">
-                  <Suspense fallback={<span className="redact">{topic.title}</span>}>
-                    <DecodeTitle title={topic.title} className="redact" />
-                  </Suspense>
-                </h1>
-              </ViewTransition>
+            {/* With a figure, wide screens put it beside the headline so it is there on arrival. */}
+            <header className={`pt-12 md:pt-20 ${fig ? "lg:grid lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16" : ""}`}>
+              <div className={fig ? "lg:col-span-7" : undefined}>
+                <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
+                  <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
+                  {category.name}
+                </Link>
+                <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
+                  <h1
+                    className={`display settle mt-4 max-w-[20ch] leading-[1] ${
+                      fig ? "text-[clamp(2.5rem,7.5vw,4.75rem)] xl:text-[5.25rem]" : "text-[clamp(2.5rem,7.5vw,7rem)]"
+                    }`}
+                  >
+                    <Suspense fallback={<span className="redact">{topic.title}</span>}>
+                      <DecodeTitle title={topic.title} className="redact" />
+                    </Suspense>
+                  </h1>
+                </ViewTransition>
 
-              {/* The TL;DR on the left, the particulars on the right. */}
-              <div className="settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <p className="kicker text-ink-3">TL;DR</p>
-                  <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
-                    {topic.shortDescription}
-                  </p>
+                {/* The TL;DR, then the particulars: side by side without a figure, stacked with one. */}
+                <div className={`settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
+                  <div className={fig ? undefined : "lg:col-span-7"}>
+                    <p className="kicker text-ink-3">TL;DR</p>
+                    <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
+                      {topic.shortDescription}
+                    </p>
+                  </div>
+                  <dl
+                    className={`flex flex-wrap gap-x-8 gap-y-3 ${
+                      fig ? "" : "lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right"
+                    }`}
+                  >
+                    <Meta label="Reading" value={`${minutes} min`} />
+                    <Meta label="Level" value={topic.difficultyLevel} />
+                    <Meta label="Sources" value={String(topic.sources.length)} />
+                  </dl>
                 </div>
-                <dl className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right">
-                  <Meta label="Reading" value={`${minutes} min`} />
-                  <Meta label="Level" value={topic.difficultyLevel} />
-                  <Meta label="Sources" value={String(topic.sources.length)} />
-                </dl>
               </div>
+
+              {fig && (
+                <div className="settle-3 mt-12 md:mt-16 lg:col-span-5 lg:mt-12">
+                  <Figure id={fig.figure} caption={fig.alt} />
+                </div>
+              )}
             </header>
           </div>
         </div>
 
         <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-          {/* ----------------------------- Hero figure ----------------------------- */}
-          {topic.image && heroWide && (
-            <div className="settle-3 mt-12 md:mt-16">
-              <Figure id={topic.image.figure} caption={topic.image.alt} />
-            </div>
-          )}
-
           {/* --------------------------- Body and rail --------------------------- */}
           <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
             <div className="min-w-0 lg:col-span-7">
-              {topic.image && !heroWide && (
-                <div className="mb-10">
-                  <Figure id={topic.image.figure} caption={topic.image.alt} />
-                </div>
-              )}
-
               <Blocks intro={topic.introduction} blocks={topic.content} />
 
               {/* Curiosity */}

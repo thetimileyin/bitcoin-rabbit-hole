@@ -17,7 +17,7 @@ export function FigureFrame({
   return (
     <figure
       id={id}
-      className={`scroll-mt-24 border-[0.5px] ${
+      className={`@container scroll-mt-24 border-[0.5px] ${
         tone === "ink" ? "border-[#141414] bg-[#141414] text-[#ececec]" : "border-rule bg-paper-2/70 text-ink"
       }`}
     >

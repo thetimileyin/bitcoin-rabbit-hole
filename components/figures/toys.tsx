@@ -91,11 +91,11 @@ export function UtxoPicker() {
       </div>
 
       <p id="utxo-hint" className="meta mt-5 text-ink-3">Your coins: tap to spend</p>
-      <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5" aria-describedby="utxo-hint">
+      <ul className="mt-2 grid grid-cols-2 gap-2 @xl:grid-cols-5" aria-describedby="utxo-hint">
         {COINS.map((c) => {
           const on = picked.includes(c.id);
           return (
-            <li key={c.id} className="last:odd:col-span-2 sm:last:odd:col-span-1">
+            <li key={c.id} className="last:odd:col-span-2 @xl:last:odd:col-span-1">
               <button
                 type="button"
                 aria-pressed={on}
@@ -112,7 +112,7 @@ export function UtxoPicker() {
         })}
       </ul>
 
-      <div className="mt-5 border-[0.5px] border-rule bg-paper p-4 md:p-5" aria-live="polite">
+      <div className="mt-5 border-[0.5px] border-rule bg-paper p-4 @2xl:p-5" aria-live="polite">
         {!result && <p className="text-[15px] text-ink-2">Pick the coins you want to spend.</p>}
         {result && !result.ok && (
           <p className="text-[15px] text-ink-2">
@@ -130,7 +130,7 @@ export function UtxoPicker() {
           </p>
         )}
         {result?.ok && (
-          <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
+          <div className="grid gap-4 @xl:grid-cols-[1fr_auto_1fr] @xl:items-start">
             <div>
               <p className="meta text-ink-3">In · {chosen.length} {chosen.length === 1 ? "coin" : "coins"}</p>
               <ul className="mt-2 space-y-1 font-sans tabular-nums text-[14px] tabular-nums">
@@ -139,7 +139,7 @@ export function UtxoPicker() {
                 ))}
               </ul>
             </div>
-            <p className="meta hidden pt-6 text-ink-3 sm:block" aria-hidden="true">→</p>
+            <p className="meta hidden pt-6 text-ink-3 @xl:block" aria-hidden="true">→</p>
             <div>
               <p className="meta text-ink-3">Out</p>
               <ul className="mt-2 space-y-1 text-[14px]">
@@ -273,7 +273,7 @@ export function HalvingScrubber() {
         className="mt-3 w-full accent-[var(--accent)]"
       />
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      <div className="mt-3 grid grid-cols-2 gap-2 @xl:flex @xl:flex-wrap">
         <button type="button" className={btnQuiet} onClick={() => setH(0)}>2009</button>
         <button
           type="button"
@@ -295,7 +295,7 @@ export function HalvingScrubber() {
         <button type="button" className={btnQuiet} onClick={() => setH(END)}>The last coin</button>
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule sm:grid-cols-4">
+      <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule @xl:grid-cols-4">
         <Cell label="Block">{sats(h)}</Cell>
         <Cell label="Around">{year}</Cell>
         <Cell label="Reward" live>{reward ? `${btc(reward)} BTC` : "fees only"}</Cell>
@@ -356,7 +356,7 @@ export function RetargetSim() {
   return (
     <div>
       {/* Two hash-rate buttons side by side, then the action: one tidy block on a phone, one row on wider screens. */}
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      <div className="grid grid-cols-2 gap-2 @xl:flex @xl:flex-wrap">
         <button type="button" className={btnQuiet} disabled={running || hash >= 1600} onClick={() => setHash((x) => x * 2)}>
           Double the miners
         </button>
@@ -368,7 +368,7 @@ export function RetargetSim() {
         </button>
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule sm:grid-cols-4">
+      <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule @xl:grid-cols-4">
         <Cell label="Hash rate">{Math.round(hash)}%</Cell>
         <Cell label="Difficulty">{(diff / 100).toFixed(2)}×</Cell>
         <Cell label="A block every" live>{blockMin.toFixed(1)} min</Cell>
@@ -554,7 +554,7 @@ export function LnRouter() {
         })}
       </svg>
 
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
+      <div className="mt-4 flex flex-col gap-3 @xl:flex-row @xl:items-end @xl:gap-4">
         <div className="min-w-0 flex-1">
           <label htmlFor={`${id}-amt`} className="meta text-ink-3">
             Amount: <span className="font-sans tabular-nums text-ink">{sats(amount)} sats</span>
@@ -592,7 +592,7 @@ export function LnRouter() {
 
       <p className="mt-4 min-h-[3em] text-[14px] leading-relaxed text-ink-2" aria-live="polite">{message}</p>
 
-      <ul className="mt-2 grid gap-3 sm:grid-cols-2" aria-label="Channel balances">
+      <ul className="mt-2 grid gap-3 @xl:grid-cols-2" aria-label="Channel balances">
         {chans.map((c) => {
           const cap = c.balA + c.balB;
           return (
@@ -669,7 +669,7 @@ export function GenesisDecoder() {
   const a = active !== null ? CELLS[active] : null;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-start">
+    <div className="grid gap-8 @4xl:grid-cols-[auto_1fr] @4xl:items-start">
       <div>
         <div
           tabIndex={0}
@@ -678,7 +678,7 @@ export function GenesisDecoder() {
           aria-label="Hexadecimal bytes of the genesis block's coinbase. Use the arrow keys to decode one byte at a time."
           className="overflow-x-auto outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff8a5c]"
         >
-          <table className="font-sans tabular-nums text-[11px] leading-7 sm:text-[13px]">
+          <table className="font-sans tabular-nums text-[11px] leading-7 @xl:text-[13px]">
             <tbody>
               {rows.map((row, r) => (
                 <tr key={r}>
@@ -717,7 +717,7 @@ export function GenesisDecoder() {
         <p className="meta text-[#ececec]/65">
           Decoded · {revealed.size} of {GENESIS_MESSAGE.length}
         </p>
-        <p className="mt-3 max-w-[24ch] break-words font-sans text-2xl italic leading-snug text-[#ececec] sm:text-3xl" aria-hidden={!done}>
+        <p className="mt-3 max-w-[24ch] break-words font-sans text-2xl italic leading-snug text-[#ececec] @xl:text-3xl" aria-hidden={!done}>
           {Array.from(GENESIS_MESSAGE, (ch, k) => (
             <span key={k} className={revealed.has(k + MSG_START) ? "" : "text-[#ececec]/20"}>
               {revealed.has(k + MSG_START) ? ch : ch === " " ? " " : "·"}
@@ -872,7 +872,7 @@ export function PaymentJourney() {
           </fieldset>
           <fieldset className="mt-5">
             <legend className="meta text-ink-3">Fee</legend>
-            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2 grid gap-2 @xl:grid-cols-3">
               {LEVELS.map((l, i) => (
                 <button key={l.label} type="button" aria-pressed={level === i} onClick={() => setLevel(i)} className={`${btnQuiet} text-left ${level === i ? "bg-paper-2 shadow-[inset_0_0_0_1px_var(--ink)]" : ""}`}>
                   <span className="flex items-baseline justify-between gap-3">
@@ -884,7 +884,7 @@ export function PaymentJourney() {
               ))}
             </div>
           </fieldset>
-          <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule sm:grid-cols-3">
+          <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule @xl:grid-cols-3">
             <Cell label="You send">{sats(amount)} sats</Cell>
             <Cell label="Size">{TX_VB} vB</Cell>
             <Cell label="Fee">{sats(LEVELS[level].rate * TX_VB)} sats</Cell>
@@ -892,7 +892,7 @@ export function PaymentJourney() {
           <p className="mt-3 text-[14px] leading-relaxed text-ink-2">
             The fee depends on the payment’s size in bytes, not on how much it moves: {sats(LEVELS[level].rate * TX_VB)} sats whether you send {sats(AMOUNTS[0])} or {sats(AMOUNTS[2])}.
           </p>
-          <button type="button" onClick={send} className={`${btnSolid} mt-5 w-full sm:w-auto`}>
+          <button type="button" onClick={send} className={`${btnSolid} mt-5 w-full @xl:w-auto`}>
             Sign and broadcast
           </button>
         </div>
@@ -955,7 +955,7 @@ export function PaymentJourney() {
 
       {j.stage === "done" && (
         <div className="mt-6">
-          <dl className="grid grid-cols-2 gap-[0.5px] bg-rule sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-[0.5px] bg-rule @xl:grid-cols-4">
             <Cell label="1 confirmation">{hours(j.firstConf!)}</Cell>
             <Cell label="6 confirmations">{hours(j.minutes)}</Cell>
             <Cell label="Fee paid">{sats(fee)} sats</Cell>
@@ -963,19 +963,19 @@ export function PaymentJourney() {
           </dl>
           <h4 className="meta mt-8 text-ink-3">The same {sats(amount)} sats, three ways</h4>
           <ul className="mt-3 border-t-[0.5px] border-rule text-[14px] leading-relaxed">
-            <li className="grid gap-1 border-b-[0.5px] border-rule py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <li className="grid gap-1 border-b-[0.5px] border-rule py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
               <span className="font-medium text-ink">On-chain</span>
               <span className="text-ink-2">
                 What you just did: {hours(j.firstConf!)} to the first confirmation, a fee of {sats(fee)} sats that doesn’t grow with the amount, and nobody can block it.
               </span>
             </li>
-            <li className="grid gap-1 border-b-[0.5px] border-rule py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <li className="grid gap-1 border-b-[0.5px] border-rule py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
               <span className="font-medium text-ink">Lightning</span>
               <span className="text-ink-2">
                 Usually settles in under a second, for a fee that is often a few sats, through channels that were opened on-chain earlier. It needs a route with enough balance along the way.
               </span>
             </li>
-            <li className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <li className="grid gap-1 py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
               <span className="font-medium text-ink">Bank transfer</span>
               <span className="text-ink-2">
                 At home it is often instant now, through schemes such as Faster Payments in the UK or SEPA Instant in Europe. Abroad it commonly takes one to five working days, passing through several banks that can each take a fee, and the bank can hold or refuse it.

@@ -14,9 +14,9 @@ export function BitcoinOverview() {
     { k: "Network", t: "Independent nodes", d: "Thousands of computers check every rule for themselves.", glyph: "◎" },
   ];
   return (
-    <div className="grid gap-[0.5px] bg-rule sm:grid-cols-3">
+    <div className="grid gap-[0.5px] bg-rule @xl:grid-cols-3">
       {items.map((it, i) => (
-        <div key={it.k} className="relative bg-paper-2 p-5 sm:p-6">
+        <div key={it.k} className="relative bg-paper-2 p-5 @xl:p-6">
           <div className="flex items-baseline justify-between">
             <Tag>{it.k}</Tag>
             <span aria-hidden="true" className="font-sans tabular-nums text-2xl text-ink-3">{it.glyph}</span>
@@ -24,7 +24,7 @@ export function BitcoinOverview() {
           <p className="mt-10 text-xl font-semibold tracking-[-0.02em]">{it.t}</p>
           <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{it.d}</p>
           {i < 2 && (
-            <span aria-hidden="true" className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center bg-accent text-[13px] text-on-accent sm:grid">
+            <span aria-hidden="true" className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center bg-accent text-[13px] text-on-accent @xl:grid">
               +
             </span>
           )}
@@ -49,7 +49,7 @@ export function SatsScale() {
   ];
   // Three columns: amount in BTC | bar (flexible) | amount in sats (right-aligned).
   // The bar lives in its own track, so it can never push the number out of the frame.
-  const cols = "grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto] sm:gap-x-5";
+  const cols = "grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 @xl:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto] @xl:gap-x-5";
   return (
     <div>
       <div className={`${cols} border-b-[0.5px] border-rule pb-2`}>
@@ -60,14 +60,14 @@ export function SatsScale() {
       <ol>
         {rows.map((r, i) => (
           <li key={r.btc} className={`${cols} py-1.5`}>
-            <span className="min-w-0 truncate font-sans tabular-nums text-[13px] sm:text-[15px]">{r.btc}</span>
+            <span className="min-w-0 truncate font-sans tabular-nums text-[13px] @xl:text-[15px]">{r.btc}</span>
             <span className="min-w-0" aria-hidden="true">
               <span
                 className={`block h-2 ${i === rows.length - 1 ? "bg-accent" : "bg-ink"}`}
                 style={{ width: `${Math.max(2, (8 - i) * 12.5)}%` }}
               />
             </span>
-            <span className="text-right font-sans tabular-nums text-[13px] tabular-nums sm:text-[15px]">{r.sats}</span>
+            <span className="text-right font-sans tabular-nums text-[13px] tabular-nums @xl:text-[15px]">{r.sats}</span>
             {r.note && <span className="col-span-2 col-start-2 text-[12px] text-ink-3">{r.note}</span>}
           </li>
         ))}
@@ -120,7 +120,7 @@ export function MiningLoop() {
     { t: "Broadcast", d: "Yes: send the block to peers. Nodes verify it, and the race restarts." },
   ];
   return (
-    <ol className="grid gap-[0.5px] bg-rule sm:grid-cols-5">
+    <ol className="grid gap-[0.5px] bg-rule @xl:grid-cols-5">
       {steps.map((s, i) => (
         <li key={s.t} className={`relative p-4 ${i === 3 ? "bg-paper" : "bg-paper-2"}`}>
           <span className="meta text-ink-3">{String(i + 1)}</span>
@@ -150,18 +150,18 @@ export function HashrateScale() {
     <div>
       <ol className="grid grid-cols-7 gap-[0.5px] bg-rule">
         {units.map((x, i) => (
-          <li key={x.u} className={`flex min-h-36 flex-col justify-end p-2 sm:p-3 ${i === 6 ? "bg-ink text-paper" : "bg-paper-2"}`}>
+          <li key={x.u} className={`flex min-h-36 flex-col justify-end p-2 @xl:p-3 ${i === 6 ? "bg-ink text-paper" : "bg-paper-2"}`}>
             <span
               aria-hidden="true"
               className={`mb-auto block w-full ${i === 6 ? "bg-accent" : "bg-ink"}`}
               style={{ height: `${4 + i * 9}px` }}
             />
-            <span className="font-sans tabular-nums text-[11px] opacity-70 sm:text-[12px]">{x.p}</span>
-            <span className="text-[13px] font-semibold sm:text-[15px]">{x.u}</span>
+            <span className="font-sans tabular-nums text-[11px] opacity-70 @xl:text-[12px]">{x.p}</span>
+            <span className="text-[13px] font-semibold @xl:text-[15px]">{x.u}</span>
           </li>
         ))}
       </ol>
-      <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+      <ul className="mt-4 grid gap-2 @xl:grid-cols-3">
         {units.filter((u) => u.note).map((u) => (
           <li key={u.u} className="text-[13px] text-ink-2">
             <span className="font-sans tabular-nums text-ink">{u.u}</span> · {u.note}
@@ -212,7 +212,7 @@ export function PoolShares() {
   const shares = [9, 4, 6, 2, 7, 3];
   const total = shares.reduce((a, b) => a + b, 0);
   return (
-    <div className="grid gap-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
+    <div className="grid gap-6 @2xl:grid-cols-[1fr_auto_1fr] @2xl:items-center">
       <ul className="space-y-1.5">
         {miners.map((m, i) => (
           <li key={m} className="flex items-center gap-3">
@@ -225,7 +225,7 @@ export function PoolShares() {
           </li>
         ))}
       </ul>
-      <div aria-hidden="true" className="hidden text-2xl text-ink-3 md:block"><IconArrowRight /></div>
+      <div aria-hidden="true" className="hidden text-2xl text-ink-3 @2xl:block"><IconArrowRight /></div>
       <div className="border-[0.5px] border-rule p-4">
         <Tag>Pool finds a block</Tag>
         <p className="mt-3 text-[15px] leading-snug">
@@ -247,9 +247,9 @@ export function ChainOfBlocks() {
   ];
   return (
     <div>
-      <ol className="grid gap-3 md:grid-cols-3 md:gap-0">
+      <ol className="grid gap-3 @2xl:grid-cols-3 @2xl:gap-0">
         {blocks.map((b, i) => (
-          <li key={b.h} className="relative md:pr-8">
+          <li key={b.h} className="relative @2xl:pr-8">
             <div className="border-[0.5px] border-rule bg-paper">
               <div className="flex items-baseline justify-between border-b-[0.5px] border-rule px-3 py-2">
                 <span className="font-sans tabular-nums text-[12px]">block {b.h}</span>
@@ -269,10 +269,10 @@ export function ChainOfBlocks() {
               </div>
             </div>
             {i < 2 && (
-              <IconArrowLeft className="absolute right-0 top-1/2 hidden w-8 -translate-y-1/2 text-center font-sans tabular-nums text-accent md:block" />
+              <IconArrowLeft className="absolute right-0 top-1/2 hidden w-8 -translate-y-1/2 text-center font-sans tabular-nums text-accent @2xl:block" />
             )}
             {i < 2 && (
-              <IconArrowDown className="block py-1 text-center font-sans tabular-nums text-accent md:hidden" />
+              <IconArrowDown className="block py-1 text-center font-sans tabular-nums text-accent @2xl:hidden" />
             )}
           </li>
         ))}
@@ -287,7 +287,7 @@ export function ChainOfBlocks() {
 /* ------------------------------------------------------------------ */
 export function UtxoFlow() {
   return (
-    <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1.3fr_auto_1fr]">
+    <div className="grid items-stretch gap-4 @2xl:grid-cols-[1fr_auto_1.3fr_auto_1fr]">
       <div className="space-y-2">
         <Tag>Inputs: coins you own</Tag>
         <Coin amount="0.300" label="UTXO from March" />
@@ -323,8 +323,8 @@ function Coin({ amount, label, muted }: { amount: string; label: string; muted?:
 function Arrow() {
   return (
     <div aria-hidden="true" className="grid place-items-center font-sans tabular-nums text-ink-3">
-      <IconArrowRight className="hidden md:inline-block" />
-      <IconArrowDown className="md:hidden" />
+      <IconArrowRight className="hidden @2xl:inline-block" />
+      <IconArrowDown className="@2xl:hidden" />
     </div>
   );
 }
@@ -341,7 +341,7 @@ export function TxAnatomy() {
   return (
     <ol className="divide-y-[0.5px] divide-rule border-y-[0.5px] border-rule">
       {parts.map((p) => (
-        <li key={p.k} className="grid gap-1 py-3 sm:grid-cols-[8rem_12rem_1fr] sm:gap-4">
+        <li key={p.k} className="grid gap-1 py-3 @xl:grid-cols-[8rem_12rem_1fr] @xl:gap-4">
           <span className={`font-sans tabular-nums text-[13px] ${p.hot ? "text-accent" : ""}`}>{p.k}</span>
           <span className="font-sans tabular-nums text-[13px] text-ink-3">{p.v}</span>
           <span className="text-[14px] text-ink-2">{p.d}</span>
@@ -373,7 +373,7 @@ export function PrivacySpectrum() {
         <Tag accent>Pseudonymous</Tag>
         <Tag>Identified</Tag>
       </div>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+      <ul className="mt-6 grid gap-4 @xl:grid-cols-3">
         {stops.map((s) => (
           <li key={s.t} className={s.here ? "border-l-2 border-accent pl-3" : "border-l-[0.5px] border-rule pl-3"}>
             <p className="font-semibold">{s.t}</p>
@@ -423,7 +423,7 @@ export function CoinjoinMix() {
 /* ------------------------------------------------------------------ */
 export function CommonInput() {
   return (
-    <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr]">
+    <div className="grid gap-4 @2xl:grid-cols-[1fr_auto_1fr]">
       <div className="space-y-2">
         <Tag>Spent together</Tag>
         {["bc1q…8f2k", "bc1q…x7wa", "bc1q…m3d0"].map((a) => (
@@ -432,8 +432,8 @@ export function CommonInput() {
         <p className="flex items-center gap-1.5 text-[12px] text-accent"><IconArrowRight /> probably the same owner</p>
       </div>
       <div aria-hidden="true" className="grid place-items-center font-sans tabular-nums text-ink-3">
-        <IconArrowRight className="hidden md:inline-block" />
-        <IconArrowDown className="md:hidden" />
+        <IconArrowRight className="hidden @2xl:inline-block" />
+        <IconArrowDown className="@2xl:hidden" />
       </div>
       <div className="space-y-2">
         <Tag>Outputs</Tag>
@@ -450,18 +450,18 @@ export function LnRoute() {
   const hops = ["Alice", "Bob", "Carol", "Dave"];
   return (
     <div>
-      <ol className="flex flex-col gap-0 md:flex-row md:items-center">
+      <ol className="flex flex-col gap-0 @2xl:flex-row @2xl:items-center">
         {hops.map((h, i) => (
-          <li key={h} className="flex flex-col md:flex-1 md:flex-row md:items-center">
-            <div className={`flex items-center justify-between gap-3 border-[0.5px] px-4 py-3 md:block md:min-w-28 ${i === 0 || i === 3 ? "border-rule bg-ink text-paper" : "border-rule bg-paper"}`}>
+          <li key={h} className="flex flex-col @2xl:flex-1 @2xl:flex-row @2xl:items-center">
+            <div className={`flex items-center justify-between gap-3 border-[0.5px] px-4 py-3 @2xl:block @2xl:min-w-28 ${i === 0 || i === 3 ? "border-rule bg-ink text-paper" : "border-rule bg-paper"}`}>
               <p className="font-semibold">{h}</p>
               <p className={`meta ${i === 0 || i === 3 ? "text-paper/70" : "text-ink-3"}`}>
                 {i === 0 ? "pays" : i === 3 ? "gets paid" : "routes, earns a small fee"}
               </p>
             </div>
             {i < hops.length - 1 && (
-              <div className="flex items-center gap-2 py-2 pl-4 md:flex-1 md:flex-col md:py-0 md:pl-0" aria-hidden="true">
-                <span className="h-6 w-px bg-accent md:h-px md:w-full" />
+              <div className="flex items-center gap-2 py-2 pl-4 @2xl:flex-1 @2xl:flex-col @2xl:py-0 @2xl:pl-0" aria-hidden="true">
+                <span className="h-6 w-px bg-accent @2xl:h-px @2xl:w-full" />
                 <span className="meta whitespace-nowrap text-accent">channel</span>
               </div>
             )}
@@ -487,12 +487,12 @@ export function InvoiceAnatomy() {
   ];
   return (
     <div>
-      <p className="overflow-x-auto whitespace-nowrap border-[0.5px] border-rule bg-paper px-4 py-3 font-sans tabular-nums text-[14px] sm:text-[16px]" tabIndex={0} aria-label="Example invoice string">
+      <p className="overflow-x-auto whitespace-nowrap border-[0.5px] border-rule bg-paper px-4 py-3 font-sans tabular-nums text-[14px] @xl:text-[16px]" tabIndex={0} aria-label="Example invoice string">
         {parts.map((p, i) => (
           <span key={i} className={p.hot ? "text-accent" : i % 2 ? "text-ink-2" : "text-ink"}>{p.s}</span>
         ))}
       </p>
-      <dl className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      <dl className="mt-4 grid gap-x-6 gap-y-2 @xl:grid-cols-2">
         {parts.map((p) => (
           <div key={p.s} className="flex gap-3 text-[13px]">
             <dt className={`w-20 shrink-0 font-sans tabular-nums ${p.hot ? "text-accent" : ""}`}>{p.s}</dt>

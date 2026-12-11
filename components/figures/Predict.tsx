@@ -27,10 +27,10 @@ export function Predict({ prediction, children }: { prediction: Prediction; chil
     return (
       <div role="group" aria-labelledby={`${id}-q`}>
         <p className="kicker text-accent">Guess first</p>
-        <p id={`${id}-q`} className="mt-2 max-w-[44ch] text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] md:text-[1.375rem]">
+        <p id={`${id}-q`} className="mt-2 max-w-[44ch] text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] @2xl:text-[1.375rem]">
           {prediction.question}
         </p>
-        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-2 @xl:grid-cols-2">
           {prediction.options.map((o, i) => (
             <li key={o}>
               <button

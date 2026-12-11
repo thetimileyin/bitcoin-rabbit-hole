@@ -84,7 +84,7 @@ export function Sha256Live() {
       {error ? (
         <p className="mt-2 text-[14px] text-ink-2">Your browser doesn't allow cryptography on this page (it needs a secure connection), so the live demo is unavailable.</p>
       ) : (
-        <p className="mt-2 break-all font-sans tabular-nums text-[15px] leading-relaxed sm:text-[18px]" aria-live="polite" aria-atomic="true">
+        <p className="mt-2 break-all font-sans tabular-nums text-[15px] leading-relaxed @xl:text-[18px]" aria-live="polite" aria-atomic="true">
           {hash
             ? hash.split("").map((c, i) => (
                 <span key={i} className={prev && prev[i] !== c ? "text-accent" : "text-ink"}>
@@ -163,7 +163,7 @@ export function PowMiner() {
 
   return (
     <div>
-      <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+      <div className="grid gap-4 @xl:grid-cols-[1fr_auto] @xl:items-end">
         <div>
           <label htmlFor={`${id}-data`} className="meta text-ink-3">Block data</label>
           <input
@@ -202,14 +202,14 @@ export function PowMiner() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-[0.5px] bg-rule sm:grid-cols-3">
+      <div className="mt-6 grid gap-[0.5px] bg-rule @xl:grid-cols-3">
         <Stat label="Nonce tried" value={nonce.toLocaleString("en-US")} />
         <Stat label="Expected tries" value={`~${expected.toLocaleString("en-US")}`} />
         <Stat label="Time" value={`${(elapsed / 1000).toFixed(2)} s`} />
       </div>
 
       <p className="meta mt-6 text-ink-3">sha256( data + nonce )</p>
-      <p className="mt-1 break-all font-sans tabular-nums text-[14px] leading-relaxed sm:text-[16px]" aria-live="polite" aria-atomic="true">
+      <p className="mt-1 break-all font-sans tabular-nums text-[14px] leading-relaxed @xl:text-[16px]" aria-live="polite" aria-atomic="true">
         {hash ? (
           <>
             <span className={state === "found" ? "bg-accent text-on-accent" : "text-ink-3"}>{hash.slice(0, zeros)}</span>
@@ -278,7 +278,7 @@ export function ChannelBalance() {
           <p className="font-semibold">Alice</p>
           <p className="font-sans tabular-nums text-[15px] tabular-nums">{alice.toLocaleString("en-US")} sats</p>
         </div>
-        <p className="meta hidden text-ink-3 sm:block">capacity {CAPACITY.toLocaleString("en-US")} sats</p>
+        <p className="meta hidden text-ink-3 @xl:block">capacity {CAPACITY.toLocaleString("en-US")} sats</p>
         <div className="text-right">
           <p className="font-semibold">Bob</p>
           <p className="font-sans tabular-nums text-[15px] tabular-nums">{bob.toLocaleString("en-US")} sats</p>
@@ -316,7 +316,7 @@ export function ChannelBalance() {
         </button>
       </div>
 
-      <dl className="mt-6 grid gap-[0.5px] bg-rule sm:grid-cols-3">
+      <dl className="mt-6 grid gap-[0.5px] bg-rule @xl:grid-cols-3">
         <div className="bg-paper-2 px-4 py-3">
           <dt className="meta text-ink-3">Channel state</dt>
           <dd className="mt-1 font-sans tabular-nums text-[18px] tabular-nums" aria-live="polite">#{states}</dd>
