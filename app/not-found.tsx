@@ -1,5 +1,6 @@
 import { IconArrowDownRight } from "@/components/icons";
 import Link from "next/link";
+import { RandomLink } from "@/components/RandomLink";
 import { PageFall } from "@/components/PageFall";
 
 export default function NotFound() {
@@ -15,9 +16,9 @@ export default function NotFound() {
         <Link href="/topics" className="press border-[0.5px] border-rule px-5 py-3 bloom">
           Browse all topics
         </Link>
-        <Link href="/random" className="press group bg-ink px-5 py-3 text-paper bloom">
+        <RandomLink className="press group bg-ink px-5 py-3 text-paper bloom">
           Take me somewhere <IconArrowDownRight className="arrow" />
-        </Link>
+        </RandomLink>
       </div>
     </section>
     </PageFall>

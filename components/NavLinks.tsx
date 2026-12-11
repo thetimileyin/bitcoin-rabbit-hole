@@ -3,6 +3,7 @@
 import { IconArrowDownRight, IconArrowRight, IconClose, IconMenu } from "@/components/icons";
 
 import Link from "next/link";
+import { RandomLink } from "@/components/RandomLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -44,13 +45,12 @@ export function NavLinks() {
           </Link>
         );
       })}
-      <Link
-        href="/random"
+      <RandomLink
         className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2 py-2.5 text-[13px] font-medium text-paper bloom min-[360px]:text-[14px] md:ml-2 md:px-4"
       >
         Take me somewhere
         <IconArrowDownRight className="arrow hidden min-[400px]:inline-block" />
-      </Link>
+      </RandomLink>
       <MobileMenu pathname={pathname} />
     </nav>
   );

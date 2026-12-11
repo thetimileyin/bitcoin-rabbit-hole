@@ -9,6 +9,5 @@ export const metadata: Metadata = {
 
 export default function RandomPage() {
   // Only published topics are eligible. Drafts never appear here.
-  const topics = getPublishedTopics().map((t) => ({ slug: t.slug, title: t.title }));
-  return <RandomDiscovery topics={topics} />;
+  return <RandomDiscovery slugs={getPublishedTopics().map((t) => t.slug)} />;
 }

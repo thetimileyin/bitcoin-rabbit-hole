@@ -3,6 +3,7 @@
 import { IconArrowDownRight, IconArrowRight } from "@/components/icons";
 
 import Link from "next/link";
+import { RandomLink } from "@/components/RandomLink";
 import { useSearchParams } from "next/navigation";
 
 /**
@@ -18,9 +19,9 @@ export function RandomArrival() {
         <IconArrowDownRight className="text-accent" />
         Landed at random
       </span>
-      <Link href="/random" className="group font-medium text-ink underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent">
+      <RandomLink className="group font-medium text-ink underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent">
         Somewhere else <IconArrowRight className="arrow" />
-      </Link>
+      </RandomLink>
     </p>
   );
 }

@@ -7,6 +7,8 @@ import { Suspense, ViewTransition } from "react";
 import { Blocks } from "@/components/Blocks";
 import { Figure } from "@/components/figures/Figure";
 import { RandomArrival } from "@/components/RandomArrival";
+import { DecodeTitle } from "@/components/DecodeTitle";
+import { RandomLink } from "@/components/RandomLink";
 import { RichText } from "@/components/RichText";
 import { TopicConstellation } from "@/components/TopicConstellation";
 import { TrailBreadcrumb, TrailRecorder } from "@/components/Trail";
@@ -80,7 +82,9 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               </Link>
               <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
                 <h1 className="display settle mt-4 max-w-[20ch] text-[clamp(2.5rem,7.5vw,7rem)] leading-[1]">
-                  <span className="redact">{topic.title}</span>
+                  <Suspense fallback={<span className="redact">{topic.title}</span>}>
+                    <DecodeTitle title={topic.title} className="redact" />
+                  </Suspense>
                 </h1>
               </ViewTransition>
 
@@ -176,9 +180,9 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 <Link href={`/map?focus=${slug}`} className="press group border-[0.5px] border-rule px-4 py-3 text-[15px] bloom">
                   Explore on the map <IconArrowUpRight className="arrow" />
                 </Link>
-                <Link href="/random" className="press group bg-ink px-4 py-3 text-[15px] text-paper bloom">
+                <RandomLink className="press group bg-ink px-4 py-3 text-[15px] text-paper bloom">
                   Somewhere else entirely <IconArrowDownRight className="arrow" />
-                </Link>
+                </RandomLink>
               </div>
             </div>
             <div className="mt-10">

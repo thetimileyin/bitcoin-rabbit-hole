@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RandomLink } from "@/components/RandomLink";
 import { useEffect, useMemo, useState } from "react";
 import type { CategoryId } from "@/content/types";
 import type { GraphEdge, GraphNode } from "@/lib/content";
@@ -144,9 +145,9 @@ export function YourFall({
           Read a topic, then another. Your path appears here, drawn across the whole map, ready to save as an image.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
-          <Link href="/random" className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
+          <RandomLink className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             Take me somewhere <IconArrowDownRight className="arrow" />
-          </Link>
+          </RandomLink>
           <Link href="/topics/pizza-transaction" className="press group border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
             Start at the pizza <IconArrowRight className="arrow" />
           </Link>
@@ -173,9 +174,9 @@ export function YourFall({
           <button type="button" onClick={download} className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             Save as image <IconArrowDownRight className="arrow" />
           </button>
-          <Link href="/random" className="press group border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
+          <RandomLink className="press group border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
             Keep falling <IconArrowDownRight className="arrow" />
-          </Link>
+          </RandomLink>
         </div>
       </div>
 

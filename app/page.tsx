@@ -1,6 +1,7 @@
 import { IconArrowDownRight, IconArrowRight, IconArrowUpRight } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RandomLink } from "@/components/RandomLink";
 import { PageFall } from "@/components/PageFall";
 import { Fragment, ViewTransition } from "react";
 import { Section } from "@/components/Section";
@@ -93,9 +94,9 @@ export default function Home() {
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
           <div className="settle-3 mt-10 flex flex-wrap gap-3">
-            <Link href="/random" className="press group flex items-center gap-3 bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
+            <RandomLink className="press group flex items-center gap-3 bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
               Take me somewhere <IconArrowDownRight className="arrow" />
-            </Link>
+            </RandomLink>
             <Link href="/map" className="press group flex items-center gap-3 border-[0.5px] border-rule px-6 py-4 text-[16px] bloom">
               Open the map <IconArrowUpRight className="arrow" />
             </Link>
@@ -295,9 +296,9 @@ export default function Home() {
         title="Not sure where to begin? Let chance decide."
         aside={
           <div className="flex flex-wrap gap-3">
-            <Link href="/random" className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
+            <RandomLink className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
               Take me somewhere <IconArrowDownRight className="arrow" />
-            </Link>
+            </RandomLink>
             <Link href="/play" className="press group flex items-center gap-3 whitespace-nowrap border-[0.5px] border-rule px-6 py-4 text-[16px] bloom">
               Find the thread <IconArrowRight className="arrow" />
             </Link>

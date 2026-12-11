@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BloomPointer } from "@/components/BloomPointer";
 import { DepthShade } from "@/components/Depth";
+import { RandomTopics } from "@/components/RandomLink";
+import { getPublishedTopics } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${interTight.variable} ${schibsted.variable}`}>
       <body className="grain min-h-[100dvh] bg-paper text-ink antialiased">
+        <RandomTopics slugs={getPublishedTopics().map((t) => t.slug)}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
@@ -46,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <BloomPointer />
         <DepthShade />
+        </RandomTopics>
       </body>
     </html>
   );
