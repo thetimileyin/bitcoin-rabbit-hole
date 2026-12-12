@@ -3,7 +3,7 @@
 import { IconArrowDownRight, IconArrowRight } from "@/components/icons";
 
 import Link from "next/link";
-import { RandomLink } from "@/components/RandomLink";
+import { RandomLink, useRandom } from "@/components/RandomLink";
 import { useSearchParams } from "next/navigation";
 
 /**
@@ -12,6 +12,7 @@ import { useSearchParams } from "next/navigation";
  */
 export function RandomArrival() {
   const params = useSearchParams();
+  const { ask } = useRandom();
   if (params.get("via") !== "random") return null;
   return (
     <p className="settle flex shrink-0 items-center gap-3 text-[13px]">
@@ -22,6 +23,13 @@ export function RandomArrival() {
       <RandomLink className="group font-medium text-ink underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent">
         Somewhere else <IconArrowRight className="arrow" />
       </RandomLink>
+      <button
+        type="button"
+        onClick={ask}
+        className="text-ink-3 underline decoration-rule underline-offset-4 hover:text-ink hover:decoration-ink"
+      >
+        Change answers
+      </button>
     </p>
   );
 }

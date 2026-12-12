@@ -3,22 +3,23 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { pickRandom, readTrail } from "@/lib/trail";
+import { readTrail } from "@/lib/trail";
+import { pickFor, readCompass, type TopicLite } from "@/lib/compass";
 
 /**
  * /random, opened directly (a typed address, a search result, no JavaScript yet).
  * The links on the site go straight to a topic; this page just hands over to one.
  */
-export function RandomDiscovery({ slugs }: { slugs: string[] }) {
+export function RandomDiscovery({ topics }: { topics: TopicLite[] }) {
   const router = useRouter();
   const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
     const trail = readTrail();
-    const slug = pickRandom(slugs, trail, trail[trail.length - 1]);
+    const slug = pickFor(topics, readCompass(), trail, trail[trail.length - 1]);
     if (slug) router.replace(`/topics/${slug}?via=random`);
     else setEmpty(true);
-  }, [router, slugs]);
+  }, [router, topics]);
 
   if (!empty) {
     return (

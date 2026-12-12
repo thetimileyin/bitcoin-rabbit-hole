@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="grain min-h-[100dvh] bg-paper text-ink antialiased">
         {/* Full lesson or TL;DR, decided before paint. See components/LessonMode.tsx. */}
         <Script id="lesson-mode" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: LESSON_MODE_SCRIPT }} />
-        <RandomTopics slugs={getPublishedTopics().map((t) => t.slug)}>
+        <RandomTopics topics={getPublishedTopics().map((t) => ({ slug: t.slug, level: t.difficultyLevel, category: t.category }))}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
