@@ -2,6 +2,7 @@ import type { FigureId } from "@/content/types";
 import type { ComponentType } from "react";
 import * as D from "./diagrams";
 import * as C from "./charts";
+import * as E from "./explorers";
 import * as I from "./interactive";
 import * as T from "./toys";
 import * as P from "./photos";
@@ -9,13 +10,13 @@ import { LiveNetworkFigure } from "@/components/LivePulse";
 
 export const FIGURES: Record<FigureId, ComponentType> = {
   "bitcoin-overview": D.BitcoinOverview,
-  "sats-scale": D.SatsScale,
+  "sats-scale": E.SatsConverter,
   "node-network": D.NodeNetwork,
   "mining-loop": D.MiningLoop,
   "pow-miner": I.PowMiner,
-  "hashrate-scale": D.HashrateScale,
+  "hashrate-scale": E.HashrateLadder,
   "difficulty-epochs": D.DifficultyEpochs,
-  "pool-shares": D.PoolShares,
+  "pool-shares": E.PoolPayouts,
   "purchasing-power": C.PurchasingPower,
   "supply-curve": C.SupplyCurve,
   "chain-of-blocks": D.ChainOfBlocks,
@@ -62,4 +63,7 @@ export const INTERACTIVE_FIGURES = new Set<FigureId>([
   "purchasing-power",
   "supply-curve",
   "supply-growth",
+  "sats-scale",
+  "hashrate-scale",
+  "pool-shares",
 ]);

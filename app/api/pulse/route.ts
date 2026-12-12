@@ -24,6 +24,8 @@ interface RawRetarget {
 export interface Pulse {
   blocks: { height: number; hash: string; time: number; txs: number }[];
   retarget: { progress: number; change: number; eta: number; remaining: number; height: number };
+  /** Network hash rate, hashes a second, estimated over three days. Absent if unavailable. */
+  hashrate?: number;
 }
 
 async function get<T>(path: string): Promise<T> {
@@ -34,7 +36,14 @@ async function get<T>(path: string): Promise<T> {
 
 export async function GET() {
   try {
-    const [blocks, retarget] = await Promise.all([get<RawBlock[]>("/v1/blocks"), get<RawRetarget>("/v1/difficulty-adjustment")]);
+    // The hash rate is optional: the rest of the panel works without it.
+    const [blocks, retarget, hashrate] = await Promise.all([
+      get<RawBlock[]>("/v1/blocks"),
+      get<RawRetarget>("/v1/difficulty-adjustment"),
+      get<{ currentHashrate: number }>("/v1/mining/hashrate/3d")
+        .then((h) => h.currentHashrate)
+        .catch(() => undefined),
+    ]);
     const body: Pulse = {
       blocks: blocks.slice(0, 8).map((b) => ({ height: b.height, hash: b.id, time: b.timestamp * 1000, txs: b.tx_count })),
       retarget: {
@@ -44,6 +53,7 @@ export async function GET() {
         remaining: retarget.remainingBlocks,
         height: retarget.nextRetargetHeight,
       },
+      hashrate,
     };
     return Response.json(body);
   } catch {

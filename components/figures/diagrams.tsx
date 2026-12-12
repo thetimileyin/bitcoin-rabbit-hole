@@ -34,48 +34,6 @@ export function BitcoinOverview() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-export function SatsScale() {
-  const rows = [
-    { btc: "1", sats: "100,000,000", note: "one bitcoin" },
-    { btc: "0.1", sats: "10,000,000", note: "" },
-    { btc: "0.01", sats: "1,000,000", note: "sometimes called a “bit-cent”" },
-    { btc: "0.001", sats: "100,000", note: "" },
-    { btc: "0.0001", sats: "10,000", note: "" },
-    { btc: "0.00001", sats: "1,000", note: "" },
-    { btc: "0.000001", sats: "100", note: "" },
-    { btc: "0.0000001", sats: "10", note: "" },
-    { btc: "0.00000001", sats: "1", note: "one satoshi: the smallest on-chain unit" },
-  ];
-  // Three columns: amount in BTC | bar (flexible) | amount in sats (right-aligned).
-  // The bar lives in its own track, so it can never push the number out of the frame.
-  const cols = "grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_auto] items-center gap-x-3 @xl:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto] @xl:gap-x-5";
-  return (
-    <div>
-      <div className={`${cols} border-b-[0.5px] border-rule pb-2`}>
-        <Tag>BTC</Tag>
-        <span aria-hidden="true" />
-        <span className="text-right"><Tag>Satoshis</Tag></span>
-      </div>
-      <ol>
-        {rows.map((r, i) => (
-          <li key={r.btc} className={`${cols} py-1.5`}>
-            <span className="min-w-0 truncate font-sans tabular-nums text-[13px] @xl:text-[15px]">{r.btc}</span>
-            <span className="min-w-0" aria-hidden="true">
-              <span
-                className={`block h-2 ${i === rows.length - 1 ? "bg-accent" : "bg-ink"}`}
-                style={{ width: `${Math.max(2, (8 - i) * 12.5)}%` }}
-              />
-            </span>
-            <span className="text-right font-sans tabular-nums text-[13px] tabular-nums @xl:text-[15px]">{r.sats}</span>
-            {r.note && <span className="col-span-2 col-start-2 text-[12px] text-ink-3">{r.note}</span>}
-          </li>
-        ))}
-      </ol>
-      <p className="mt-4 text-[13px] text-ink-3">Each step down is a factor of ten. Bar length shows the number of digits, not the amount.</p>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 export function NodeNetwork() {
@@ -135,42 +93,6 @@ export function MiningLoop() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-export function HashrateScale() {
-  const units = [
-    { u: "H/s", p: "10⁰", note: "" },
-    { u: "kH/s", p: "10³", note: "" },
-    { u: "MH/s", p: "10⁶", note: "a laptop processor, roughly" },
-    { u: "GH/s", p: "10⁹", note: "" },
-    { u: "TH/s", p: "10¹²", note: "a modern mining machine: hundreds of TH/s" },
-    { u: "PH/s", p: "10¹⁵", note: "" },
-    { u: "EH/s", p: "10¹⁸", note: "the whole Bitcoin network" },
-  ];
-  return (
-    <div>
-      <ol className="grid grid-cols-7 gap-[0.5px] bg-rule">
-        {units.map((x, i) => (
-          <li key={x.u} className={`flex min-h-36 flex-col justify-end p-2 @xl:p-3 ${i === 6 ? "bg-ink text-paper" : "bg-paper-2"}`}>
-            <span
-              aria-hidden="true"
-              className={`mb-auto block w-full ${i === 6 ? "bg-accent" : "bg-ink"}`}
-              style={{ height: `${4 + i * 9}px` }}
-            />
-            <span className="font-sans tabular-nums text-[11px] opacity-70 @xl:text-[12px]">{x.p}</span>
-            <span className="text-[13px] font-semibold @xl:text-[15px]">{x.u}</span>
-          </li>
-        ))}
-      </ol>
-      <ul className="mt-4 grid gap-2 @xl:grid-cols-3">
-        {units.filter((u) => u.note).map((u) => (
-          <li key={u.u} className="text-[13px] text-ink-2">
-            <span className="font-sans tabular-nums text-ink">{u.u}</span> · {u.note}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 export function DifficultyEpochs() {
@@ -206,37 +128,6 @@ export function DifficultyEpochs() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-export function PoolShares() {
-  const miners = ["A", "B", "C", "D", "E", "F"];
-  const shares = [9, 4, 6, 2, 7, 3];
-  const total = shares.reduce((a, b) => a + b, 0);
-  return (
-    <div className="grid gap-6 @2xl:grid-cols-[1fr_auto_1fr] @2xl:items-center">
-      <ul className="space-y-1.5">
-        {miners.map((m, i) => (
-          <li key={m} className="flex items-center gap-3">
-            <span className="w-16 font-sans tabular-nums text-[12px] text-ink-3">miner {m}</span>
-            <span className="flex flex-1 flex-wrap gap-[3px]" role="img" aria-label={`${shares[i]} shares`}>
-              {Array.from({ length: shares[i] }).map((_, j) => (
-                <span key={j} className="h-2.5 w-2.5 bg-ink" />
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div aria-hidden="true" className="hidden text-2xl text-ink-3 @2xl:block"><IconArrowRight /></div>
-      <div className="border-[0.5px] border-rule p-4">
-        <Tag>Pool finds a block</Tag>
-        <p className="mt-3 text-[15px] leading-snug">
-          The reward is split by shares. Miner A submitted {shares[0]} of {total} shares, so it gets{" "}
-          <span className="font-sans tabular-nums text-accent">{Math.round((shares[0] / total) * 100)}%</span>, minus the pool fee.
-        </p>
-        <p className="mt-3 text-[12px] text-ink-3">Example numbers. A share is a hash that meets the pool's easier target.</p>
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 export function ChainOfBlocks() {

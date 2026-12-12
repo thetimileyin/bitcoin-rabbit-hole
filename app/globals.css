@@ -390,6 +390,18 @@ html:has(.search-dialog[open]) {
     transform-origin: left center;
     animation: chart-grow 900ms var(--ease-out) var(--delay, 300ms) backwards;
   }
+  .chart-grow-up {
+    transform-origin: center bottom;
+    animation: chart-grow-up 800ms var(--ease-out) var(--delay, 300ms) backwards;
+  }
+  /* Shares drop into place one by one, like hashes arriving at the pool. */
+  .chart-drop {
+    animation: chart-drop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms) backwards;
+  }
+  /* New text arrives from just below. */
+  .chart-swap {
+    animation: chart-rise 320ms var(--ease-out) backwards;
+  }
   /* Today's dot breathes a few times, then rests. */
   .chart-pulse {
     transform-box: fill-box;
@@ -431,6 +443,12 @@ html:has(.search-dialog[open]) {
 }
 @keyframes chart-grow {
   from { transform: scaleX(0); }
+}
+@keyframes chart-grow-up {
+  from { transform: scaleY(0); }
+}
+@keyframes chart-drop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.4); }
 }
 @keyframes chart-pulse {
   from { opacity: 0.55; transform: scale(1); }

@@ -129,7 +129,7 @@ export const mining: Topic[] = [
       "Hash rate is the speed of mining: how many SHA-256 guesses are made each second. For a single machine it is a specification. For the whole Bitcoin network it is a constantly changing estimate, and a rough measure of how expensive the chain would be to attack.",
     image: {
       figure: "hashrate-scale",
-      alt: "Logarithmic scale of hash rate units from hashes per second up to exahashes per second.",
+      alt: "Hash rate units from one hash a second to zettahashes. Tap a unit to see how long it would take to match one second of the whole network.",
       size: "wide",
     },
     content: [
@@ -204,7 +204,7 @@ export const mining: Topic[] = [
       "Finding a block alone is like winning a lottery: rare and unpredictable. A mining pool combines many miners' hash rate, finds blocks far more often, and pays each member in proportion to the work they contributed.",
     image: {
       figure: "pool-shares",
-      alt: "Diagram of many miners submitting shares to a pool, which assembles a block and splits the reward.",
+      alt: "Six miners send shares to a pool. Find a block to see whose share wins, and how the reward is split by shares.",
       size: "inset",
     },
     content: [

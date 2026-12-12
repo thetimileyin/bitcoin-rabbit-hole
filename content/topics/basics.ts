@@ -168,7 +168,7 @@ export const basics: Topic[] = [
       "A satoshi, or sat, is 0.00000001 bitcoin. It is the smallest amount the Bitcoin blockchain can record, and under the hood it is the only unit the software actually uses.",
     image: {
       figure: "sats-scale",
-      alt: "Scale showing one bitcoin divided by powers of ten down to one satoshi.",
+      alt: "Convert between bitcoin and satoshis. The ladder shows one bitcoin divided by powers of ten down to one satoshi, with your amount's step lit.",
       size: "wide",
     },
     content: [
