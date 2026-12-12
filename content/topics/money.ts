@@ -84,7 +84,7 @@ export const money: Topic[] = [
       "Inflation is the rate at which prices across an economy rise. Seen from the other side, it is the rate at which money loses purchasing power. Small, steady inflation is an explicit goal of most central banks. Large, unpredictable inflation can wipe out savings.",
     image: {
       figure: "purchasing-power",
-      alt: "Chart of the purchasing power of 100 units of money falling over 30 years at 2% and 5% annual inflation.",
+      alt: "What £100 buys as prices rise. Choose an inflation rate and a number of years; the dashed line is the usual 2% target.",
       size: "wide",
     },
     content: [
@@ -146,7 +146,7 @@ export const money: Topic[] = [
       "Sound money is an old idea: money should be hard to create, so that savings keep their value. It was once applied to gold-backed currency. Today it is one of the most common arguments for Bitcoin, and one of the most debated.",
     image: {
       figure: "supply-growth",
-      alt: "How much new supply each money adds a year: gold about 1.7%, Bitcoin about 0.8% and falling to zero, and fiat with no fixed limit.",
+      alt: "How much new supply each money adds a year: gold about 1.7%, Bitcoin about 0.8% now and halving towards zero, fiat with no fixed limit. Pick a year to compare.",
     },
     content: [
       { type: "p", text: "The phrase was common in 19th-century debates over the gold standard. Its supporters argued that if nobody can easily create more money, nobody can quietly dilute everyone else's savings. Opponents argued that a fixed money supply makes economies rigid and recessions worse." },
@@ -192,7 +192,7 @@ export const money: Topic[] = [
       "There will never be more than 21 million bitcoin. That number isn't stored anywhere as a limit. It falls out of a simple rule: the block reward started at 50 BTC and halves every 210,000 blocks, roughly every four years, until it reaches zero.",
     image: {
       figure: "supply-curve",
-      alt: "Chart of total bitcoin supply rising steeply and flattening toward 21 million, with each halving marked.",
+      alt: "Total bitcoin supply, rising steeply and flattening towards 21 million, with today marked. Drag across it to read any year.",
       size: "wide",
     },
     content: [

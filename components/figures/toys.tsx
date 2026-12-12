@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { END, HALVING, LAST_ERA, MAX_SUPPLY, dateAt, heightNow, subsidy, supplyAt } from "./supply";
 
 /* ------------------------------------------------------------------ */
 /* Shared helpers                                                       */
@@ -188,41 +189,7 @@ export function UtxoPicker() {
 /* ------------------------------------------------------------------ */
 /* Supply cap: scrub through the whole issuance schedule.             */
 /* ------------------------------------------------------------------ */
-const HALVING = 210_000;
-const LAST_ERA = 32; // eras 0–32 pay a subsidy; from era 33 it rounds down to zero
-const END = (LAST_ERA + 1) * HALVING;
-const subsidy = (era: number) => Math.floor(5_000_000_000 / 2 ** era);
-function supplyAt(h: number) {
-  let s = 0;
-  for (let e = 0; e <= LAST_ERA; e++) {
-    const start = e * HALVING;
-    if (h <= start) break;
-    s += Math.min(HALVING, h - start) * subsidy(e);
-  }
-  return s;
-}
-const MAX_SUPPLY = supplyAt(END);
 const big = (s: number) => (s / 1e8).toLocaleString("en-US", { maximumFractionDigits: 2 });
-/** Known halving dates; after the last one, ten-minute blocks. */
-const ANCHORS: [number, number][] = [
-  [0, Date.UTC(2009, 0, 3)],
-  [210_000, Date.UTC(2012, 10, 28)],
-  [420_000, Date.UTC(2016, 6, 9)],
-  [630_000, Date.UTC(2020, 4, 11)],
-  [840_000, Date.UTC(2024, 3, 20)],
-];
-function dateAt(h: number) {
-  for (let i = ANCHORS.length - 1; i >= 0; i--) {
-    const [ah, at] = ANCHORS[i];
-    if (h >= ah) {
-      const next = ANCHORS[i + 1];
-      if (next) return at + ((h - ah) / (next[0] - ah)) * (next[1] - at);
-      return at + (h - ah) * 600_000;
-    }
-  }
-  return ANCHORS[0][1];
-}
-const heightNow = () => 840_000 + Math.floor((Date.now() - Date.UTC(2024, 3, 20, 0, 9)) / 600_000);
 
 export function HalvingScrubber() {
   const id = useId();

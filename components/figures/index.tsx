@@ -38,7 +38,7 @@ export const FIGURES: Record<FigureId, ComponentType> = {
   "live-network": LiveNetworkFigure,
   "whitepaper-page": D.WhitepaperPage,
   "note-promise": D.NotePromise,
-  "supply-growth": D.SupplyGrowth,
+  "supply-growth": C.SupplyGrowth,
   "pizza-plaque": P.PizzaPlaque,
 };
 
@@ -59,4 +59,7 @@ export const INTERACTIVE_FIGURES = new Set<FigureId>([
   "retarget-sim",
   "ln-router",
   "payment-journey",
+  "purchasing-power",
+  "supply-curve",
+  "supply-growth",
 ]);

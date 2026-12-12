@@ -362,6 +362,86 @@ html:has(.search-dialog[open]) {
 }
 
 /* =====================================================================
+   Interactive charts: an entrance that plays once on load (CSS, so the
+   finished chart is what renders without it), then JS tweens for changes.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* The grid settles first, then the line draws, then the reading lands. */
+  .chart-fade {
+    animation: chart-fade 600ms var(--ease-out) 250ms backwards;
+  }
+  .chart-draw {
+    stroke-dasharray: 1;
+    animation: chart-draw 1100ms var(--ease-in-out) 380ms backwards;
+  }
+  .chart-area {
+    animation: chart-fade 900ms var(--ease-out) 900ms backwards;
+  }
+  .chart-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chart-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 1250ms backwards;
+  }
+  .chart-rise {
+    animation: chart-rise 500ms var(--ease-out) 1350ms backwards;
+  }
+  /* Bars grow from zero, one after another. */
+  .chart-grow {
+    transform-origin: left center;
+    animation: chart-grow 900ms var(--ease-out) var(--delay, 300ms) backwards;
+  }
+  /* Today's dot breathes a few times, then rests. */
+  .chart-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chart-pulse 2200ms var(--ease-out) 1600ms 3 backwards;
+  }
+  /* The dot you are holding grows a little under the finger. */
+  .chart-grip {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 160ms var(--ease-out);
+  }
+  .chart-grip[data-held] {
+    transform: scale(1.35);
+  }
+  /* Off the scale: the bar keeps pushing at its edge. */
+  .chart-strain {
+    animation: chart-strain 1400ms var(--ease-in-out) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-pulse,
+  .chart-strain {
+    display: none;
+  }
+}
+@keyframes chart-fade {
+  from { opacity: 0; }
+}
+@keyframes chart-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes chart-pop {
+  from { opacity: 0; transform: scale(0); }
+}
+@keyframes chart-rise {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@keyframes chart-grow {
+  from { transform: scaleX(0); }
+}
+@keyframes chart-pulse {
+  from { opacity: 0.55; transform: scale(1); }
+  to { opacity: 0; transform: scale(4.5); }
+}
+@keyframes chart-strain {
+  0%, 100% { transform: translateX(0); opacity: 0.9; }
+  50% { transform: translateX(3px); opacity: 0.4; }
+}
+
+/* =====================================================================
    Topic constellation (header): hover one neighbour, quieten the rest.
    ===================================================================== */
 .tc-node .tc-edge {
