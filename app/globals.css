@@ -510,9 +510,15 @@ html:has(.search-dialog[open]) {
    Category personalities. Same system, different voice.
    ===================================================================== */
 
+/*
+  The band (.cat-header) is an empty layer behind the header; the text over it takes the category's
+  ink through .cat-ink, and the figure only while it sits inside the band (.cat-ink-narrow, phones).
+*/
 /* History: an archive drawer. Dark plate. */
 .cat-header[data-cat="history"] {
   background: #141414;
+}
+.cat-ink[data-cat="history"] {
   color: #ececec;
   --ink: #ececec;
   --ink-2: #c4c4c4;
@@ -521,6 +527,18 @@ html:has(.search-dialog[open]) {
   --paper: #141414;
   --paper-2: #1e1e1e;
   --accent: #ff8a5c;
+}
+@media (width < 64rem) {
+  .cat-ink-narrow[data-cat="history"] {
+    color: #ececec;
+    --ink: #ececec;
+    --ink-2: #c4c4c4;
+    --ink-3: #9c9c9c;
+    --rule: #424242; /* same contrast to the dark paper as #b3b3b3 has to the light paper */
+    --paper: #141414;
+    --paper-2: #1e1e1e;
+    --accent: #ff8a5c;
+  }
 }
 
 /* Technology: engineering paper. */
@@ -565,6 +583,15 @@ html[data-lesson="tldr"] [data-has-tldr] .lesson-full {
 html[data-lesson="tldr"] [data-has-tldr] .lesson-tldr {
   display: block;
 }
+/* On wide screens the figure hangs over the band's edge: give it a solid plate so it reads over any band. */
+@layer base {
+  /* In a layer, so a figure's own background (some are dark plates) still wins. */
+  @media (width >= 64rem) {
+    .lesson-figure > * {
+      background: var(--paper);
+    }
+  }
+}
 /* On narrow screens the figure would sit between the switch and the key points. */
 @media (width < 64rem) {
   html[data-lesson="tldr"] [data-has-tldr] .lesson-figure {
@@ -578,7 +605,7 @@ html[data-lesson="tldr"] [data-has-tldr] .lesson-tldr {
   display: inline;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cat-header[data-cat="privacy"] .redact {
+  .cat-ink[data-cat="privacy"] .redact {
     background: linear-gradient(var(--ink), var(--ink)) no-repeat right / 0% 82%;
     animation: unredact 1100ms var(--ease-in-out) 350ms both;
   }

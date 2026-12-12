@@ -60,77 +60,78 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
   return (
     <ViewTransition key={slug} enter="fall" exit="fall" default="none">
-      <article data-has-tldr={tldr ? "" : undefined}>
+      <article data-has-tldr={tldr ? "" : undefined} className="overflow-x-clip">
         <div className="read-progress" aria-hidden="true" />
         <TrailRecorder slug={slug} />
 
         {/* ------------------------------- Header ------------------------------- */}
-        {/* Everything on this page shares one left edge: the trail, the headline, the standfirst, the body. */}
-        <div className="cat-header" data-cat={topic.category}>
-          <div className="relative mx-auto max-w-[1400px] px-4 pb-12 pt-6 md:px-8 md:pb-16">
-            {/* The corners: where you came from, and (if relevant) that chance brought you here. */}
-            <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
-              <div className="min-w-0 flex-1 basis-[18rem]">
-                <TrailBreadcrumb current={slug} titles={titles} />
+        {/*
+          One grid for the header and the body. Wide screens: the headline and then the lesson run down
+          the left, the figure and then the connections down the right, so the lesson starts right under
+          the headline and the figure hangs over the edge of the category band. Phones: headline, figure,
+          lesson, connections. Everything on the left shares one edge: the trail, the headline, the body.
+        */}
+        <div className="mx-auto max-w-[1400px] px-4 md:px-8">
+          <div className="isolate grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-12 xl:gap-x-16">
+            {/* The category band, full bleed: behind the trail and the headline, and on phones the figure too. */}
+            <div
+              aria-hidden="true"
+              className={`cat-header pointer-events-none -z-10 col-span-full row-start-1 mx-[calc(50%-50vw)] ${fig ? "row-end-4 lg:row-end-3" : "row-end-3"}`}
+              data-cat={topic.category}
+            />
+
+            <div className="cat-ink col-span-full row-start-1 pt-6" data-cat={topic.category}>
+              {/* The corners: where you came from, and (if relevant) that chance brought you here. */}
+              <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <div className="min-w-0 flex-1 basis-[18rem]">
+                  <TrailBreadcrumb current={slug} titles={titles} />
+                </div>
+                <Suspense fallback={null}>
+                  <RandomArrival />
+                </Suspense>
               </div>
-              <Suspense fallback={null}>
-                <RandomArrival />
-              </Suspense>
             </div>
 
-            {/* With a figure, wide screens put it beside the headline so it is there on arrival. */}
-            <header className={`pt-12 md:pt-20 ${fig ? "lg:grid lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16" : ""}`}>
-              <div className={fig ? "lg:col-span-7" : undefined}>
-                <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
-                  <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
-                  {category.name}
-                </Link>
-                <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
-                  <h1
-                    className={`display settle mt-4 max-w-[20ch] leading-[1] ${
-                      fig ? "text-[clamp(2.5rem,7.5vw,4.75rem)] xl:text-[5.25rem]" : "text-[clamp(2.5rem,7.5vw,7rem)]"
-                    }`}
-                  >
-                    <Suspense fallback={<span className="redact">{topic.title}</span>}>
-                      <DecodeTitle title={topic.title} className="redact" />
-                    </Suspense>
-                  </h1>
-                </ViewTransition>
+            <header className={`cat-ink row-start-2 pt-12 md:pt-20 col-span-full ${fig ? "lg:col-[1/span_7] lg:pb-16" : "pb-12 md:pb-16"}`} data-cat={topic.category}>
+              <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
+                <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
+                {category.name}
+              </Link>
+              <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
+                <h1
+                  className={`display settle mt-4 max-w-[20ch] leading-[1] ${
+                    fig ? "text-[clamp(2.5rem,7.5vw,4.75rem)] xl:text-[5.25rem]" : "text-[clamp(2.5rem,7.5vw,7rem)]"
+                  }`}
+                >
+                  <Suspense fallback={<span className="redact">{topic.title}</span>}>
+                    <DecodeTitle title={topic.title} className="redact" />
+                  </Suspense>
+                </h1>
+              </ViewTransition>
 
-                {/* The TL;DR, then the particulars: side by side without a figure, stacked with one. */}
-                <div className={`settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
-                  <div className={fig ? undefined : "lg:col-span-7"}>
-                    {tldr ? <LessonToggle minutes={minutes} tldrMinutes={tldrMinutes} /> : <p className="kicker text-ink-3">TL;DR</p>}
-                    <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
-                      {topic.shortDescription}
-                    </p>
-                  </div>
-                  <dl
-                    className={`flex flex-wrap gap-x-8 gap-y-3 ${
-                      fig ? "" : "lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right"
-                    }`}
-                  >
-                    {/* With a TL;DR, the toggle already shows both reading times. */}
-                    {!tldr && <Meta label="Reading" value={`${minutes} min`} />}
-                    <Meta label="Level" value={topic.difficultyLevel} />
-                    <Meta label="Sources" value={String(topic.sources.length)} />
-                  </dl>
+              {/* The TL;DR, then the particulars: side by side without a figure, stacked with one. */}
+              <div className={`settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
+                <div className={fig ? undefined : "lg:col-span-7"}>
+                  {tldr ? <LessonToggle minutes={minutes} tldrMinutes={tldrMinutes} /> : <p className="kicker text-ink-3">TL;DR</p>}
+                  <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
+                    {topic.shortDescription}
+                  </p>
                 </div>
+                <dl
+                  className={`flex flex-wrap gap-x-8 gap-y-3 ${
+                    fig ? "" : "lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right"
+                  }`}
+                >
+                  {/* With a TL;DR, the toggle already shows both reading times. */}
+                  {!tldr && <Meta label="Reading" value={`${minutes} min`} />}
+                  <Meta label="Level" value={topic.difficultyLevel} />
+                  <Meta label="Sources" value={String(topic.sources.length)} />
+                </dl>
               </div>
-
-              {fig && (
-                <div className="lesson-figure settle-3 mt-12 md:mt-16 lg:col-span-5 lg:mt-12">
-                  <Figure id={fig.figure} caption={fig.alt} />
-                </div>
-              )}
             </header>
-          </div>
-        </div>
 
-        <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-          {/* --------------------------- Body and rail --------------------------- */}
-          <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
-            <div className="min-w-0 lg:col-span-7">
+            {/* --------------------------- Body --------------------------- */}
+            <div className="col-span-full row-start-4 mt-14 min-w-0 md:mt-20 lg:col-[1/span_7] lg:row-start-3">
               <div id="lesson" className="lesson-full scroll-mt-24">
                 <Blocks intro={topic.introduction} blocks={topic.content} />
               </div>
@@ -181,8 +182,18 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               />
             </div>
 
-            {/* The rail: this topic's place in the web, then the list of connections, which stays in view. */}
-            <aside aria-labelledby="conn" className="lg:col-span-4 lg:col-start-9">
+            {/* The right column: the figure, then this topic's place in the web. On phones these split around the lesson. */}
+            <div
+              className={`contents lg:flex lg:flex-col ${
+                fig ? "lg:col-[8/span_5] lg:row-[2/4]" : "lg:col-[9/span_4] lg:row-start-3"
+              }`}
+            >
+              {fig && (
+                <div className="lesson-figure cat-ink-narrow settle-3 col-span-full row-start-3 pb-12 pt-12 md:pb-16 md:pt-16 lg:p-0 lg:pt-32" data-cat={topic.category}>
+                  <Figure id={fig.figure} caption={fig.alt} />
+                </div>
+              )}
+              <aside aria-labelledby="conn" className={`col-span-full row-start-5 mt-14 md:mt-20 ${fig ? "lg:mt-16" : ""}`}>
               <div className="mx-auto w-full max-w-md lg:max-w-none">
                 <TopicConstellation topic={topic} connections={connections} />
               </div>
@@ -195,7 +206,8 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 </div>
                 <EdgeLegend className="mt-6 hidden lg:block" />
               </div>
-            </aside>
+              </aside>
+            </div>
           </div>
 
           {/* ----------------------------- Fall further ----------------------------- */}
