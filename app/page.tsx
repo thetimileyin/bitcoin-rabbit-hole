@@ -294,8 +294,9 @@ export default function Home() {
         id="anywhere"
         label="Anywhere"
         title="Not sure where to begin? Let chance decide."
+        center
         aside={
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <RandomLink className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
               Take me somewhere <IconArrowDownRight className="arrow" />
             </RandomLink>
