@@ -14,16 +14,56 @@ import { BLOCKS_PER_YEAR, HALVING, LAST_ERA, MAX_SUPPLY, dateAt, heightNow, subs
 /* --------------------------- Purchasing power --------------------------- */
 
 const MAX_YEARS = 50;
-const TARGET = 2;
 
-const pounds = (v: number) => `£${v < 10 ? v.toFixed(2) : Math.round(v)}`;
+/**
+ * Each currency's central-bank target and a recent official reading.
+ * UK: ONS CPI, Oct 2022. US: BLS CPI, Jun 2022. Euro area: Eurostat HICP, Oct 2022.
+ * Nigeria: NBS, Dec 2024 (before the 2025 rebasing); CBN band 6 to 9%.
+ * Ghana: GSS, Dec 2022; Bank of Ghana target 8%, plus or minus 2.
+ */
+const CURRENCIES = {
+  GBP: { sym: "£", name: "pounds", target: 2, targetLabel: "2%, the target", peak: 11.1, peakLabel: "11.1%, UK, Oct 2022", max: 12 },
+  USD: { sym: "$", name: "dollars", target: 2, targetLabel: "2%, the target", peak: 9.1, peakLabel: "9.1%, US, Jun 2022", max: 12 },
+  EUR: { sym: "€", name: "euros", target: 2, targetLabel: "2%, the target", peak: 10.6, peakLabel: "10.6%, euro area, Oct 2022", max: 12 },
+  NGN: { sym: "₦", name: "naira", target: 9, targetLabel: "9%, top of the target band", peak: 34.8, peakLabel: "34.8%, Nigeria, Dec 2024", max: 40 },
+  GHS: { sym: "GH₵", name: "cedis", target: 8, targetLabel: "8%, the target", peak: 54.1, peakLabel: "54.1%, Ghana, Dec 2022", max: 60 },
+} as const;
+type Currency = keyof typeof CURRENCIES;
+const CURRENCY_KEY = "brh:currency";
+const EURO_AREA = ["AT", "BE", "HR", "CY", "EE", "FI", "FR", "DE", "GR", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PT", "SK", "SI", "ES"];
+
+/** The reader's saved choice, else a guess from the browser's language, else pounds. */
+function guessCurrency(): Currency {
+  try {
+    const saved = localStorage.getItem(CURRENCY_KEY);
+    if (saved && saved in CURRENCIES) return saved as Currency;
+  } catch {
+    /* storage blocked: fall through to the guess */
+  }
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const region = tag.split("-")[1]?.toUpperCase();
+    if (region === "GB") return "GBP";
+    if (region === "US") return "USD";
+    if (region === "NG") return "NGN";
+    if (region === "GH") return "GHS";
+    if (region && EURO_AREA.includes(region)) return "EUR";
+  }
+  return "GBP";
+}
+
+const pct = (v: number) => `${Number(v.toFixed(1))}%`;
 
 export function PurchasingPower() {
+  const [cur, setCur] = useState<Currency>("GBP");
+  useEffect(() => setCur(guessCurrency()), []);
+  const c = CURRENCIES[cur];
+  const money = (v: number) => (v < 0.005 ? `<${c.sym}0.01` : `${c.sym}${v < 10 ? v.toFixed(2) : Math.round(v)}`);
   const [rate, setRate] = useState(5);
   const [years, setYears] = useState(30);
   const [dragging, setDragging] = useState(false);
 
-  const W = 400, H = 240, L = 34, R = 14, T = 14, B = 30;
+  // Room on the left for the axis label, which is wider for GH₵.
+  const W = 400, H = 240, L = c.sym.length > 1 ? 50 : 34, R = 14, T = 14, B = 30;
   const x = (t: number) => L + (t / MAX_YEARS) * (W - L - R);
   const y = (v: number) => T + (1 - v / 100) * (H - T - B);
   const value = (r: number, t: number) => 100 / Math.pow(1 + r / 100, t);
@@ -38,17 +78,44 @@ export function PurchasingPower() {
   const lost = 100 - now;
   const final = value(rate, years);
 
+  function choose(next: Currency) {
+    setCur(next);
+    setRate((r) => Math.min(r, CURRENCIES[next].max));
+    try {
+      localStorage.setItem(CURRENCY_KEY, next);
+    } catch {
+      /* the choice just won't be remembered */
+    }
+  }
+
   function pick(e: PointerEvent<SVGSVGElement>) {
     setYears(Math.max(1, Math.round(fractionAcross(e, W, L, R) * MAX_YEARS)));
   }
 
   return (
     <div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <span className="meta text-ink-3">What 100 {c.name} buys</span>
+        <div role="group" aria-label="Currency" className="flex border-[0.5px] border-rule">
+          {(Object.keys(CURRENCIES) as Currency[]).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={k === cur}
+              aria-label={CURRENCIES[k].name}
+              onClick={() => choose(k)}
+              className="min-w-9 px-2 py-1.5 font-sans text-[13px] text-ink-2 transition-colors duration-150 aria-pressed:bg-ink aria-pressed:text-paper"
+            >
+              {CURRENCIES[k].sym}
+            </button>
+          ))}
+        </div>
+      </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full cursor-ew-resize touch-pan-y select-none"
         role="img"
-        aria-label={`At ${rate}% inflation a year, £100 buys what about ${pounds(final)} buys today after ${years} years.`}
+        aria-label={`At ${rate}% inflation a year, ${c.sym}100 buys what about ${money(final)} buys today after ${years} years.`}
         onPointerDown={(e) => {
           capture(e);
           setDragging(true);
@@ -63,7 +130,7 @@ export function PurchasingPower() {
           <g key={v}>
             <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="var(--rule)" strokeWidth="0.5" strokeDasharray={v === 0 ? undefined : "2 4"} />
             <text x={L - 6} y={y(v) + 4} textAnchor="end" className="font-sans tabular-nums" fontSize="11" fill="var(--ink-3)">
-              {v === 100 ? "£100" : v}
+              {v === 100 ? `${c.sym}100` : v}
             </text>
           </g>
         ))}
@@ -74,16 +141,23 @@ export function PurchasingPower() {
         ))}
         </g>
 
-        {/* The 2% target, for comparison, whenever another rate is chosen. */}
-        {rate !== TARGET && (
+        {/* The central bank's target, for comparison, whenever another rate is chosen. */}
+        {rate !== c.target && (
           <g className="chart-fade">
-            <path d={path(TARGET)} fill="none" stroke="var(--ink-3)" strokeWidth="1" strokeDasharray="3 3" />
-            <text x={x(MAX_YEARS)} y={y(value(TARGET, MAX_YEARS)) + (rate > TARGET ? 15 : -7)} textAnchor="end" className="font-sans" fontSize="11" fill="var(--ink-3)">
-              2% target
+            <path d={path(c.target)} fill="none" stroke="var(--ink-3)" strokeWidth="1" strokeDasharray="3 3" />
+            <text
+              x={x(MAX_YEARS)}
+              y={Math.min(y(0) - 6, y(value(c.target, MAX_YEARS)) + (rate > c.target ? 15 : -7))}
+              textAnchor="end"
+              className="font-sans"
+              fontSize="11"
+              fill="var(--ink-3)"
+            >
+              {c.target}% target
             </text>
           </g>
         )}
-        {/* The area you lose, filled between the line and £100. */}
+        {/* The area you lose, filled between the line and 100. */}
         <path d={`${path(r)} L${x(MAX_YEARS)},${y(100)} Z`} fill="var(--accent)" fillOpacity="0.07" className="chart-area" />
         <path d={path(r)} pathLength={1} fill="none" stroke="var(--accent)" strokeWidth="2" className="chart-draw" />
 
@@ -102,7 +176,7 @@ export function PurchasingPower() {
           fontWeight="600"
           fill="var(--ink)"
         >
-          {pounds(now)}
+          {money(now)}
         </text>
       </svg>
 
@@ -110,11 +184,11 @@ export function PurchasingPower() {
         <Slider
           label="Inflation"
           value={rate}
-          shown={`${rate}% a year`}
+          shown={`${pct(rate)} a year`}
           min={0.5}
-          max={12}
-          step={0.5}
-          valuetext={`${rate}% a year`}
+          max={c.max}
+          step={0.1}
+          valuetext={`${pct(rate)} a year`}
           onChange={setRate}
         />
         <Slider
@@ -130,17 +204,17 @@ export function PurchasingPower() {
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className={`${chip} border-rule`} aria-pressed={rate === 2} onClick={() => setRate(2)}>
-          2%, the usual target
+        <button type="button" className={`${chip} border-rule`} aria-pressed={rate === c.target} onClick={() => setRate(c.target)}>
+          {c.targetLabel}
         </button>
-        <button type="button" className={`${chip} border-rule`} aria-pressed={rate === 11} onClick={() => setRate(11)}>
-          11%, UK in late 2022
+        <button type="button" className={`${chip} border-rule`} aria-pressed={rate === c.peak} onClick={() => setRate(c.peak)}>
+          {c.peakLabel}
         </button>
       </div>
 
-      <p className="sr-only" aria-live="polite">{`£100 then buys about ${pounds(final)}.`}</p>
+      <p className="sr-only" aria-live="polite">{`${c.sym}100 then buys about ${money(final)}.`}</p>
       <dl className="mt-4 grid grid-cols-3 gap-[0.5px] bg-rule">
-        <Readout label="£100 buys" accent>{pounds(now)}</Readout>
+        <Readout label="Then buys" accent>{money(now)}</Readout>
         <Readout label="Lost">{Math.round(lost)}%</Readout>
         <Readout label="Prices double">{doubling < 10 ? doubling.toFixed(1) : Math.round(doubling)} yrs</Readout>
       </dl>

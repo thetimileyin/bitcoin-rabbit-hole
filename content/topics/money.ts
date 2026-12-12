@@ -84,7 +84,7 @@ export const money: Topic[] = [
       "Inflation is the rate at which prices across an economy rise. Seen from the other side, it is the rate at which money loses purchasing power. Small, steady inflation is an explicit goal of most central banks. Large, unpredictable inflation can wipe out savings.",
     image: {
       figure: "purchasing-power",
-      alt: "What £100 buys as prices rise. Choose an inflation rate and a number of years; the dashed line is the usual 2% target.",
+      alt: "What 100 of your money buys as prices rise. Choose a currency, an inflation rate and a number of years; the dashed line is the central bank's target.",
       size: "wide",
     },
     content: [
