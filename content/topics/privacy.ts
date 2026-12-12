@@ -18,6 +18,8 @@ export const privacy: Topic[] = [
     },
     content: [
       { type: "p", text: "Traditional banking keeps your transactions private from the public but fully visible to the bank and authorities. Bitcoin inverts that. There is no bank collecting your details, but the transaction graph is visible to everyone, including companies that specialise in analysing it." },
+      { type: "h", text: "In plain English" },
+      { type: "p", text: "Using Bitcoin is like writing in a public diary under a pen name. Nobody knows who the pen name is at first. But every entry stays there forever, and the moment one entry gives you away, everyone can read the rest." },
       { type: "h", text: "How identities get linked" },
       { type: "list", items: [
         "**Exchanges.** Most regulated exchanges require identity verification, which ties your name to the addresses you deposit to and withdraw from.",
@@ -25,8 +27,35 @@ export const privacy: Topic[] = [
         "**Spending patterns.** Combining several [[utxos|UTXOs]] in one transaction suggests they share an owner.",
         "**Network leaks.** Wallets that query third-party servers reveal which addresses they care about.",
       ] },
+      { type: "h", text: "A trail, step by step" },
+      { type: "list", ordered: true, items: [
+        "Ama buys bitcoin on an exchange that has a copy of her passport.",
+        "She withdraws it to her own wallet. The exchange records the address it sent to.",
+        "She pays Kofi from that wallet. The payment and her {{change-output|change}} are public on the blockchain.",
+        "Anyone who knows the exchange's records, or just one of Ama's addresses, can now follow the money forward, and Kofi can see what is left in the coin she paid him from.",
+      ] },
       { type: "quote", text: "a new key pair should be used for each transaction", cite: "Bitcoin whitepaper, section 10: Privacy", href: "https://bitcoin.org/bitcoin.pdf" },
       { type: "p", text: "Satoshi's own advice, in the {{whitepaper|whitepaper}}, was to use a fresh address for every payment. The whitepaper also admits that transactions with several inputs reveal common ownership. Privacy in Bitcoin is something you practise, not something you get by default. See [[transaction-privacy|how transaction privacy works]] and [[coinjoin|CoinJoin]]." },
+      { type: "h", text: "Common misunderstandings" },
+      { type: "list", items: [
+        "**“Bitcoin is anonymous.”** It is pseudonymous. Addresses carry no names, but every payment is public and permanent.",
+        "**“Bitcoin is perfect for hiding money.”** The public ledger has helped investigators trace stolen and criminal funds many times.",
+        "**“A new address each time makes me private.”** It helps a lot, but spending patterns, change and exchange records can still link your addresses.",
+        "**“Only people with something to hide want privacy.”** A public balance can show strangers how much you own and where you spend it, which is a safety risk as well as a privacy one.",
+      ] },
+      { type: "h", text: "What it means for you" },
+      { type: "list", items: [
+        "**Assume exchange purchases are tied to your name.** Plan as if anything withdrawn from a verified account is linked to you.",
+        "**Use a fresh address for every payment.** Most modern wallets do this for you. Avoid posting one address for repeated payments.",
+        "**Be careful what you share.** A screenshot of a transaction or an address in a public post can link your whole history.",
+        "**Your own node helps.** Connecting your wallet to your own [[bitcoin-nodes|node]] stops it telling a stranger's server which addresses are yours.",
+      ] },
+    ],
+    tldr: [
+      "Bitcoin is pseudonymous, not anonymous. Addresses carry no names, but every payment is public and permanent.",
+      "Once one address is linked to you, through an exchange, a post or a payment, much of your history can be traced.",
+      "Satoshi's advice was a fresh address for every payment, and most wallets now do that automatically.",
+      "Privacy in Bitcoin is something you practise, and mistakes made today stay on the ledger for good.",
     ],
     interestingFact: {
       text: "Because the ledger is permanent, privacy mistakes are permanent too. A link made today can be analysed with better techniques years from now.",

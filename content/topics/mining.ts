@@ -29,6 +29,9 @@ export const mining: Topic[] = [
     },
     content: [
       { type: "p", text: "The name is a metaphor. Like gold, new bitcoin comes into circulation only by spending real resources, in this case electricity and specialised hardware. Unlike gold, the schedule is fixed in advance: about every ten minutes, one block, with a reward that halves every 210,000 blocks." },
+      { type: "h", text: "In plain English" },
+      { type: "p", text: "Imagine a lottery drawn about every ten minutes. Each ticket costs a little electricity, and miners buy trillions of tickets a second with machines built for nothing else. The winner gets to add the next page to the ledger, and is paid for it." },
+      { type: "p", text: "The lottery is the point. Because winning costs real resources, nobody can cheaply take over the ledger. Because anyone can buy tickets, nobody needs permission to take part." },
       { type: "h", text: "One round of mining" },
       { type: "list", ordered: true, items: [
         "Pick transactions from the queue of unconfirmed ones, usually those paying the highest fee per byte.",
@@ -39,8 +42,30 @@ export const mining: Topic[] = [
       { type: "p", text: "Step 3 is where nearly all the energy goes. There is no shortcut: the only way to find a valid hash is to try enormous numbers of them. How many are tried across the network is the [[hash-rate|hash rate]], and how hard the target is to hit is the [[mining-difficulty|difficulty]]." },
       { type: "h", text: "The reward" },
       { type: "p", text: "The first transaction in every block is the {{coinbase-transaction|coinbase}} transaction, which pays the miner. Since the April 2024 {{halving|halving}} the new-coin part, called the {{block-subsidy|subsidy}}, has been 3.125 BTC per block. Fees are the other part, and as the subsidy shrinks toward zero around 2140, fees are expected to become miners' main income. This schedule is what produces the [[supply-cap|supply cap]]." },
-      { type: "p", text: "Because a single miner might go months without finding a block, most join [[mining-pools|mining pools]] and share rewards in proportion to their work." },
+      { type: "h", text: "A worked example" },
+      { type: "p", text: "Say a miner wins a block. Its coinbase transaction pays it 3.125 new bitcoin, plus the fees of every transaction in the block. Fees vary with demand: usually a small fraction of a bitcoin in total, and more when the network is busy." },
+      { type: "p", text: "The new coins can't be spent straight away. The rules make the miner wait 100 blocks, roughly 17 hours, in case the block is replaced by a competing one. Because a single miner might go months without winning at all, most join [[mining-pools|mining pools]] and share rewards in proportion to their work." },
+      { type: "h", text: "Common misunderstandings" },
+      { type: "list", items: [
+        "**“Miners solve complicated maths problems.”** Not really. They make huge numbers of guesses, hashing the same header with a different number each time. It is hard because it is luck, not cleverness.",
+        "**“Miners control Bitcoin.”** Miners choose which valid transactions go into their blocks and in what order. They can't change the rules, create extra coins or spend anyone else's bitcoin, because nodes would reject the block.",
+        "**“Mining stops when all 21 million are issued.”** Miners will still collect transaction fees, which are expected to become their main income as the subsidy shrinks.",
+        "**“You can mine on a laptop.”** You can, but specialised chips are millions of times faster, so a laptop would earn far less than its electricity costs.",
+      ] },
+      { type: "h", text: "What it means for you" },
+      { type: "list", items: [
+        "**Your fee buys priority.** Miners usually pick the transactions paying the most per byte, so when the network is busy, a higher fee confirms sooner.",
+        "**Confirmations measure work on top of your payment.** Each new block after yours makes reversing it more expensive.",
+        "**You don't need to mine to own bitcoin.** Almost everyone gets bitcoin by buying it or being paid in it.",
+      ] },
       { type: "p", text: "Mining uses a lot of electricity. That cost is what secures the ledger: rewriting history would mean redoing the work. Whether it is worth the energy, and where that energy comes from, is one of the most argued-about questions in Bitcoin." },
+    ],
+    tldr: [
+      "Mining adds new blocks to Bitcoin's ledger, about one every ten minutes.",
+      "Miners hash a block header over and over, making trillions of guesses a second until one falls below the network's target. There is no shortcut.",
+      "The winner is paid in new bitcoin, 3.125 BTC a block since 2024, plus the fees in that block. The new-coin part halves every 210,000 blocks.",
+      "Miners can choose and order transactions but can't break the rules: nodes reject any block that does.",
+      "All that work is what makes rewriting Bitcoin's history impractically expensive.",
     ],
     interestingFact: {
       text: "The first blocks in 2009 were mined on ordinary laptop and desktop processors. Chips built only for Bitcoin mining ({{asic|ASICs}}) began shipping in 2013 and now do essentially all of it.",
