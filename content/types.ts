@@ -54,7 +54,10 @@ export type FigureId =
   | "retarget-sim"
   | "ln-router"
   | "payment-journey"
-  | "live-network";
+  | "live-network"
+  | "whitepaper-page"
+  | "note-promise"
+  | "supply-growth";
 
 /**
  * One glossary entry: a short, sourced definition of a term people look up.

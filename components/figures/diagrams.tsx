@@ -526,3 +526,153 @@ export function PizzaLedger() {
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/** The whitepaper's title page, and what the name on it does and doesn't tell us. */
+export function WhitepaperPage() {
+  const known = [
+    { k: "Name", v: "Satoshi Nakamoto" },
+    { k: "Photo", v: "None ever published" },
+    { k: "Proof of identity", v: "Never proven with Satoshi's keys" },
+  ];
+  return (
+    <div className="mx-auto max-w-lg">
+      <div className="relative overflow-hidden border-[0.5px] border-rule bg-paper px-6 pb-0 pt-8 @xl:px-10 @xl:pt-10">
+        <p className="text-balance text-center text-[17px] font-semibold leading-snug tracking-[-0.01em] @xl:text-[19px]">
+          Bitcoin: A Peer-to-Peer Electronic Cash System
+        </p>
+        <p className="mt-3 text-center text-[14px]">
+          <span className="border-b border-accent pb-0.5">Satoshi Nakamoto</span>
+        </p>
+        <p className="mt-1 text-center font-sans tabular-nums text-[12px] text-ink-3">www.bitcoin.org</p>
+        <p className="mt-6 text-[13px] leading-relaxed text-ink-2">
+          <span className="font-semibold text-ink">Abstract.</span> A purely peer-to-peer version of electronic cash
+          would allow online payments to be sent directly from one party to another without going through a
+          financial institution.
+        </p>
+        {/* The rest of the page, suggested rather than set, fading out. */}
+        <div aria-hidden="true" className="mt-3 space-y-2 pb-8 [mask-image:linear-gradient(to_bottom,black,transparent)]">
+          {[100, 96, 100, 88, 100, 72].map((w, i) => (
+            <span key={i} className="block h-[7px] bg-rule" style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      </div>
+      <dl className="grid gap-[0.5px] border-x-[0.5px] border-b-[0.5px] border-rule bg-rule @xl:grid-cols-3">
+        {known.map((x) => (
+          <div key={x.k} className="bg-paper-2 px-4 py-3">
+            <dt><Tag>{x.k}</Tag></dt>
+            <dd className="mt-1 text-[14px] font-medium leading-snug">{x.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 font-sans tabular-nums text-[12px] text-ink-3">Posted 31 Oct 2008 · 9 pages</p>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/** What a US banknote promised, then and now. The wording is as printed on each note. */
+export function NotePromise() {
+  const notes = [
+    {
+      when: "1922",
+      kind: "Gold certificate",
+      before: "This certifies that there have been deposited in the Treasury of the United States of America ",
+      promise: "ten dollars in gold coin payable to the bearer on demand",
+      after: ".",
+      backed: "Gold held by the Treasury",
+    },
+    {
+      when: "Today",
+      kind: "Federal Reserve note",
+      before: "This note is ",
+      promise: "legal tender for all debts, public and private",
+      after: ".",
+      backed: "The law, and the central bank that manages it",
+    },
+  ];
+  return (
+    <div className="grid gap-4 @2xl:grid-cols-2">
+      {notes.map((n) => (
+        <div key={n.when} className="flex flex-col">
+          <div className="relative flex-1 border-[0.5px] border-rule bg-paper p-2">
+            <div className="flex h-full flex-col border-[0.5px] border-dashed border-rule px-4 py-4">
+              <div className="flex items-baseline justify-between">
+                <Tag>{n.kind}</Tag>
+                <span className="font-sans tabular-nums text-[12px] text-ink-3">{n.when}</span>
+              </div>
+              <p className="mt-5 text-[12px] uppercase leading-relaxed tracking-[0.06em] text-ink-2">
+                {n.before}
+                <span className="text-ink [box-shadow:inset_0_-0.45em_0_color-mix(in_oklab,var(--accent)_22%,transparent)]">{n.promise}</span>
+                {n.after}
+              </p>
+              <div className="mt-auto flex items-end justify-between pt-6">
+                <span aria-hidden="true" className="display text-[2.25rem] leading-none">10</span>
+                <span aria-hidden="true" className="display text-[2.25rem] leading-none">10</span>
+              </div>
+            </div>
+          </div>
+          <p className="mt-3 text-[13px] leading-snug text-ink-2">
+            <span className="text-ink-3">Backed by </span>
+            <span className="text-ink">{n.backed}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/**
+ * Who can make more of each money, and how fast. Bitcoin's rate is protocol fact:
+ * 3.125 BTC a block, about 52,560 blocks a year, on a supply near 20 million.
+ * Gold's is mine output over the above-ground stock, about 3,660 t over 216,000 t in 2024.
+ */
+export function SupplyGrowth() {
+  const MAX = 2; // per cent a year at full width
+  const rows = [
+    { name: "Gold", who: "Anyone with a mine, slowly and at great cost", rate: 1.7, label: "about 1.7% a year" },
+    { name: "Bitcoin", who: "Nobody: the schedule is fixed in the protocol", rate: 0.8, label: "about 0.8% a year", next: 0.4, nextLabel: "0.4% after 2028, zero by about 2140" },
+    { name: "Fiat", who: "The central bank, by decision", rate: null, label: "no fixed limit" },
+  ];
+  return (
+    <div>
+      <Tag>New supply each year</Tag>
+      <ul className="mt-3 divide-y-[0.5px] divide-rule border-y-[0.5px] border-rule">
+        {rows.map((r) => (
+          <li key={r.name} className="py-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p className="text-[17px] font-semibold tracking-[-0.01em]">{r.name}</p>
+              <p className={`font-sans tabular-nums text-[13px] ${r.name === "Bitcoin" ? "text-accent" : "text-ink-2"}`}>{r.label}</p>
+            </div>
+            <p className="mt-1 text-[13px] text-ink-2">{r.who}</p>
+            <div aria-hidden="true" className="relative mt-3 h-3 bg-paper-3/60">
+              {/* Gridlines at 1% and 2%. */}
+              <span className="absolute inset-y-0 left-1/2 w-[0.5px] bg-rule" />
+              {r.rate === null ? (
+                <span className="absolute inset-y-[3px] left-0 right-0 border-y-[0.5px] border-dashed border-ink-3" />
+              ) : (
+                <>
+                  {/* Bitcoin: solid to where it falls in 2028, lighter for the part that halves away. */}
+                  <span
+                    className={`absolute inset-y-0 left-0 ${r.name === "Bitcoin" ? "bg-accent/45" : "bg-ink"}`}
+                    style={{ width: `${(r.rate / MAX) * 100}%` }}
+                  />
+                  {r.next !== undefined && (
+                    <span className="absolute inset-y-0 left-0 bg-accent" style={{ width: `${(r.next / MAX) * 100}%` }} />
+                  )}
+                </>
+              )}
+            </div>
+            {r.nextLabel && <p className="mt-2 font-sans tabular-nums text-[12px] text-ink-3">{r.nextLabel}</p>}
+          </li>
+        ))}
+      </ul>
+      <div aria-hidden="true" className="mt-2 flex justify-between font-sans tabular-nums text-[11px] text-ink-3">
+        <span>0</span>
+        <span>1%</span>
+        <span>2% a year</span>
+      </div>
+    </div>
+  );
+}

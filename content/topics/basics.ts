@@ -58,6 +58,10 @@ export const basics: Topic[] = [
       "The pseudonymous creator of Bitcoin, who wrote the whitepaper and the first software, then disappeared.",
     introduction:
       "Satoshi Nakamoto is the name signed on the Bitcoin {{whitepaper|whitepaper}}. Nobody has publicly proven who used that name. Satoshi wrote the first software, guided the project for about two years, then stopped communicating in 2011.",
+    image: {
+      figure: "whitepaper-page",
+      alt: "The title page of the Bitcoin whitepaper, signed Satoshi Nakamoto, beside what is known of the author: a name, no photo and no proof of identity.",
+    },
     content: [
       { type: "p", text: "Everything we know about Satoshi comes from their writing: the whitepaper, the code, hundreds of forum posts and a set of emails with early contributors. Those texts show someone fluent in cryptography and economics, careful about security, and deliberately private about their identity." },
       { type: "h", text: "The public record" },

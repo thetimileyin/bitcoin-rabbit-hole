@@ -35,6 +35,9 @@ export const FIGURES: Record<FigureId, ComponentType> = {
   "ln-router": T.LnRouter,
   "payment-journey": T.PaymentJourney,
   "live-network": LiveNetworkFigure,
+  "whitepaper-page": D.WhitepaperPage,
+  "note-promise": D.NotePromise,
+  "supply-growth": D.SupplyGrowth,
 };
 
 /** Figures that read best on a dark "artefact" panel in both themes. */

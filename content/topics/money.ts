@@ -11,6 +11,10 @@ export const money: Topic[] = [
       "Money that has value because a government declares it legal tender, not because it can be swapped for gold.",
     introduction:
       "Fiat money is currency backed by government decree rather than by a commodity. Dollars, euros and pounds are all fiat. Their value rests on law, on the institutions that manage them, and on people's confidence that others will keep accepting them.",
+    image: {
+      figure: "note-promise",
+      alt: "A 1922 US gold certificate, payable in gold coin on demand, beside a modern Federal Reserve note, which is simply legal tender.",
+    },
     content: [
       { type: "p", text: "*Fiat* is Latin for “let it be done”. For most of modern history, banknotes were promises: a note could in principle be exchanged for a set amount of gold or silver. Fiat money drops that promise. A central bank manages the money supply directly, aiming for goals such as stable prices and employment." },
       { type: "h", text: "How the world got here" },
@@ -88,7 +92,11 @@ export const money: Topic[] = [
     shortDescription:
       "Money whose supply is hard to expand, so it holds its value over time. Many bitcoiners argue Bitcoin is exactly that.",
     introduction:
-      "“Sound money” is an old idea: money should be hard to create, so that savings keep their value. It was once applied to gold-backed currency. Today it is one of the most common arguments for Bitcoin, and one of the most debated.",
+      "Sound money is an old idea: money should be hard to create, so that savings keep their value. It was once applied to gold-backed currency. Today it is one of the most common arguments for Bitcoin, and one of the most debated.",
+    image: {
+      figure: "supply-growth",
+      alt: "How much new supply each money adds a year: gold about 1.7%, Bitcoin about 0.8% and falling to zero, and fiat with no fixed limit.",
+    },
     content: [
       { type: "p", text: "The phrase was common in 19th-century debates over the gold standard. Its supporters argued that if nobody can easily create more money, nobody can quietly dilute everyone else's savings. Opponents argued that a fixed money supply makes economies rigid and recessions worse." },
       { type: "quote", text: "The root problem with conventional currency is all the trust that's required to make it work.", cite: "Satoshi Nakamoto, P2P Foundation forum, February 2009", href: "https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/" },
