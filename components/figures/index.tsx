@@ -4,6 +4,7 @@ import * as D from "./diagrams";
 import * as C from "./charts";
 import * as I from "./interactive";
 import * as T from "./toys";
+import * as P from "./photos";
 import { LiveNetworkFigure } from "@/components/LivePulse";
 
 export const FIGURES: Record<FigureId, ComponentType> = {
@@ -38,10 +39,14 @@ export const FIGURES: Record<FigureId, ComponentType> = {
   "whitepaper-page": D.WhitepaperPage,
   "note-promise": D.NotePromise,
   "supply-growth": D.SupplyGrowth,
+  "pizza-plaque": P.PizzaPlaque,
 };
 
 /** Figures that read best on a dark "artefact" panel in both themes. */
 export const INK_FIGURES = new Set<FigureId>(["genesis-hex"]);
+
+/** Photographs are labelled as photos, not figures. */
+export const PHOTO_FIGURES = new Set<FigureId>(["pizza-plaque"]);
 
 /** Interactive figures get a different label so people know to touch them. */
 export const INTERACTIVE_FIGURES = new Set<FigureId>([

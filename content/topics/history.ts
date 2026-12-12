@@ -52,12 +52,12 @@ export const history: Topic[] = [
     introduction:
       "In May 2010, a programmer in Florida named Laszlo Hanyecz offered 10,000 bitcoin on a forum to anyone who would get him two pizzas. Someone did. It is remembered as the first well-known exchange of bitcoin for real-world goods, and its anniversary, 22 May, is now Bitcoin Pizza Day.",
     image: {
-      figure: "pizza-ledger",
-      alt: "Ledger-style card: 10,000 BTC in exchange for two pizzas, 22 May 2010.",
-      size: "inset",
+      figure: "pizza-plaque",
+      alt: "The plaque inside a Jacksonville Papa John's that marks 22 May 2010 as the day of the first Bitcoin purchase.",
     },
     content: [
       { type: "p", text: "Laszlo posted his offer on the Bitcointalk forum on 18 May 2010. A few days later, a forum user ordered two pizzas from a chain restaurant to be delivered to Laszlo's home, and received the 10,000 BTC in return. At the time, that was roughly $40." },
+      { type: "figure", figure: "pizza-ledger", caption: "The deal as a receipt: 10,000 BTC for two large pizzas, 22 May 2010." },
       { type: "h", text: "Why it matters" },
       { type: "p", text: "Until then, bitcoin had been swapped for other currencies and traded among enthusiasts, but rarely spent on things. The pizza transaction showed bitcoin working as a means of payment: two strangers on the internet exchanging value with no bank involved." },
       { type: "p", text: "It is often told as a cautionary tale, given what 10,000 bitcoin was later worth. Laszlo has said he does not regret it. Someone had to spend bitcoin for it to become money, and he was also an important early contributor to mining software." },

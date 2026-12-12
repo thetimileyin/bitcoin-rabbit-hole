@@ -57,7 +57,8 @@ export type FigureId =
   | "live-network"
   | "whitepaper-page"
   | "note-promise"
-  | "supply-growth";
+  | "supply-growth"
+  | "pizza-plaque";
 
 /**
  * One glossary entry: a short, sourced definition of a term people look up.

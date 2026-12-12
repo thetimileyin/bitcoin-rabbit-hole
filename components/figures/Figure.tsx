@@ -2,14 +2,14 @@ import type { FigureId } from "@/content/types";
 import { predictions } from "@/content/predictions";
 import { FigureFrame } from "./Frame";
 import { Predict } from "./Predict";
-import { FIGURES, INK_FIGURES, INTERACTIVE_FIGURES } from "./index";
+import { FIGURES, INK_FIGURES, INTERACTIVE_FIGURES, PHOTO_FIGURES } from "./index";
 
 /** One figure, framed, with its guess-first question when it has one. Used for heroes and body figures alike. */
 export function Figure({ id, caption }: { id: FigureId; caption: string }) {
   const F = FIGURES[id];
   const prediction = predictions[id];
   return (
-    <FigureFrame id={`fig-${id}`} caption={caption} tone={INK_FIGURES.has(id) ? "ink" : "plain"} label={id === "live-network" ? "Live" : INTERACTIVE_FIGURES.has(id) ? "Try it" : "Fig."}>
+    <FigureFrame id={`fig-${id}`} caption={caption} tone={INK_FIGURES.has(id) ? "ink" : "plain"} label={id === "live-network" ? "Live" : INTERACTIVE_FIGURES.has(id) ? "Try it" : PHOTO_FIGURES.has(id) ? "Photo" : "Fig."}>
       {prediction ? (
         <Predict prediction={prediction}>
           <F />
