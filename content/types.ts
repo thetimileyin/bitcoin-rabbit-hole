@@ -122,6 +122,11 @@ export interface Topic {
   /** The standfirst: two or three sentences under the title. */
   introduction: string;
   content: Block[];
+  /**
+   * Key points for the TL;DR view: 3 to 5 short sentences that stand on their own.
+   * When present, readers can switch between the full lesson and these points.
+   */
+  tldr?: string[];
   interestingFact: { text: string; source?: Source };
   /** Hero visual. Omit to get the typographic fallback. */
   image?: { figure: FigureId; alt: string; size?: "wide" | "inset" };

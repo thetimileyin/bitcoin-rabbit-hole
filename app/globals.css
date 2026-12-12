@@ -456,6 +456,23 @@ html:has(.search-dialog[open]) {
   border-bottom: 2px dashed var(--accent);
 }
 
+/* Full lesson or TL;DR (components/LessonMode.tsx). Only topics with key points switch. */
+.lesson-tldr {
+  display: none;
+}
+html[data-lesson="tldr"] [data-has-tldr] .lesson-full {
+  display: none;
+}
+html[data-lesson="tldr"] [data-has-tldr] .lesson-tldr {
+  display: block;
+}
+/* On narrow screens the figure would sit between the switch and the key points. */
+@media (width < 64rem) {
+  html[data-lesson="tldr"] [data-has-tldr] .lesson-figure {
+    display: none;
+  }
+}
+
 /* Privacy: the title arrives redacted, then the bar lifts. */
 .redact {
   position: relative;

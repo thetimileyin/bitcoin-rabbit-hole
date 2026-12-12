@@ -75,7 +75,10 @@ export function validateContent(
       t.interestingFact.text,
       ...(t.image ? [t.image.alt] : []),
       ...t.content.flatMap(textsOf),
+      ...(t.tldr ?? []),
     ];
+    if (t.tldr && (t.tldr.length < 3 || t.tldr.length > 5))
+      problems.push(`${t.slug}: TL;DR needs 3 to 5 key points (has ${t.tldr.length})`);
     for (const text of texts) {
       if (/[—–]/.test(text)) problems.push(`${t.slug}: contains an em/en dash: "${text.slice(0, 60)}…"`);
       for (const m of text.matchAll(LINK_RE)) {

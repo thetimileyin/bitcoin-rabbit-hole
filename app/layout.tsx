@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { BloomPointer } from "@/components/BloomPointer";
 import { DepthShade } from "@/components/Depth";
 import { RandomTopics } from "@/components/RandomLink";
+import { LESSON_MODE_SCRIPT } from "@/components/LessonMode";
+import Script from "next/script";
 import { getPublishedTopics } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -35,8 +37,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${interTight.variable} ${schibsted.variable}`}>
+    <html lang="en" className={`${interTight.variable} ${schibsted.variable}`} suppressHydrationWarning>
       <body className="grain min-h-[100dvh] bg-paper text-ink antialiased">
+        {/* Full lesson or TL;DR, decided before paint. See components/LessonMode.tsx. */}
+        <Script id="lesson-mode" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: LESSON_MODE_SCRIPT }} />
         <RandomTopics slugs={getPublishedTopics().map((t) => t.slug)}>
         <a
           href="#main"

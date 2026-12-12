@@ -65,6 +65,13 @@ export const basics: Topic[] = [
       { type: "p", text: "By convention, *Bitcoin* with a capital B is the network and the protocol, and *bitcoin* in lower case is the unit of currency, sometimes written BTC." },
       { type: "p", text: "The system was described in a nine-page paper published in October 2008 by the pseudonymous [[satoshi-nakamoto|Satoshi Nakamoto]]. The network started on 3 January 2009 with the [[genesis-block|genesis block]], and it has been producing blocks ever since." },
     ],
+    tldr: [
+      "Bitcoin is money that no company or government runs. A shared ledger of who owns what is copied across thousands of computers that check each other's work.",
+      "You prove bitcoin is yours with a {{private-key|private key}}. Whoever holds the keys controls the coins, so the {{seed-phrase|seed phrase}} that backs them up is everything.",
+      "Payments go straight from one person to another. Miners add them to the ledger about every ten minutes, and once confirmed they can't be reversed.",
+      "There will only ever be 21 million bitcoin, and each one divides into 100 million [[satoshi-unit|satoshis]], so you never need to buy a whole one.",
+      "It isn't anonymous: every payment is public and permanent. And the price can rise or fall sharply in a short time.",
+    ],
     interestingFact: {
       text: "The {{whitepaper|whitepaper}} never uses the word “blockchain”. It describes a “chain of blocks”, and the single word only became common years later.",
       source: WHITEPAPER,

@@ -8,6 +8,7 @@ import { Blocks } from "@/components/Blocks";
 import { Figure } from "@/components/figures/Figure";
 import { RandomArrival } from "@/components/RandomArrival";
 import { DecodeTitle } from "@/components/DecodeTitle";
+import { LessonToggle, ReadFullLesson } from "@/components/LessonMode";
 import { RandomLink } from "@/components/RandomLink";
 import { RichText } from "@/components/RichText";
 import { TopicConstellation } from "@/components/TopicConstellation";
@@ -54,10 +55,12 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   const minutes = readingTime(topic);
   const titles = Object.fromEntries(getPublishedTopics().map((t) => [t.slug, t.shortTitle]));
   const fig = topic.image;
+  const tldr = topic.tldr;
+  const tldrMinutes = tldr ? Math.max(1, Math.round(tldr.join(" ").split(/\s+/).length / 200)) : 0;
 
   return (
     <ViewTransition key={slug} enter="fall" exit="fall" default="none">
-      <article>
+      <article data-has-tldr={tldr ? "" : undefined}>
         <div className="read-progress" aria-hidden="true" />
         <TrailRecorder slug={slug} />
 
@@ -97,7 +100,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 {/* The TL;DR, then the particulars: side by side without a figure, stacked with one. */}
                 <div className={`settle-2 mt-10 grid gap-8 border-t-[0.5px] border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
                   <div className={fig ? undefined : "lg:col-span-7"}>
-                    <p className="kicker text-ink-3">TL;DR</p>
+                    {tldr ? <LessonToggle minutes={minutes} tldrMinutes={tldrMinutes} /> : <p className="kicker text-ink-3">TL;DR</p>}
                     <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
                       {topic.shortDescription}
                     </p>
@@ -107,7 +110,8 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                       fig ? "" : "lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right"
                     }`}
                   >
-                    <Meta label="Reading" value={`${minutes} min`} />
+                    {/* With a TL;DR, the toggle already shows both reading times. */}
+                    {!tldr && <Meta label="Reading" value={`${minutes} min`} />}
                     <Meta label="Level" value={topic.difficultyLevel} />
                     <Meta label="Sources" value={String(topic.sources.length)} />
                   </dl>
@@ -115,7 +119,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               </div>
 
               {fig && (
-                <div className="settle-3 mt-12 md:mt-16 lg:col-span-5 lg:mt-12">
+                <div className="lesson-figure settle-3 mt-12 md:mt-16 lg:col-span-5 lg:mt-12">
                   <Figure id={fig.figure} caption={fig.alt} />
                 </div>
               )}
@@ -127,7 +131,27 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           {/* --------------------------- Body and rail --------------------------- */}
           <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-x-8">
             <div className="min-w-0 lg:col-span-7">
-              <Blocks intro={topic.introduction} blocks={topic.content} />
+              <div id="lesson" className="lesson-full scroll-mt-24">
+                <Blocks intro={topic.introduction} blocks={topic.content} />
+              </div>
+              {tldr && (
+                <section aria-label="TL;DR" className="lesson-tldr">
+                  <p className="kicker text-ink-3">The short version</p>
+                  <ol className="mt-6 space-y-6">
+                    {tldr.map((point, i) => (
+                      <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-1 border-t-[0.5px] border-rule pt-5">
+                        <span aria-hidden="true" className="pt-[0.3em] font-sans tabular-nums text-[13px] text-accent">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <p className="text-pretty font-sans text-[1.25rem] leading-[1.45] tracking-[-0.01em] md:text-[1.375rem]">
+                          <RichText text={point} />
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                  <ReadFullLesson />
+                </section>
+              )}
 
               {/* Curiosity */}
               <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:p-10">
