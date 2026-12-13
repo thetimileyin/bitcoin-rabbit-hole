@@ -168,7 +168,7 @@ export default function ContributePage() {
         label="Code and content"
         title="Prefer to send changes directly?"
         aside={
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="press group flex items-center gap-3 whitespace-nowrap border-[0.5px] border-rule px-6 py-4 text-[16px] bloom">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-5 py-3.5 text-[15px] bloom">
             View the repository <IconArrowUpRight className="arrow" />
           </a>
         }

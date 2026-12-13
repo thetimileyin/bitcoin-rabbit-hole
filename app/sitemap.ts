@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedTopics } from "@/lib/content";
 import { absolute, LAUNCH_REVIEW } from "@/lib/site";
 
-/** Every public page. "Your fall" and "Take me somewhere" are personal or random, so they stay out. */
+/** Every public page. "Your fall" and "Fall in" are personal or random, so they stay out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: absolute("/"), priority: 1 },

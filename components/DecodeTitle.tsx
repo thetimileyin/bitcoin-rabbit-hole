@@ -9,7 +9,7 @@ const NOISE = 300;
 const DECODE = 900;
 
 /**
- * A topic title that, when you arrive via "Take me somewhere", starts as
+ * A topic title that, when you arrive via "Fall in", starts as
  * scrambled hash characters and decodes left to right, without moving a line.
  * Any other arrival, or reduced motion, shows the title as plain text.
  */

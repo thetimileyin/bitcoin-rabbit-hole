@@ -17,7 +17,7 @@ export default function NotFound() {
           Browse all topics
         </Link>
         <RandomLink className="press group bg-ink px-5 py-3 text-paper bloom">
-          Take me somewhere <IconArrowDownRight className="arrow" />
+          Fall in <IconArrowDownRight className="arrow" />
         </RandomLink>
       </div>
     </section>

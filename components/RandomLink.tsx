@@ -50,7 +50,7 @@ export function useRandom() {
 }
 
 /**
- * "Take me somewhere": goes straight to a random topic, whose headline then decodes on arrival.
+ * "Fall in": goes straight to a random topic, whose headline then decodes on arrival.
  * The first time, it asks two quick questions so the pick suits what the visitor knows.
  * After that the choice is made (and prefetched) as the pointer or focus arrives, so the click
  * itself has nothing left to wait for. Without JavaScript the link still works through /random.

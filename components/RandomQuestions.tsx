@@ -5,7 +5,7 @@ import { IconArrowDownRight, IconClose } from "@/components/icons";
 import { INTERESTS, LEVELS, readCompass, writeCompass, type Interest, type Level } from "@/lib/compass";
 
 /**
- * Two quick questions before the first "Take me somewhere": how much you know, and what you are
+ * Two quick questions before the first "Fall in": how much you know, and what you are
  * curious about. Both are optional; "Skip, surprise me" skips them and keeps the pick fully random.
  */
 export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onClose: () => void; onDone: () => void }) {
@@ -139,7 +139,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
             type="submit"
             className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom"
           >
-            Take me somewhere <IconArrowDownRight className="arrow" />
+            Fall in <IconArrowDownRight className="arrow" />
           </button>
         </div>
       </form>

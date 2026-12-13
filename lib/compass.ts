@@ -1,5 +1,5 @@
 /**
- * "Take me somewhere", pointed: two answers (how much you know, what you are curious about)
+ * "Fall in", pointed: two answers (how much you know, what you are curious about)
  * that steer the random pick, so a newcomer is not dropped into Lightning invoices.
  * Remembered in localStorage; changed from the "Landed at random" note on a topic.
  */

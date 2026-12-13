@@ -14,7 +14,7 @@ const PAGES: SearchDoc[] = [
   { kind: "page", title: "Find the thread", href: "/play", where: "Page", summary: "A game: get from one topic to another through the links between them.", aka: ["game", "play", "puzzle"] },
   { kind: "page", title: "Your fall", href: "/fall", where: "Page", summary: "The topics you have read so far, as a path.", aka: ["history", "progress", "trail"] },
   { kind: "page", title: "Contribute", href: "/contribute", where: "Page", summary: "Report an error, suggest a source, a connection or a topic.", aka: ["help", "mistake", "correction", "github"] },
-  { kind: "page", title: "Take me somewhere", href: "/random", where: "Page", summary: "Drop into a random topic.", aka: ["random", "surprise me"] },
+  { kind: "page", title: "Fall in", href: "/random", where: "Page", summary: "Drop into a random topic.", aka: ["random", "surprise me", "take me somewhere"] },
 ];
 
 export function GET() {

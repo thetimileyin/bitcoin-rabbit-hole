@@ -3,7 +3,7 @@ import { RandomDiscovery } from "@/components/RandomDiscovery";
 import { getPublishedTopics } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Take me somewhere",
+  title: "Fall in",
   robots: { index: false },
 };
 

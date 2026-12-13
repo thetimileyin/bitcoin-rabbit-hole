@@ -7,7 +7,7 @@ import { RandomLink, useRandom } from "@/components/RandomLink";
 import { useSearchParams } from "next/navigation";
 
 /**
- * Shown when a visitor landed here via "Take me somewhere".
+ * Shown when a visitor landed here via "Fall in".
  * A quiet note on the same row as "Your trail", so it never pushes the title down.
  */
 export function RandomArrival() {

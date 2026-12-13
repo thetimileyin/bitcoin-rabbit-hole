@@ -146,7 +146,7 @@ export function YourFall({
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
           <RandomLink className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
-            Take me somewhere <IconArrowDownRight className="arrow" />
+            Fall in <IconArrowDownRight className="arrow" />
           </RandomLink>
           <Link href="/topics/pizza-transaction" className="press group border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
             Start at the pizza <IconArrowRight className="arrow" />

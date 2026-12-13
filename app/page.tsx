@@ -94,18 +94,15 @@ export default function Home() {
           want to fall?
         </h1>
         <div className="settle-2 mt-10 flex flex-col gap-10 border-t-[0.5px] border-rule pt-8 md:mt-14 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-[34ch] text-pretty font-sans text-[1.375rem] leading-[1.4] text-ink-2 md:text-[1.625rem]">
+          <p className="max-w-[38ch] text-pretty font-sans text-[1.125rem] leading-[1.5] text-ink-2 md:text-[1.25rem]">
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
-          <div className="settle-3 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <RandomLink className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-7 py-5 text-[17px] font-medium text-paper bloom">
-              Take me somewhere <IconArrowDownRight className="arrow" />
+          <div className="settle-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
+              Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/start" className="group whitespace-nowrap text-[16px] text-ink underline decoration-accent underline-offset-[6px] hover:text-accent">
+            <Link href="/start" className="group whitespace-nowrap text-[15px] text-ink underline decoration-accent underline-offset-[6px] hover:text-accent">
               New to Bitcoin? Start here <IconArrowRight className="arrow" />
-            </Link>
-            <Link href="/map" className="group whitespace-nowrap text-[16px] text-ink-2 underline decoration-rule underline-offset-[6px] hover:text-ink hover:decoration-ink">
-              or open the map <IconArrowUpRight className="arrow" />
             </Link>
           </div>
         </div>
@@ -316,10 +313,10 @@ export default function Home() {
         center
         aside={
           <div className="flex flex-wrap justify-center gap-3">
-            <RandomLink className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-6 py-4 text-[16px] font-medium text-paper bloom">
-              Take me somewhere <IconArrowDownRight className="arrow" />
+            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
+              Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/play" className="press group flex items-center gap-3 whitespace-nowrap border-[0.5px] border-rule px-6 py-4 text-[16px] bloom">
+            <Link href="/play" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-5 py-3.5 text-[15px] bloom">
               Find the thread <IconArrowRight className="arrow" />
             </Link>
           </div>
