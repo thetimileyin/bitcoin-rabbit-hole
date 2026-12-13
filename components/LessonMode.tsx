@@ -46,7 +46,7 @@ export function LessonToggle({ minutes, tldrMinutes }: { minutes: number; tldrMi
     { id: "tldr", label: "TL;DR", time: tldrMinutes },
   ];
   return (
-    <div role="group" aria-label="How to read this topic" className="inline-flex border-2 border-rule p-0.5">
+    <div role="group" aria-label="How to read this topic" className="inline-flex border border-rule p-0.5">
       {options.map((o) => {
         const on = mode === o.id;
         return (

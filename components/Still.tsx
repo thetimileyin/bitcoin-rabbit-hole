@@ -12,7 +12,7 @@ export function Still({ slug, sizes, className = "" }: { slug: string; sizes: st
   const light = getImageProps({ ...common, src: `/stills/${slug}.jpg` }).props;
   const dark = getImageProps({ ...common, src: `/stills/${slug}-dark.jpg` }).props;
   return (
-    <picture className={`block overflow-hidden border-2 border-rule bg-paper ${className}`}>
+    <picture className={`block overflow-hidden border border-rule bg-paper ${className}`}>
       <source media="(prefers-color-scheme: dark)" srcSet={dark.srcSet} sizes={sizes} />
       <img {...light} alt="" loading="lazy" className="block aspect-[4/3] h-auto w-full scale-[1.4] object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.48] motion-reduce:transition-none" />
     </picture>

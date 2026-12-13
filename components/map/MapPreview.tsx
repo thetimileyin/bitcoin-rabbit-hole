@@ -137,7 +137,7 @@ export function MapPreview({
       <Link href="/map" aria-label="Open the exploration map" className="absolute inset-0 sm:hidden" />
       </div>
       {/* Anchored caption: a hairline under the map, counts left, prompt (or the hovered topic) right. */}
-      <div className="meta -mt-2 flex min-h-11 items-center justify-between gap-4 border-t-2 border-rule pt-3 text-ink-3" aria-live="polite">
+      <div className="meta -mt-2 flex min-h-11 items-center justify-between gap-4 border-t border-rule pt-3 text-ink-3" aria-live="polite">
         <span>
           {nodes.length} topics · {edges.length} links
         </span>

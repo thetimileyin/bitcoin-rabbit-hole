@@ -52,7 +52,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
     }
     case "quote":
       return (
-        <figure className="my-12 border-l-2 border-accent pl-6">
+        <figure className="my-12 border-l border-accent pl-6">
           {/* Instrument Serif, with the opening quote mark hung outside the text edge. */}
           <blockquote className="font-serif text-[1.875rem] italic leading-[1.12] -indent-[0.42em] text-pretty md:text-[2.375rem]">
             “{b.text}”
@@ -70,13 +70,13 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "compare":
       return (
-        <div className="my-10 grid gap-[2px] bg-rule font-sans sm:grid-cols-2">
+        <div className="my-10 grid gap-px bg-rule font-sans sm:grid-cols-2">
           {b.columns.map((c) => (
             <div key={c.title} className="bg-paper p-5 md:p-6">
               <h3 className="text-[15px] font-semibold tracking-[-0.01em]">{c.title}</h3>
               <ul className="mt-4 space-y-3">
                 {c.points.map((p, i) => (
-                  <li key={i} className="border-t-2 border-rule pt-3 text-[15px] leading-relaxed text-ink-2">
+                  <li key={i} className="border-t border-rule pt-3 text-[15px] leading-relaxed text-ink-2">
                     <RichText text={p} />
                   </li>
                 ))}
@@ -104,7 +104,7 @@ function BlockView({ block: b, first }: { block: Block; first: boolean }) {
       );
     case "definition":
       return (
-        <div className="my-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y-2 border-rule py-4 font-sans">
+        <div className="my-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-rule py-4 font-sans">
           <span className="text-[1.25rem] font-semibold tracking-[-0.02em]">{b.term}</span>
           <span className="break-all font-sans tabular-nums text-[15px] text-ink-2">{b.text}</span>
         </div>

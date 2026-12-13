@@ -118,7 +118,7 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
   return (
     <div ref={bar} className="settle-3">
       {/* Sticky everywhere. On phones its top is pulled up so the filter row tucks behind the header and only the letters stay. */}
-      <div ref={sticky} className="sticky top-[var(--gloss-top)] z-30 -mx-4 mt-10 border-b-2 border-rule bg-paper px-4 py-4 [--gloss-top:-8px] md:-mx-8 md:px-8 md:[--gloss-top:4rem]">
+      <div ref={sticky} className="sticky top-[var(--gloss-top)] z-30 -mx-4 mt-10 border-b border-rule bg-paper px-4 py-4 [--gloss-top:-8px] md:-mx-8 md:px-8 md:[--gloss-top:4rem]">
         <div className="flex items-center gap-6">
         <div className="relative flex-1 md:max-w-80">
           <label htmlFor={`${id}-q`} className="sr-only">Filter the glossary</label>
@@ -132,7 +132,7 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
             placeholder="Filter terms"
             autoComplete="off"
             spellCheck={false}
-            className="w-full border-2 border-rule bg-paper py-2.5 pl-10 pr-10 text-[16px] text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-search-cancel-button]:hidden"
+            className="w-full border border-rule bg-paper py-2.5 pl-10 pr-10 text-[16px] text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-search-cancel-button]:hidden"
           />
           {q && (
             <button
@@ -195,7 +195,7 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
               id={anchor(L)}
               data-letter={L}
               aria-labelledby={`${id}-${L}`}
-              className="grid scroll-mt-9 border-b-2 border-rule py-8 last:border-b-0 md:scroll-mt-[112px] md:grid-cols-12 md:gap-8 md:py-10"
+              className="grid scroll-mt-9 border-b border-rule py-8 last:border-b-0 md:scroll-mt-[112px] md:grid-cols-12 md:gap-8 md:py-10"
             >
               <h2
                 id={`${id}-${L}`}
@@ -216,7 +216,7 @@ export function GlossaryList({ entries }: { entries: GlossaryEntry[] }) {
 
 function Entry({ e, jump }: { e: GlossaryEntry; jump: (slug: string) => (ev: React.MouseEvent) => void }) {
   return (
-    <li id={e.slug} className="gloss-entry grid scroll-mt-12 gap-2 border-b-2 border-rule py-6 first:pt-4 last:border-b-0 md:scroll-mt-[124px] md:grid-cols-[minmax(0,14rem)_1fr] md:gap-10 md:first:pt-2">
+    <li id={e.slug} className="gloss-entry grid scroll-mt-12 gap-2 border-b border-rule py-6 first:pt-4 last:border-b-0 md:scroll-mt-[124px] md:grid-cols-[minmax(0,14rem)_1fr] md:gap-10 md:first:pt-2">
       <div>
         <h3 className="text-[1.25rem] font-semibold leading-snug tracking-[-0.02em]">
           <a href={`#${e.slug}`} className="gloss-name hover:text-accent">{e.term}</a>

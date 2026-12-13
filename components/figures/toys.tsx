@@ -35,7 +35,7 @@ function Cell({ label, children, live }: { label: string; children: ReactNode; l
   );
 }
 
-const btnQuiet = "press border-2 border-rule px-4 py-2.5 text-[14px] bloom disabled:opacity-40";
+const btnQuiet = "press border border-rule px-4 py-2.5 text-[14px] bloom disabled:opacity-40";
 const btnSolid = "press bg-ink px-4 py-2.5 text-[14px] font-medium text-paper bloom disabled:opacity-40";
 
 /* ------------------------------------------------------------------ */
@@ -101,7 +101,7 @@ export function UtxoPicker() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(c.id)}
-                className={`press flex h-full w-full flex-col items-start gap-1 border-2 px-3 py-3 text-left transition-colors ${
+                className={`press flex h-full w-full flex-col items-start gap-1 border px-3 py-3 text-left transition-colors ${
                   on ? "border-ink bg-ink text-paper" : "border-rule bg-paper hover:bg-paper-2"
                 }`}
               >
@@ -113,7 +113,7 @@ export function UtxoPicker() {
         })}
       </ul>
 
-      <div className="mt-5 border-2 border-rule bg-paper p-4 @2xl:p-5" aria-live="polite">
+      <div className="mt-5 border border-rule bg-paper p-4 @2xl:p-5" aria-live="polite">
         {!result && <p className="text-[15px] text-ink-2">Pick the coins you want to spend.</p>}
         {result && !result.ok && (
           <p className="text-[15px] text-ink-2">
@@ -154,7 +154,7 @@ export function UtxoPicker() {
                     <span className="font-sans tabular-nums">{btc(result.change)} BTC</span>
                   </li>
                 )}
-                <li className="flex justify-between gap-4 border-t-2 border-rule pt-1 text-accent">
+                <li className="flex justify-between gap-4 border-t border-rule pt-1 text-accent">
                   <span>Fee to the miner</span>
                   <span className="font-sans tabular-nums">{sats(result.fee)} sats</span>
                 </li>
@@ -262,7 +262,7 @@ export function HalvingScrubber() {
         <button type="button" className={btnQuiet} onClick={() => setH(END)}>The last coin</button>
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 gap-[2px] bg-rule @xl:grid-cols-4">
+      <dl className="mt-5 grid grid-cols-2 gap-px bg-rule @xl:grid-cols-4">
         <Cell label="Block">{sats(h)}</Cell>
         <Cell label="Around">{year}</Cell>
         <Cell label="Reward" live>{reward ? `${btc(reward)} BTC` : "fees only"}</Cell>
@@ -335,7 +335,7 @@ export function RetargetSim() {
         </button>
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 gap-[2px] bg-rule @xl:grid-cols-4">
+      <dl className="mt-5 grid grid-cols-2 gap-px bg-rule @xl:grid-cols-4">
         <Cell label="Hash rate">{Math.round(hash)}%</Cell>
         <Cell label="Difficulty">{(diff / 100).toFixed(2)}×</Cell>
         <Cell label="A block every" live>{blockMin.toFixed(1)} min</Cell>
@@ -344,14 +344,14 @@ export function RetargetSim() {
 
       {/* Periods so far: bar height is how long each took. The line is the two-week target. */}
       <div className="mt-6" aria-hidden="true">
-        <div className="relative flex h-36 items-end gap-2 border-b-2 border-rule">
+        <div className="relative flex h-36 items-end gap-2 border-b border-rule">
           <div className="absolute inset-x-0 border-t border-dashed border-accent" style={{ bottom: `${(14 / maxDays) * 100}%` }}>
             <span className="meta absolute right-0 -translate-y-full pb-1 text-accent">14 days</span>
           </div>
           {bars.map((b, i) => (
             <div key={i} className="relative flex h-full max-w-14 flex-1 items-end">
               <div
-                className={`w-full transition-[height] duration-300 ${b.done ? "bg-ink" : "border-2 border-dashed border-ink-3"}`}
+                className={`w-full transition-[height] duration-300 ${b.done ? "bg-ink" : "border border-dashed border-ink-3"}`}
                 style={{ height: `${Math.max(2, (b.days / maxDays) * 100 * (b.done ? 1 : running ? progress! : 1))}%` }}
               />
             </div>
@@ -572,7 +572,7 @@ export function LnRouter() {
                   <span className="font-sans tabular-nums text-ink-2">{sats(c.balB)}</span> {LN_NAME[c.b]}
                 </span>
               </div>
-              <div className="mt-1 flex h-2 border-2 border-rule" aria-hidden="true">
+              <div className="mt-1 flex h-2 border border-rule" aria-hidden="true">
                 <div className="bg-ink transition-[width] duration-500 ease-[var(--ease-out)]" style={{ width: `${(c.balA / cap) * 100}%` }} />
                 <div className="flex-1 bg-accent/70" />
               </div>
@@ -697,7 +697,7 @@ export function GenesisDecoder() {
           <button
             type="button"
             onClick={decodeAll}
-            className="press mt-5 border-2 border-[#ececec]/40 px-4 py-2.5 text-[14px] text-[#ececec] hover:border-[#ff8a5c] hover:text-[#ff8a5c]"
+            className="press mt-5 border border-[#ececec]/40 px-4 py-2.5 text-[14px] text-[#ececec] hover:border-[#ff8a5c] hover:text-[#ff8a5c]"
           >
             Decode it all
           </button>
@@ -851,7 +851,7 @@ export function PaymentJourney() {
               ))}
             </div>
           </fieldset>
-          <dl className="mt-5 grid grid-cols-2 gap-[2px] bg-rule @xl:grid-cols-3">
+          <dl className="mt-5 grid grid-cols-2 gap-px bg-rule @xl:grid-cols-3">
             <Cell label="You send">{sats(amount)} sats</Cell>
             <Cell label="Size">{TX_VB} vB</Cell>
             <Cell label="Fee">{sats(LEVELS[level].rate * TX_VB)} sats</Cell>
@@ -898,7 +898,7 @@ export function PaymentJourney() {
         <div className="mt-6">
           <div className="flex items-center gap-2" aria-hidden="true">
             {Array.from({ length: 6 }, (_, i) => (
-              <span key={i} className={`h-8 flex-1 border-2 transition-colors duration-300 ${i < j.confs ? (i === 0 ? "border-accent bg-accent" : "border-ink bg-ink") : "border-dashed border-ink-3"}`} />
+              <span key={i} className={`h-8 flex-1 border transition-colors duration-300 ${i < j.confs ? (i === 0 ? "border-accent bg-accent" : "border-ink bg-ink") : "border-dashed border-ink-3"}`} />
             ))}
           </div>
           <p className="meta mt-2 flex justify-between text-ink-3" aria-hidden="true">
@@ -922,21 +922,21 @@ export function PaymentJourney() {
 
       {j.stage === "done" && (
         <div className="mt-6">
-          <dl className="grid grid-cols-2 gap-[2px] bg-rule @xl:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px bg-rule @xl:grid-cols-4">
             <Cell label="1 confirmation">{hours(j.firstConf!)}</Cell>
             <Cell label="6 confirmations">{hours(j.minutes)}</Cell>
             <Cell label="Fee paid">{sats(fee)} sats</Cell>
             <Cell label="Passed over">{j.passed} {j.passed === 1 ? "block" : "blocks"}</Cell>
           </dl>
           <h4 className="meta mt-8 text-ink-3">The same {sats(amount)} sats, three ways</h4>
-          <ul className="mt-3 border-t-2 border-rule text-[14px] leading-relaxed">
-            <li className="grid gap-1 border-b-2 border-rule py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
+          <ul className="mt-3 border-t border-rule text-[14px] leading-relaxed">
+            <li className="grid gap-1 border-b border-rule py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
               <span className="font-medium text-ink">On-chain</span>
               <span className="text-ink-2">
                 What you just did: {hours(j.firstConf!)} to the first confirmation, a fee of {sats(fee)} sats that doesn’t grow with the amount, and nobody can block it.
               </span>
             </li>
-            <li className="grid gap-1 border-b-2 border-rule py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
+            <li className="grid gap-1 border-b border-rule py-3 @xl:grid-cols-[9rem_1fr] @xl:gap-6">
               <span className="font-medium text-ink">Lightning</span>
               <span className="text-ink-2">
                 Usually settles in under a second, for a fee that is often a few sats, through channels that were opened on-chain earlier. It needs a route with enough balance along the way.

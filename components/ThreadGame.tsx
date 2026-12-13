@@ -149,12 +149,12 @@ export function ThreadGame({
       </p>
 
       {/* The pair */}
-      <div className="mt-10 grid border-2 border-rule sm:grid-cols-2">
+      <div className="mt-10 grid border border-rule sm:grid-cols-2">
         {[
           ["From", start],
           ["To", goal],
         ].map(([k, s], i) => (
-          <div key={k} className={`min-w-0 px-4 py-4 md:px-5 ${i ? "border-t-2 border-rule sm:border-l-2 sm:border-t-0" : ""}`}>
+          <div key={k} className={`min-w-0 px-4 py-4 md:px-5 ${i ? "border-t border-rule sm:border-l sm:border-t-0" : ""}`}>
             <p className="meta flex items-center gap-2 text-ink-3">
               {k}
               {i === 1 && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />}
@@ -179,7 +179,7 @@ export function ThreadGame({
                 {options.map((o) => {
                   const isGoal = o.slug === goal;
                   return (
-                    <li key={o.slug} className="border-t-2 border-rule">
+                    <li key={o.slug} className="border-t border-rule">
                       <button
                         type="button"
                         onClick={() => go(o.slug)}
@@ -215,7 +215,7 @@ export function ThreadGame({
                       {via(list[i - 1], s)}
                     </p>
                   )}
-                  <Link href={`/topics/${s}`} className="group flex items-baseline gap-4 border-t-2 border-rule py-2.5">
+                  <Link href={`/topics/${s}`} className="group flex items-baseline gap-4 border-t border-rule py-2.5">
                     <span className="meta w-5 shrink-0 text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-[1.125rem] font-medium leading-snug tracking-[-0.01em] transition-colors group-hover:text-accent">
                       {bySlug.get(s)!.title}
@@ -226,7 +226,7 @@ export function ThreadGame({
             </ol>
           )}
 
-          <div className="mt-6 flex flex-wrap gap-2 border-t-2 border-rule pt-5">
+          <div className="mt-6 flex flex-wrap gap-2 border-t border-rule pt-5">
             {done ? (
               <button type="button" onClick={newPair} className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
                 Play again <IconArrowRight className="arrow" />
@@ -237,11 +237,11 @@ export function ThreadGame({
                   type="button"
                   onClick={() => setPath((p) => p.slice(0, -1))}
                   disabled={steps === 0}
-                  className="press border-2 border-rule px-4 py-2 text-[14px] bloom disabled:pointer-events-none disabled:opacity-40"
+                  className="press border border-rule px-4 py-2 text-[14px] bloom disabled:pointer-events-none disabled:opacity-40"
                 >
                   Undo
                 </button>
-                <button type="button" onClick={() => { moved.current = true; setGaveUp(true); }} className="press border-2 border-rule px-4 py-2 text-[14px] bloom">
+                <button type="button" onClick={() => { moved.current = true; setGaveUp(true); }} className="press border border-rule px-4 py-2 text-[14px] bloom">
                   Show the shortest
                 </button>
                 <button type="button" onClick={newPair} className="meta px-2 py-2 text-ink-3 hover:text-accent">

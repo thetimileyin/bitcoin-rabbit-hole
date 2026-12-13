@@ -373,7 +373,7 @@ function DesktopMap({
 
   /* ---------- render ---------- */
   return (
-    <div className="grid h-[calc(100dvh-4rem)] grid-cols-[1fr_380px] border-b-2 border-rule">
+    <div className="grid h-[calc(100dvh-4rem)] grid-cols-[1fr_380px] border-b border-rule">
       {/* Canvas */}
       <div ref={wrapRef} className="relative min-w-0 overflow-hidden bg-paper">
         <svg
@@ -573,7 +573,7 @@ function DesktopMap({
 
         {/* Mode + disclosure (top left) */}
         <div className="absolute left-4 top-4 flex flex-wrap items-center gap-3">
-          <div role="radiogroup" aria-label="Map view" className="flex border-[3px] border-rule bg-paper shadow-float">
+          <div role="radiogroup" aria-label="Map view" className="flex border-2 border-rule bg-paper shadow-float">
             {(["focus", "atlas"] as Mode[]).map((m) => (
               <button
                 key={m}
@@ -588,7 +588,7 @@ function DesktopMap({
             ))}
           </div>
           {mode === "focus" && (
-            <label className="flex cursor-pointer items-center gap-2 border-[3px] border-rule bg-paper px-3 py-2 text-[13px] shadow-float">
+            <label className="flex cursor-pointer items-center gap-2 border-2 border-rule bg-paper px-3 py-2 text-[13px] shadow-float">
               <input type="checkbox" checked={showSecond} onChange={(e) => setShowSecond(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
               Show topics two steps away
             </label>
@@ -596,9 +596,9 @@ function DesktopMap({
         </div>
 
         {/* Zoom controls (bottom left) */}
-        <div className="absolute bottom-4 left-4 flex items-stretch border-[3px] border-rule bg-paper shadow-float" role="toolbar" aria-label="Zoom controls">
+        <div className="absolute bottom-4 left-4 flex items-stretch border-2 border-rule bg-paper shadow-float" role="toolbar" aria-label="Zoom controls">
           <CtrlButton label="Zoom out" onClick={() => zoomBy(0.8)}><IconSubtract /></CtrlButton>
-          <span className="meta grid w-14 place-items-center border-x-2 border-rule text-ink-2" aria-live="polite">
+          <span className="meta grid w-14 place-items-center border-x border-rule text-ink-2" aria-live="polite">
             {Math.round(view.k * 100)}%
           </span>
           <CtrlButton label="Zoom in" onClick={() => zoomBy(1.25)}><IconAdd /></CtrlButton>
@@ -607,7 +607,7 @@ function DesktopMap({
         </div>
 
         {/* Legend (bottom right) */}
-        <div className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-4 border-2 border-rule bg-paper/90 px-3 py-2 xl:flex" aria-hidden="true">
+        <div className="pointer-events-none absolute bottom-4 right-4 hidden items-center gap-4 border border-rule bg-paper/90 px-3 py-2 xl:flex" aria-hidden="true">
           <span className="flex items-center gap-1.5 text-[12px] text-ink-2"><span className="h-2.5 w-2.5 rounded-full bg-accent" /> centre</span>
           <span className="flex items-center gap-1.5 text-[12px] text-ink-2"><span className="h-2.5 w-2.5 rounded-full outline outline-1 outline-offset-2 outline-ink/40 bg-ink" /> visited</span>
           <span className="text-[12px] text-ink-3">scroll to zoom · drag to pan</span>
@@ -615,16 +615,16 @@ function DesktopMap({
       </div>
 
       {/* Side panel */}
-      <aside className="flex min-h-0 flex-col border-l-2 border-rule bg-paper" aria-label="Selected topic">
+      <aside className="flex min-h-0 flex-col border-l border-rule bg-paper" aria-label="Selected topic">
         <div className="min-h-0 flex-1 overflow-y-auto p-6">
           <div className="flex min-h-9 flex-wrap gap-2">
             {history.length > 0 && (
-              <button type="button" onClick={goBack} className="press border-2 border-rule px-3 py-1.5 text-[13px] hover:border-ink">
+              <button type="button" onClick={goBack} className="press border border-rule px-3 py-1.5 text-[13px] hover:border-ink">
                 <IconArrowLeft /> {byslug.get(history[history.length - 1])?.shortTitle}
               </button>
             )}
             {focus !== origin && (
-              <button type="button" onClick={() => setFocus(origin)} className="press border-2 border-rule px-3 py-1.5 text-[13px] hover:border-ink">
+              <button type="button" onClick={() => setFocus(origin)} className="press border border-rule px-3 py-1.5 text-[13px] hover:border-ink">
                 Return to {byslug.get(origin)?.shortTitle}
               </button>
             )}
@@ -642,9 +642,9 @@ function DesktopMap({
 
           <h2 className="mt-10 text-[15px] font-semibold">Connections</h2>
           <p className="mt-1 text-[13px] text-ink-3">Select one to move the map there.</p>
-          <ul className="mt-3 border-t-2 border-rule">
+          <ul className="mt-3 border-t border-rule">
             {focusConnections.map((c) => (
-              <li key={c.node.slug} className="border-b-2 border-rule">
+              <li key={c.node.slug} className="border-b border-rule">
                 <button
                   type="button"
                   onClick={() => setFocus(c.node.slug)}
@@ -668,7 +668,7 @@ function DesktopMap({
 
           <TrailList byslug={byslug} onPick={setFocus} />
         </div>
-        <p className="border-t-2 border-rule px-6 py-3 text-[12px] leading-snug text-ink-3">
+        <p className="border-t border-rule px-6 py-3 text-[12px] leading-snug text-ink-3">
           Click a topic to centre it. Click the centre again to read it.
         </p>
       </aside>
@@ -683,7 +683,7 @@ function CtrlButton({ label, onClick, children, wide }: { label: string; onClick
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`press grid h-10 place-items-center text-[15px] hover:bg-paper-3 ${wide ? "border-l-2 border-rule px-3 text-[13px]" : "w-10"}`}
+      className={`press grid h-10 place-items-center text-[15px] hover:bg-paper-3 ${wide ? "border-l border-rule px-3 text-[13px]" : "w-10"}`}
     >
       {children}
     </button>
@@ -699,7 +699,7 @@ function TrailList({ byslug, onPick }: { byslug: Map<string, GraphNode>; onPick:
       <ol className="mt-3 flex flex-wrap gap-1.5">
         {trail.map((s) => (
           <li key={s}>
-            <button type="button" onClick={() => onPick(s)} className="press border-2 border-rule px-2.5 py-1.5 text-[13px] hover:border-ink">
+            <button type="button" onClick={() => onPick(s)} className="press border border-rule px-2.5 py-1.5 text-[13px] hover:border-ink">
               {byslug.get(s)!.shortTitle}
             </button>
           </li>
@@ -755,12 +755,12 @@ function MobileExplorer({
     <div ref={topRef} className="mx-auto max-w-2xl px-4 pb-10 pt-6 md:px-8">
       <div className="flex min-h-9 flex-wrap gap-2">
         {history.length > 0 && (
-          <button type="button" onClick={goBack} className="press border-2 border-rule px-3 py-2 text-[13px]">
+          <button type="button" onClick={goBack} className="press border border-rule px-3 py-2 text-[13px]">
             <IconArrowLeft /> {byslug.get(history[history.length - 1])?.shortTitle}
           </button>
         )}
         {focus !== origin && (
-          <button type="button" onClick={() => setFocus(origin)} className="press border-2 border-rule px-3 py-2 text-[13px]">
+          <button type="button" onClick={() => setFocus(origin)} className="press border border-rule px-3 py-2 text-[13px]">
             Return to {byslug.get(origin)?.shortTitle}
           </button>
         )}
@@ -807,9 +807,9 @@ function MobileExplorer({
         {[...groups.entries()].map(([label, list]) => (
           <div key={label}>
             <h3 className="meta text-ink-3">{label}</h3>
-            <ul className="mt-2 border-t-2 border-rule">
+            <ul className="mt-2 border-t border-rule">
               {list.map((n) => (
-                <li key={n.node.slug} className="border-b-2 border-rule">
+                <li key={n.node.slug} className="border-b border-rule">
                   <button type="button" onClick={() => pick(n.node.slug)} className="flex min-h-12 w-full items-center justify-between gap-3 py-2 text-left text-[16px] font-medium">
                     {n.node.shortTitle}
                     <IconRefresh className="text-ink-3" />

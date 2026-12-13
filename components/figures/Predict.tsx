@@ -36,7 +36,7 @@ export function Predict({ prediction, children }: { prediction: Prediction; chil
               <button
                 type="button"
                 onClick={() => setGuess(i)}
-                className="press flex min-h-12 w-full items-center border-2 border-rule bg-paper px-4 py-3 text-left text-[15px] transition-colors hover:bg-paper-2"
+                className="press flex min-h-12 w-full items-center border border-rule bg-paper px-4 py-3 text-left text-[15px] transition-colors hover:bg-paper-2"
               >
                 {o}
               </button>
@@ -56,11 +56,11 @@ export function Predict({ prediction, children }: { prediction: Prediction; chil
         <div
           ref={verdictRef}
           tabIndex={-1}
-          className="quiz-step mb-6 flex gap-3 border-b-2 border-rule pb-5 outline-none"
+          className="quiz-step mb-6 flex gap-3 border-b border-rule pb-5 outline-none"
           aria-live="polite"
         >
           <span
-            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center ${right ? "bg-accent text-on-accent" : "border-2 border-rule text-ink-3"}`}
+            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center ${right ? "bg-accent text-on-accent" : "border border-rule text-ink-3"}`}
             aria-hidden="true"
           >
             {right ? <IconCheck /> : <IconClose />}

@@ -96,7 +96,7 @@ export function PurchasingPower() {
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <span className="meta text-ink-3">What 100 {c.name} buys</span>
-        <div role="group" aria-label="Currency" className="flex border-2 border-rule">
+        <div role="group" aria-label="Currency" className="flex border border-rule">
           {(Object.keys(CURRENCIES) as Currency[]).map((k) => (
             <button
               key={k}
@@ -213,7 +213,7 @@ export function PurchasingPower() {
       </div>
 
       <p className="sr-only" aria-live="polite">{`${c.sym}100 then buys about ${money(final)}.`}</p>
-      <dl className="mt-4 grid grid-cols-3 gap-[2px] bg-rule">
+      <dl className="mt-4 grid grid-cols-3 gap-px bg-rule">
         <Readout label="Then buys" accent>{money(now)}</Readout>
         <Readout label="Lost">{Math.round(lost)}%</Readout>
         <Readout label="Prices double">{doubling < 10 ? doubling.toFixed(1) : Math.round(doubling)} yrs</Readout>
@@ -381,7 +381,7 @@ export function SupplyCurve() {
         </svg>
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-[2px] bg-rule @xl:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-2 gap-px bg-rule @xl:grid-cols-4">
         <Readout label={isNow ? "Today" : "Around"} accent={isNow}>{yearOf(h)}</Readout>
         <Readout label="Issued">{btcM(supply)} BTC</Readout>
         <Readout label="Of 21M">{pct.toFixed(1)}%</Readout>
@@ -456,7 +456,7 @@ export function SupplyGrowth() {
         ))}
       </div>
 
-      <ul className="mt-4 divide-y-2 divide-rule border-y-2 border-rule">
+      <ul className="mt-4 divide-y divide-rule border-y border-rule">
         {rows.map((r, i) => (
           <li key={r.name} className="py-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -472,7 +472,7 @@ export function SupplyGrowth() {
               ))}
               {r.rate === null ? (
                 <span
-                  className="chart-grow absolute inset-y-[3px] left-0 right-0 border-y-2 border-dashed border-ink-3"
+                  className="chart-grow absolute inset-y-[3px] left-0 right-0 border-y border-dashed border-ink-3"
                   style={{ ["--delay" as string]: `${300 + i * 140}ms` }}
                 />
               ) : (

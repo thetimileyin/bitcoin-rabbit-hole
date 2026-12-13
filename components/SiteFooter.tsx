@@ -6,7 +6,7 @@ import { getCategories } from "@/lib/content";
 export function SiteFooter() {
   const categories = getCategories();
   return (
-    <footer className="mt-16 overflow-hidden border-t-[3px] border-rule md:mt-32">
+    <footer className="mt-16 overflow-hidden border-t-2 border-rule md:mt-32">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 py-14 md:grid-cols-12 md:px-8">
         <div className="md:col-span-5">
           <p className="display text-3xl md:text-4xl">
@@ -48,12 +48,12 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-        <p className="meta border-t-2 border-rule py-4 text-ink-3">
+        <p className="meta border-t border-rule py-4 text-ink-3">
           An independent educational project. Not financial advice.
         </p>
       </div>
       {/* The name, as big as the page allows, sitting on the floor of the site. */}
-      <p aria-hidden="true" className="display select-none whitespace-nowrap border-t-[3px] border-rule bg-ink px-2 pb-[0.04em] pt-[0.12em] text-center text-[10.4vw] leading-[0.82] text-paper">
+      <p aria-hidden="true" className="display select-none whitespace-nowrap border-t-2 border-rule bg-ink px-2 pb-[0.04em] pt-[0.12em] text-center text-[10.4vw] leading-[0.82] text-paper">
         Rabbit Hole<span className="text-accent">.</span>
       </p>
     </footer>

@@ -148,7 +148,7 @@ export function YourFall({
           <RandomLink className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             Fall in <IconArrowDownRight className="arrow" />
           </RandomLink>
-          <Link href="/topics/pizza-transaction" className="press group border-2 border-rule px-5 py-3 text-[15px] bloom">
+          <Link href="/topics/pizza-transaction" className="press group border border-rule px-5 py-3 text-[15px] bloom">
             Start at the pizza <IconArrowRight className="arrow" />
           </Link>
         </div>
@@ -174,13 +174,13 @@ export function YourFall({
           <button type="button" onClick={download} className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             Save as image <IconArrowDownRight className="arrow" />
           </button>
-          <RandomLink className="press group border-2 border-rule px-5 py-3 text-[15px] bloom">
+          <RandomLink className="press group border border-rule px-5 py-3 text-[15px] bloom">
             Keep falling <IconArrowDownRight className="arrow" />
           </RandomLink>
         </div>
       </div>
 
-      <dl className="mt-10 grid grid-cols-2 gap-[2px] border-2 border-rule bg-rule sm:grid-cols-4">
+      <dl className="mt-10 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-4">
         {[
           ["Topics read", String(unique.length)],
           ["Categories", `${cats.size} of ${categories.length}`],
@@ -262,7 +262,7 @@ export function YourFall({
               <span aria-hidden="true" className="h-[3px] w-6 bg-accent" /> followed a connection
             </span>
             <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-0 w-6 border-t-[3px] border-dashed border-accent" /> jumped by chance
+              <span aria-hidden="true" className="h-0 w-6 border-t-2 border-dashed border-accent" /> jumped by chance
             </span>
           </p>
         </div>
@@ -276,7 +276,7 @@ export function YourFall({
                   {s.via?.toLowerCase() ?? "by chance"}
                 </p>
               )}
-              <Link href={`/topics/${s.slug}`} className="group flex items-baseline gap-4 border-t-2 border-rule py-2.5">
+              <Link href={`/topics/${s.slug}`} className="group flex items-baseline gap-4 border-t border-rule py-2.5">
                 <span className="meta w-5 shrink-0 text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[1.125rem] font-medium leading-snug tracking-[-0.01em] transition-colors group-hover:text-accent">{s.node.title}</span>
               </Link>
@@ -285,11 +285,11 @@ export function YourFall({
         </ol>
       </div>
 
-      <div className="mt-12 border-t-2 border-rule pt-5">
+      <div className="mt-12 border-t border-rule pt-5">
         {confirmClear ? (
           <p className="flex flex-wrap items-center gap-3 text-[14px] text-ink-2">
             Start a new fall from the top?
-            <button type="button" onClick={() => { clearTrail(); setConfirmClear(false); }} className="press border-2 border-rule px-4 py-2 text-[14px] bloom">
+            <button type="button" onClick={() => { clearTrail(); setConfirmClear(false); }} className="press border border-rule px-4 py-2 text-[14px] bloom">
               Yes, clear it
             </button>
             <button type="button" onClick={() => setConfirmClear(false)} className="meta px-2 py-2 text-ink-3 hover:text-accent">

@@ -126,7 +126,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
               {items.map((l) => {
                 const active = isActive(pathname, l.href);
                 return (
-                  <li key={l.href} className="border-b-2 border-rule">
+                  <li key={l.href} className="border-b border-rule">
                     <Link
                       href={l.href}
                       aria-current={active ? "page" : undefined}

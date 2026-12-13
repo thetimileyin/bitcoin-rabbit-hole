@@ -25,7 +25,7 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={id} className="mx-auto mt-16 max-w-[1400px] px-4 md:mt-32 md:px-8">
-      <header className="border-t-[3px] border-rule pt-5">
+      <header className="border-t-2 border-rule pt-5">
         <div
           className={
             center

@@ -20,7 +20,7 @@ export function ImprovePage({ topic }: { topic: Topic }) {
   return (
     <section
       aria-labelledby="improve"
-      className="hard grid border-[3px] border-rule bg-paper-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      className="hard grid border-2 border-rule bg-paper-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
     >
       {/* Invitation and credits */}
       <div className="flex flex-col p-5 md:p-8">
@@ -32,7 +32,7 @@ export function ImprovePage({ topic }: { topic: Topic }) {
           Curated by people, checked against sources. Every accepted contribution is credited here.
         </p>
 
-        <dl className="mt-8 grid gap-5 border-t-2 border-rule pt-5 text-[13px] sm:grid-cols-2 lg:mt-auto">
+        <dl className="mt-8 grid gap-5 border-t border-rule pt-5 text-[13px] sm:grid-cols-2 lg:mt-auto">
           <div>
             <dt className="meta text-ink-3">Last reviewed</dt>
             <dd className="mt-1.5 text-ink">
@@ -67,7 +67,7 @@ export function ImprovePage({ topic }: { topic: Topic }) {
       </div>
 
       {/* Actions: one row each, filling the card's height */}
-      <ul className="grid auto-rows-fr gap-[2px] border-t-2 border-rule bg-rule lg:border-t-0 lg:border-l-2">
+      <ul className="grid auto-rows-fr gap-px border-t border-rule bg-rule lg:border-t-0 lg:border-l">
         {actions.map((a) => (
           <li key={a.label} className="flex">
             <a

@@ -114,7 +114,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               </ViewTransition>
 
               {/* The TL;DR, then the particulars: side by side without a figure, stacked with one. */}
-              <div className={`settle-2 mt-10 grid gap-8 border-t-2 border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
+              <div className={`settle-2 mt-10 grid gap-8 border-t border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
                 <div className={fig ? undefined : "lg:col-span-7"}>
                   {tldr ? <LessonToggle minutes={minutes} tldrMinutes={tldrMinutes} /> : <p className="kicker text-ink-3">TL;DR</p>}
                   <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
@@ -153,7 +153,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                   <p className="kicker text-ink-3">The short version</p>
                   <ol className="mt-6 space-y-6">
                     {tldr.map((point, i) => (
-                      <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-1 border-t-2 border-rule pt-5">
+                      <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-1 border-t border-rule pt-5">
                         <span aria-hidden="true" className="pt-[0.3em] font-sans tabular-nums text-[13px] text-accent">
                           {String(i + 1).padStart(2, "0")}
                         </span>
@@ -231,7 +231,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 Fall further
               </h2>
               <div className="flex flex-wrap gap-2">
-                <Link href={`/map?focus=${slug}`} className="press group border-2 border-rule px-4 py-3 text-[15px] bloom">
+                <Link href={`/map?focus=${slug}`} className="press group border border-rule px-4 py-3 text-[15px] bloom">
                   Explore on the map <IconArrowUpRight className="arrow" />
                 </Link>
                 <RandomLink className="press group bg-ink px-4 py-3 text-[15px] text-paper bloom">

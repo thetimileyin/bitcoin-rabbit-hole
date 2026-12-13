@@ -14,7 +14,7 @@ export function BitcoinOverview() {
     { k: "Network", t: "Independent nodes", d: "Thousands of computers check every rule for themselves.", glyph: "◎" },
   ];
   return (
-    <div className="grid gap-[2px] bg-rule @xl:grid-cols-3">
+    <div className="grid gap-px bg-rule @xl:grid-cols-3">
       {items.map((it, i) => (
         <div key={it.k} className="relative bg-paper-2 p-5 @xl:p-6">
           <div className="flex items-baseline justify-between">
@@ -78,7 +78,7 @@ export function MiningLoop() {
     { t: "Broadcast", d: "Yes: send the block to peers. Nodes verify it, and the race restarts." },
   ];
   return (
-    <ol className="grid gap-[2px] bg-rule @xl:grid-cols-5">
+    <ol className="grid gap-px bg-rule @xl:grid-cols-5">
       {steps.map((s, i) => (
         <li key={s.t} className={`relative p-4 ${i === 3 ? "bg-paper" : "bg-paper-2"}`}>
           <span className="meta text-ink-3">{String(i + 1)}</span>
@@ -141,8 +141,8 @@ export function ChainOfBlocks() {
       <ol className="grid gap-3 @2xl:grid-cols-3 @2xl:gap-0">
         {blocks.map((b, i) => (
           <li key={b.h} className="relative @2xl:pr-8">
-            <div className="border-2 border-rule bg-paper">
-              <div className="flex items-baseline justify-between border-b-2 border-rule px-3 py-2">
+            <div className="border border-rule bg-paper">
+              <div className="flex items-baseline justify-between border-b border-rule px-3 py-2">
                 <span className="font-sans tabular-nums text-[12px]">block {b.h}</span>
                 <Tag>header</Tag>
               </div>
@@ -154,7 +154,7 @@ export function ChainOfBlocks() {
                 <dt className="text-ink-3">nonce</dt>
                 <dd>found by work</dd>
               </dl>
-              <div className="border-t-2 border-rule px-3 py-2 font-sans tabular-nums text-[12px]">
+              <div className="border-t border-rule px-3 py-2 font-sans tabular-nums text-[12px]">
                 <span className="text-ink-3">hash </span>
                 <span className={i < 2 ? "text-accent" : ""}>{b.self}</span>
               </div>
@@ -185,7 +185,7 @@ export function UtxoFlow() {
         <Coin amount="0.500" label="UTXO from June" />
       </div>
       <Arrow />
-      <div className="flex flex-col justify-center border-2 border-rule bg-paper p-4">
+      <div className="flex flex-col justify-center border border-rule bg-paper p-4">
         <Tag>Transaction</Tag>
         <p className="mt-2 font-sans tabular-nums text-[13px] leading-relaxed">
           in&nbsp;&nbsp;0.800<br />
@@ -205,7 +205,7 @@ export function UtxoFlow() {
 }
 function Coin({ amount, label, muted }: { amount: string; label: string; muted?: boolean }) {
   return (
-    <div className={`flex items-baseline justify-between gap-3 border-2 px-3 py-2.5 ${muted ? "border-dashed border-rule" : "border-rule"}`}>
+    <div className={`flex items-baseline justify-between gap-3 border px-3 py-2.5 ${muted ? "border-dashed border-rule" : "border-rule"}`}>
       <span className="font-sans tabular-nums text-[15px] font-medium">{amount} <span className="text-ink-3">BTC</span></span>
       <span className="text-right text-[12px] text-ink-3">{label}</span>
     </div>
@@ -230,7 +230,7 @@ export function TxAnatomy() {
     { k: "locktime", v: "00000000", d: "Optionally, the earliest block or time this can be confirmed." },
   ];
   return (
-    <ol className="divide-y-2 divide-rule border-y-2 border-rule">
+    <ol className="divide-y divide-rule border-y border-rule">
       {parts.map((p) => (
         <li key={p.k} className="grid gap-1 py-3 @xl:grid-cols-[8rem_12rem_1fr] @xl:gap-4">
           <span className={`font-sans tabular-nums text-[13px] ${p.hot ? "text-accent" : ""}`}>{p.k}</span>
@@ -266,7 +266,7 @@ export function PrivacySpectrum() {
       </div>
       <ul className="mt-6 grid gap-4 @xl:grid-cols-3">
         {stops.map((s) => (
-          <li key={s.t} className={s.here ? "border-l-2 border-accent pl-3" : "border-l-2 border-rule pl-3"}>
+          <li key={s.t} className={s.here ? "border-l border-accent pl-3" : "border-l border-rule pl-3"}>
             <p className="font-semibold">{s.t}</p>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{s.d}</p>
           </li>
@@ -318,7 +318,7 @@ export function CommonInput() {
       <div className="space-y-2">
         <Tag>Spent together</Tag>
         {["bc1q…8f2k", "bc1q…x7wa", "bc1q…m3d0"].map((a) => (
-          <div key={a} className="border-2 border-accent bg-accent-soft/50 px-3 py-2 font-sans tabular-nums text-[13px]">{a}</div>
+          <div key={a} className="border border-accent bg-accent-soft/50 px-3 py-2 font-sans tabular-nums text-[13px]">{a}</div>
         ))}
         <p className="flex items-center gap-1.5 text-[12px] text-accent"><IconArrowRight /> probably the same owner</p>
       </div>
@@ -328,8 +328,8 @@ export function CommonInput() {
       </div>
       <div className="space-y-2">
         <Tag>Outputs</Tag>
-        <div className="flex justify-between border-2 border-rule px-3 py-2 font-sans tabular-nums text-[13px]"><span>0.0500 0000</span><span className="text-ink-3">round: payment?</span></div>
-        <div className="flex justify-between border-2 border-dashed border-rule px-3 py-2 font-sans tabular-nums text-[13px]"><span>0.0318 4127</span><span className="text-ink-3">odd: change?</span></div>
+        <div className="flex justify-between border border-rule px-3 py-2 font-sans tabular-nums text-[13px]"><span>0.0500 0000</span><span className="text-ink-3">round: payment?</span></div>
+        <div className="flex justify-between border border-dashed border-rule px-3 py-2 font-sans tabular-nums text-[13px]"><span>0.0318 4127</span><span className="text-ink-3">odd: change?</span></div>
         <p className="text-[12px] text-ink-3">Example addresses and amounts.</p>
       </div>
     </div>
@@ -344,7 +344,7 @@ export function LnRoute() {
       <ol className="flex flex-col gap-0 @2xl:flex-row @2xl:items-center">
         {hops.map((h, i) => (
           <li key={h} className="flex flex-col @2xl:flex-1 @2xl:flex-row @2xl:items-center">
-            <div className={`flex items-center justify-between gap-3 border-2 px-4 py-3 @2xl:block @2xl:min-w-28 ${i === 0 || i === 3 ? "border-rule bg-ink text-paper" : "border-rule bg-paper"}`}>
+            <div className={`flex items-center justify-between gap-3 border px-4 py-3 @2xl:block @2xl:min-w-28 ${i === 0 || i === 3 ? "border-rule bg-ink text-paper" : "border-rule bg-paper"}`}>
               <p className="font-semibold">{h}</p>
               <p className={`meta ${i === 0 || i === 3 ? "text-paper/70" : "text-ink-3"}`}>
                 {i === 0 ? "pays" : i === 3 ? "gets paid" : "routes, earns a small fee"}
@@ -378,7 +378,7 @@ export function InvoiceAnatomy() {
   ];
   return (
     <div>
-      <p className="overflow-x-auto whitespace-nowrap border-2 border-rule bg-paper px-4 py-3 font-sans tabular-nums text-[14px] @xl:text-[16px]" tabIndex={0} aria-label="Example invoice string">
+      <p className="overflow-x-auto whitespace-nowrap border border-rule bg-paper px-4 py-3 font-sans tabular-nums text-[14px] @xl:text-[16px]" tabIndex={0} aria-label="Example invoice string">
         {parts.map((p, i) => (
           <span key={i} className={p.hot ? "text-accent" : i % 2 ? "text-ink-2" : "text-ink"}>{p.s}</span>
         ))}
@@ -399,21 +399,21 @@ export function InvoiceAnatomy() {
 /* ------------------------------------------------------------------ */
 export function PizzaLedger() {
   return (
-    <div className="mx-auto max-w-md border-2 border-rule bg-paper font-sans tabular-nums text-[13px]">
-      <div className="flex justify-between border-b-2 border-rule px-4 py-2">
+    <div className="mx-auto max-w-md border border-rule bg-paper font-sans tabular-nums text-[13px]">
+      <div className="flex justify-between border-b border-rule px-4 py-2">
         <span>RECEIPT</span>
         <span>22 MAY 2010</span>
       </div>
       <dl className="space-y-2 px-4 py-4">
         <div className="flex justify-between"><dt>Pizza, large</dt><dd>×1</dd></div>
         <div className="flex justify-between"><dt>Pizza, large</dt><dd>×1</dd></div>
-        <div className="flex justify-between border-t-2 border-dashed border-rule pt-2 text-ink-3"><dt>approx. value then</dt><dd>~$40</dd></div>
+        <div className="flex justify-between border-t border-dashed border-rule pt-2 text-ink-3"><dt>approx. value then</dt><dd>~$40</dd></div>
       </dl>
-      <div className="flex items-baseline justify-between border-t-2 border-rule px-4 py-3">
+      <div className="flex items-baseline justify-between border-t border-rule px-4 py-3">
         <span>PAID</span>
         <span className="text-xl font-semibold text-accent">10,000 BTC</span>
       </div>
-      <p className="border-t-2 border-rule px-4 py-2 text-[11px] text-ink-3">= 1,000,000,000,000 sats · settled on-chain</p>
+      <p className="border-t border-rule px-4 py-2 text-[11px] text-ink-3">= 1,000,000,000,000 sats · settled on-chain</p>
     </div>
   );
 }
@@ -428,7 +428,7 @@ export function WhitepaperPage() {
   ];
   return (
     <div className="mx-auto max-w-lg">
-      <div className="relative overflow-hidden border-2 border-rule bg-paper px-6 pb-0 pt-8 @xl:px-10 @xl:pt-10">
+      <div className="relative overflow-hidden border border-rule bg-paper px-6 pb-0 pt-8 @xl:px-10 @xl:pt-10">
         <p className="text-balance text-center text-[17px] font-semibold leading-snug tracking-[-0.01em] @xl:text-[19px]">
           Bitcoin: A Peer-to-Peer Electronic Cash System
         </p>
@@ -448,7 +448,7 @@ export function WhitepaperPage() {
           ))}
         </div>
       </div>
-      <dl className="grid gap-[2px] border-x-2 border-b-2 border-rule bg-rule @xl:grid-cols-3">
+      <dl className="grid gap-px border-x border-b border-rule bg-rule @xl:grid-cols-3">
         {known.map((x) => (
           <div key={x.k} className="bg-paper-2 px-4 py-3">
             <dt><Tag>{x.k}</Tag></dt>
@@ -486,8 +486,8 @@ export function NotePromise() {
     <div className="grid gap-4 @2xl:grid-cols-2">
       {notes.map((n) => (
         <div key={n.when} className="flex flex-col">
-          <div className="relative flex-1 border-2 border-rule bg-paper p-2">
-            <div className="flex h-full flex-col border-2 border-dashed border-rule px-4 py-4">
+          <div className="relative flex-1 border border-rule bg-paper p-2">
+            <div className="flex h-full flex-col border border-dashed border-rule px-4 py-4">
               <div className="flex items-baseline justify-between">
                 <Tag>{n.kind}</Tag>
                 <span className="font-sans tabular-nums text-[12px] text-ink-3">{n.when}</span>

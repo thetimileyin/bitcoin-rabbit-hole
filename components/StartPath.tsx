@@ -84,12 +84,12 @@ export function StartList({ stops }: { stops: Stop[] }) {
         )}
       </div>
 
-      <ol className="settle-3 mt-14 border-t-2 border-rule">
+      <ol className="settle-3 mt-14 border-t border-rule">
         {stops.map((s, i) => {
           const isDone = done.includes(s.slug);
           const isNext = next?.slug === s.slug;
           return (
-            <li key={s.slug} className="border-b-2 border-rule">
+            <li key={s.slug} className="border-b border-rule">
               <Link
                 href={`/topics/${s.slug}?via=start`}
                 className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 py-5 md:grid-cols-[4rem_1fr_auto] md:py-6"
@@ -107,7 +107,7 @@ export function StartList({ stops }: { stops: Stop[] }) {
                   {s.minutes} min
                   <span
                     aria-label={isDone ? "Done" : "Not read yet"}
-                    className={`grid size-5 place-items-center border-2 ${isDone ? "border-ink bg-ink text-paper" : "border-rule"}`}
+                    className={`grid size-5 place-items-center border ${isDone ? "border-ink bg-ink text-paper" : "border-rule"}`}
                   >
                     {isDone && <IconCheck className="text-[12px]" />}
                   </span>
@@ -131,7 +131,7 @@ export function PathBar({ slug, stops, doors }: { slug: string; stops: { slug: s
   const next = stops[i + 1];
 
   return (
-    <nav aria-label="Start here" className="settle mb-12 border-2 border-rule bg-paper-2 p-4 md:p-5">
+    <nav aria-label="Start here" className="settle mb-12 border border-rule bg-paper-2 p-4 md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Link href="/start" className="meta text-accent hover:underline">
           Start here · Stop {i + 1} of {stops.length}
@@ -161,7 +161,7 @@ export function PathBar({ slug, stops, doors }: { slug: string; stops: { slug: s
           <ul className="mt-2 flex flex-wrap gap-2">
             {doors.map((d) => (
               <li key={d.slug}>
-                <Link href={`/topics/${d.slug}`} className="press group inline-flex items-center gap-2 border-2 border-rule bg-paper px-3 py-2 text-[14px] bloom">
+                <Link href={`/topics/${d.slug}`} className="press group inline-flex items-center gap-2 border border-rule bg-paper px-3 py-2 text-[14px] bloom">
                   {d.title} <IconArrowRight className="arrow" />
                 </Link>
               </li>

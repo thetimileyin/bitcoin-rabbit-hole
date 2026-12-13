@@ -12,14 +12,14 @@
   --ink: #161513;
   --ink-2: #45423b;
   --ink-3: #67635a; /* 5.0:1 on paper */
-  --rule: #161513; /* every UI stroke: borders, dividers and grid lines, in ink */
+  --rule: #6b675e; /* every UI stroke: borders, dividers and grid lines, a softened ink */
   --rule-soft: #c9c5ba; /* the odd quiet divider inside a block */
-  --hard: #161513; /* hard offset shadows */
+  --hard: #2b2925; /* hard offset shadows */
   --rule-strong: #161513;
   --accent: #b23a09; /* 5.2:1 on paper */
   --accent-soft: #f1d9cc;
   --on-accent: #ffffff;
-  --shadow: 8px 8px 0 var(--accent); /* floating things: pop-ups, tips */
+  --shadow: 6px 6px 0 var(--accent); /* floating things: pop-ups, tips */
 
   --dur-fast: 140ms;
   --dur: 240ms;
@@ -39,14 +39,14 @@
     --ink: #e6e6e6;
     --ink-2: #bbbbbb;
     --ink-3: #939393;
-    --rule: #e6e6e6;
+    --rule: #8a8a8a;
     --rule-soft: #3a3a3a;
-    --hard: #e6e6e6;
+    --hard: #bdbdbd;
     --rule-strong: #e6e6e6;
     --accent: #ff7240;
     --accent-soft: #3a1f14;
     --on-accent: #181818;
-    --shadow: 8px 8px 0 var(--accent); /* floating things: pop-ups, tips */
+    --shadow: 6px 6px 0 var(--accent); /* floating things: pop-ups, tips */
   }
 }
 
@@ -139,9 +139,9 @@ a {
 /* Headlines: a heavy, slightly expanded grotesk in sentence case, tight but easy to read. */
 .display {
   font-family: var(--font-display);
-  font-weight: 750;
-  font-stretch: 108%;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-stretch: 104%;
+  letter-spacing: -0.028em;
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -939,8 +939,8 @@ html[data-revealing] article [data-pass] > * {
 @layer components {
   /* Every boxed button: a solid shadow down and to the right. It lifts a touch on hover and
      disappears as the button is pushed flat into the page. */
-  .bloom:is(.border-2, .bg-ink, .bg-accent) {
-    box-shadow: 4px 4px 0 var(--hard);
+  .bloom:is(.border, .bg-ink, .bg-accent) {
+    box-shadow: 3px 3px 0 var(--hard);
     transition:
       box-shadow 160ms var(--ease-out),
       translate 160ms var(--ease-out),
@@ -948,25 +948,25 @@ html[data-revealing] article [data-pass] > * {
   }
   /* An ink button would vanish into an ink shadow, so it casts orange. */
   .bloom.bg-ink {
-    box-shadow: 4px 4px 0 var(--accent);
+    box-shadow: 3px 3px 0 var(--accent);
   }
-  .bloom:is(.border-2, .bg-ink, .bg-accent):hover {
-    translate: -2px -2px;
-    box-shadow: 6px 6px 0 var(--hard);
+  .bloom:is(.border, .bg-ink, .bg-accent):hover {
+    translate: -1px -1px;
+    box-shadow: 4px 4px 0 var(--hard);
   }
-  .bloom:is(.border-2, .bg-ink, .bg-accent):active {
-    translate: 4px 4px;
+  .bloom:is(.border, .bg-ink, .bg-accent):active {
+    translate: 3px 3px;
     box-shadow: 0 0 0 var(--hard);
     transform: none;
   }
-  .bloom:is(.border-2, .bg-ink, .bg-accent):disabled,
-  .bloom:is(.border-2, .bg-ink, .bg-accent)[aria-disabled="true"] {
+  .bloom:is(.border, .bg-ink, .bg-accent):disabled,
+  .bloom:is(.border, .bg-ink, .bg-accent)[aria-disabled="true"] {
     box-shadow: none;
     translate: none;
   }
   /* Pressed or chosen: already pushed flat. */
-  .bloom:is(.border-2, .bg-ink, .bg-accent):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"], [aria-selected="true"]) {
-    translate: 4px 4px;
+  .bloom:is(.border, .bg-ink, .bg-accent):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"], [aria-selected="true"]) {
+    translate: 3px 3px;
     box-shadow: 0 0 0 var(--hard);
   }
 
@@ -975,8 +975,8 @@ html[data-revealing] article [data-pass] > * {
   }
   .cat-card:hover,
   .cat-card:focus-within {
-    translate: -3px -3px;
-    box-shadow: 7px 7px 0 var(--hard);
+    translate: -2px -2px;
+    box-shadow: 5px 5px 0 var(--hard);
   }
   @media (prefers-reduced-motion: reduce) {
     .cat-card,
@@ -987,10 +987,10 @@ html[data-revealing] article [data-pass] > * {
 
   /* Panels and cards that should sit up off the page. */
   .hard {
-    box-shadow: 6px 6px 0 var(--hard);
+    box-shadow: 4px 4px 0 var(--hard);
   }
   .hard-accent {
-    box-shadow: 6px 6px 0 var(--accent);
+    box-shadow: 4px 4px 0 var(--accent);
   }
 
   /* Cards that rise off the page as you point at them, shadow growing underneath. */
@@ -1002,18 +1002,18 @@ html[data-revealing] article [data-pass] > * {
   }
   .lift:hover,
   .lift:focus-visible {
-    translate: -3px -3px;
+    translate: -2px -2px;
   }
   .lift.hard:hover,
   .lift.hard:focus-visible {
-    box-shadow: 9px 9px 0 var(--hard);
+    box-shadow: 6px 6px 0 var(--hard);
   }
   .lift.hard-accent:hover,
   .lift.hard-accent:focus-visible {
-    box-shadow: 9px 9px 0 var(--accent);
+    box-shadow: 6px 6px 0 var(--accent);
   }
   .lift:active {
-    translate: 3px 3px;
+    translate: 2px 2px;
     box-shadow: 0 0 0 var(--hard);
   }
 
@@ -1040,7 +1040,7 @@ html[data-revealing] article [data-pass] > * {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bloom:is(.border-2, .bg-ink, .bg-accent) {
+    .bloom:is(.border, .bg-ink, .bg-accent) {
       transition: none;
     }
   }

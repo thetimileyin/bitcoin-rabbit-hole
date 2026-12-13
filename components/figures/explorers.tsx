@@ -102,7 +102,7 @@ export function SatsConverter() {
   return (
     <div>
       {/* The converter. */}
-      <div className="flex items-stretch border-2 border-rule bg-paper focus-within:border-ink">
+      <div className="flex items-stretch border border-rule bg-paper focus-within:border-ink">
         <label htmlFor={`${id}-amt`} className="sr-only">Amount in {unit === "btc" ? "bitcoin" : "satoshis"}</label>
         <input
           id={`${id}-amt`}
@@ -115,7 +115,7 @@ export function SatsConverter() {
           aria-invalid={!parsed.ok || undefined}
           className="min-w-0 flex-1 bg-transparent px-3 py-2.5 font-sans tabular-nums text-[17px] outline-none"
         />
-        <div role="group" aria-label="Unit" className="flex shrink-0 border-l-2 border-rule">
+        <div role="group" aria-label="Unit" className="flex shrink-0 border-l border-rule">
           {(["sats", "btc"] as const).map((u) => (
             <button
               key={u}
@@ -161,7 +161,7 @@ export function SatsConverter() {
       </div>
 
       {/* The ladder, with the amount's rung lit. */}
-      <div className={`${cols} mt-6 border-b-2 border-rule pb-2`}>
+      <div className={`${cols} mt-6 border-b border-rule pb-2`}>
         <Tag>BTC</Tag>
         <span aria-hidden="true" />
         <span className="text-right"><Tag>Satoshis</Tag></span>
@@ -266,11 +266,11 @@ export function PoolPayouts() {
 
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3 border-b-2 border-rule pb-2">
+      <div className="flex items-baseline justify-between gap-3 border-b border-rule pb-2">
         <Tag>Shares this round</Tag>
         <Tag>Paid, BTC</Tag>
       </div>
-      <ul className="divide-y-2 divide-rule">
+      <ul className="divide-y divide-rule">
         {MINERS.map((name, i) => (
           <li key={name} className="grid grid-cols-[3.75rem_minmax(0,1fr)_3.5rem] items-center gap-x-3 py-2">
             <span className={`font-sans tabular-nums text-[12px] transition-colors duration-200 ${lucky?.m === i ? "text-accent" : "text-ink-3"}`}>
@@ -379,7 +379,7 @@ export function HashrateLadder() {
 
   return (
     <div>
-      <div role="group" aria-label="Choose a hash rate unit" className="grid grid-cols-8 gap-[2px] bg-rule">
+      <div role="group" aria-label="Choose a hash rate unit" className="grid grid-cols-8 gap-px bg-rule">
         {LADDER.map((x, i) => {
           const on = i === pick;
           return (
@@ -402,13 +402,13 @@ export function HashrateLadder() {
         })}
       </div>
       {/* Where the network sits on the ladder, from live data when available. */}
-      <div aria-hidden="true" className="grid grid-cols-8 gap-[2px]">
+      <div aria-hidden="true" className="grid grid-cols-8 gap-px">
         {LADDER.map((x, i) => (
           <span key={x.u} className="pt-1 text-center font-sans text-[10px] text-accent">{i === netIndex ? "▲ network" : ""}</span>
         ))}
       </div>
 
-      <div key={pick} className="chart-swap mt-4 border-2 border-rule p-4" aria-live="polite">
+      <div key={pick} className="chart-swap mt-4 border border-rule p-4" aria-live="polite">
         <p className="text-[15px] leading-snug">
           <span className="font-semibold">1 {step.u}</span> is {step.words} a second.
         </p>

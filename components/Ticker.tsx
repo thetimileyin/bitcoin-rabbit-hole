@@ -23,7 +23,7 @@ export function Ticker({ topics }: { topics: { slug: string; title: string }[] }
     </ul>
   );
   return (
-    <nav aria-label="Every topic" className="marquee-wrap overflow-hidden border-y-[3px] border-rule bg-ink text-paper">
+    <nav aria-label="Every topic" className="marquee-wrap overflow-hidden border-y-2 border-rule bg-ink text-paper">
       <div className="marquee flex w-max">
         {row(false)}
         {row(true)}
