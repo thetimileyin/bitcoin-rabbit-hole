@@ -27,7 +27,7 @@ export default function StartPage() {
     <PageFall>
       <section className="mx-auto max-w-[1400px] px-4 pb-10 pt-14 md:px-8 md:pt-24">
         <p className="kicker settle text-accent">Start here</p>
-        <h1 className="display settle mt-5 max-w-[14ch] text-[clamp(2.75rem,8vw,7rem)] leading-[0.95]">
+        <h1 className="display settle mt-5 max-w-[14ch] text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[0.98]">
           Bitcoin from zero, in ten stops.
         </h1>
         <p className="settle-2 mt-8 max-w-[44ch] text-pretty text-[1.25rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
@@ -53,7 +53,7 @@ export default function StartPage() {
       <section aria-labelledby="after" className="mx-auto mt-10 max-w-[1400px] px-4 md:mt-16 md:px-8">
         <div className="border-t-[0.5px] border-rule pt-5">
           <p className="kicker text-accent">After that</p>
-          <h2 id="after" className="display mt-3 text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02]">
+          <h2 id="after" className="display mt-3 text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04]">
             Three ways down.
           </h2>
         </div>

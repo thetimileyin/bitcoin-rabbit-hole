@@ -78,7 +78,7 @@ export function TopicQuiz({
   return (
     <section aria-labelledby="check" className="mt-16 md:-mx-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="check" className="display text-[clamp(1.75rem,3.4vw,2.5rem)]">
+        <h2 id="check" className="display text-[clamp(1.5rem,3vw,2.25rem)]">
           Check what stuck
         </h2>
         <p className="meta text-ink-3">{items.length} questions</p>

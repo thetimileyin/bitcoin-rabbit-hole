@@ -36,7 +36,7 @@ export function Section({
           <div className="min-w-0">
             <p className="kicker text-accent">{label}</p>
             {title && (
-              <h2 id={id} className={`display mt-3 max-w-[22ch] text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] ${center ? "mx-auto text-balance" : ""}`}>
+              <h2 id={id} className={`display mt-3 max-w-[22ch] text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] ${center ? "mx-auto text-balance" : ""}`}>
                 {title}
               </h2>
             )}

@@ -37,7 +37,7 @@ export default function TopicsIndex() {
     <PageFall>
     <div className="mx-auto max-w-[1400px] px-4 md:px-8">
       <header className="pt-14 md:pt-20">
-        <h1 className="display settle text-[clamp(2.75rem,7.5vw,6.5rem)]">The index</h1>
+        <h1 className="display settle text-[clamp(2.25rem,6vw,5.25rem)]">The index</h1>
         <p className="settle-2 mt-6 max-w-[48ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2">
           Every topic, grouped by category. There is no correct order. Start wherever you are curious, or look up a single word in the{" "}
           <Link href="/glossary" className="topic-link">glossary</Link>.
@@ -57,7 +57,7 @@ export default function TopicsIndex() {
           return (
             <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="grid scroll-mt-24 gap-6 border-t-[0.5px] border-rule py-10 md:grid-cols-12 md:py-14">
               <div className="md:col-span-4">
-                <h2 id={`h-${c.id}`} className="display text-[2.25rem] md:text-[2.75rem]">
+                <h2 id={`h-${c.id}`} className="display text-[1.875rem] md:text-[2.375rem]">
                   {c.name}
                 </h2>
                 <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-ink-2">{c.description}</p>

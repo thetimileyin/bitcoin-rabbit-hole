@@ -195,7 +195,7 @@ export function PracticeWallet() {
   return (
     <section className="mx-auto max-w-[1400px] scroll-mt-20 px-4 pb-16 pt-14 md:px-8 md:pt-20">
       <p className="kicker text-accent">Play</p>
-      <h1 className="display mt-3 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1]">Practice wallet.</h1>
+      <h1 className="display mt-3 text-[clamp(2rem,5vw,3.75rem)] leading-[1]">Practice wallet.</h1>
       <p className="mt-5 max-w-[52ch] text-pretty text-[1.125rem] leading-[1.5] text-ink-2">
         Make a wallet, back it up, receive, send, and meet a scam. Practice sats, practice words: no real wallet will
         accept either.

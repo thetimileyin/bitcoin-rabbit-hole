@@ -25,7 +25,7 @@ export function ImprovePage({ topic }: { topic: Topic }) {
       {/* Invitation and credits */}
       <div className="flex flex-col p-5 md:p-8">
         <p className="kicker text-accent">Improve this page</p>
-        <h2 id="improve" className="display mt-3 max-w-[18ch] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.04]">
+        <h2 id="improve" className="display mt-3 max-w-[18ch] text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.08]">
           Spotted something? Make it better.
         </h2>
         <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-ink-2">

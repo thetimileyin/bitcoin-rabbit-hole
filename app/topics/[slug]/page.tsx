@@ -103,7 +103,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
                 <h1
                   className={`display settle mt-4 max-w-[20ch] leading-[1] ${
-                    fig ? "text-[clamp(2.5rem,7.5vw,4.75rem)] xl:text-[5.25rem]" : "text-[clamp(2.5rem,7.5vw,7rem)]"
+                    fig ? "text-[clamp(2.125rem,6vw,4.25rem)] xl:text-[4.5rem]" : "text-[clamp(2.125rem,6vw,5.5rem)]"
                   }`}
                 >
                   <Suspense fallback={<span className="redact">{topic.title}</span>}>
@@ -225,7 +225,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
           {/* ----------------------------- Fall further ----------------------------- */}
           <section aria-labelledby="next" className="mt-20 md:mt-36">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="next" className="display text-[clamp(2.25rem,5vw,4rem)]">
+              <h2 id="next" className="display text-[clamp(1.75rem,4vw,3.25rem)]">
                 Fall further
               </h2>
               <div className="flex flex-wrap gap-2">
