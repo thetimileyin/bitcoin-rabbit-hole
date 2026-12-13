@@ -15,7 +15,7 @@ export function Section({
   center,
 }: {
   id: string;
-  label: string;
+  label?: string;
   /** Omit when the heading lives inside the content (it must then carry `id`). */
   title?: ReactNode;
   aside?: ReactNode;
@@ -34,9 +34,9 @@ export function Section({
           }
         >
           <div className="min-w-0">
-            <p className="kicker text-accent">{label}</p>
+            {label && <p className="kicker text-accent">{label}</p>}
             {title && (
-              <h2 id={id} className={`display mt-3 max-w-[22ch] text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] ${center ? "mx-auto text-balance" : ""}`}>
+              <h2 id={id} className={`display ${label ? "mt-3" : ""} max-w-[22ch] text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] ${center ? "mx-auto text-balance" : ""}`}>
                 {title}
               </h2>
             )}

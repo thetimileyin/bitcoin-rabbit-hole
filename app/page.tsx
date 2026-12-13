@@ -292,7 +292,6 @@ export default function Home() {
       {/* ================================ Close ================================ */}
       <Section
         id="anywhere"
-        label="Anywhere"
         title="Not sure where to begin? Let chance decide."
         center
         aside={
