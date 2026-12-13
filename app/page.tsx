@@ -101,6 +101,9 @@ export default function Home() {
             <RandomLink className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-7 py-5 text-[17px] font-medium text-paper bloom">
               Take me somewhere <IconArrowDownRight className="arrow" />
             </RandomLink>
+            <Link href="/start" className="group whitespace-nowrap text-[16px] text-ink underline decoration-accent underline-offset-[6px] hover:text-accent">
+              New to Bitcoin? Start here <IconArrowRight className="arrow" />
+            </Link>
             <Link href="/map" className="group whitespace-nowrap text-[16px] text-ink-2 underline decoration-rule underline-offset-[6px] hover:text-ink hover:decoration-ink">
               or open the map <IconArrowUpRight className="arrow" />
             </Link>

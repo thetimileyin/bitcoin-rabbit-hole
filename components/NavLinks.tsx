@@ -10,10 +10,12 @@ import { createPortal } from "react-dom";
 import { DepthLink, useDepth } from "./Depth";
 import { Search } from "./Search";
 
-const links = [
+const links: { href: string; label: string; wide?: boolean }[] = [
+  { href: "/start", label: "Start here" },
   { href: "/topics", label: "Topics" },
   { href: "/map", label: "Map" },
-  { href: "/contribute", label: "Contribute" },
+  // Shown from wide screens up; the menu and footer carry it below that.
+  { href: "/contribute", label: "Contribute", wide: true },
 ];
 
 const isActive = (pathname: string, href: string) =>
@@ -32,7 +34,7 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`relative hidden px-3 py-3 text-[15px] transition-colors hover:text-ink md:block ${active ? "text-ink" : "text-ink-2"}`}
+            className={`relative hidden whitespace-nowrap px-3 py-3 text-[15px] transition-colors hover:text-ink ${l.wide ? "xl:block" : "md:block"} ${active ? "text-ink" : "text-ink-2"}`}
           >
             {l.label}
             <span

@@ -7,6 +7,8 @@ import { Suspense, ViewTransition } from "react";
 import { Blocks } from "@/components/Blocks";
 import { Figure } from "@/components/figures/Figure";
 import { RandomArrival } from "@/components/RandomArrival";
+import { PathBar, PathMark } from "@/components/StartPath";
+import { PATH_DOORS, START_PATH } from "@/lib/path";
 import { DecodeTitle } from "@/components/DecodeTitle";
 import { LessonToggle, ReadFullLesson } from "@/components/LessonMode";
 import { RandomLink } from "@/components/RandomLink";
@@ -63,6 +65,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
       <article data-has-tldr={tldr ? "" : undefined} className="overflow-x-clip">
         <div className="read-progress" aria-hidden="true" />
         <TrailRecorder slug={slug} />
+        <PathMark slug={slug} />
 
         {/* ------------------------------- Header ------------------------------- */}
         {/*
@@ -132,6 +135,15 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
             {/* --------------------------- Body --------------------------- */}
             <div className="col-span-full row-start-4 mt-14 min-w-0 md:mt-20 lg:col-[1/span_7] lg:row-start-3">
+              {(START_PATH as readonly string[]).includes(slug) && (
+                <Suspense fallback={null}>
+                  <PathBar
+                    slug={slug}
+                    stops={START_PATH.map((s) => ({ slug: s, title: getTopic(s)!.title }))}
+                    doors={PATH_DOORS.map((s) => ({ slug: s, title: getTopic(s)!.shortTitle }))}
+                  />
+                </Suspense>
+              )}
               <div id="lesson" className="lesson-full scroll-mt-24">
                 <Blocks intro={topic.introduction} blocks={topic.content} />
               </div>

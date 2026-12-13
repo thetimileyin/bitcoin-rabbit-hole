@@ -6,6 +6,7 @@ import type { SearchDoc } from "@/lib/search";
 export const dynamic = "force-static";
 
 const PAGES: SearchDoc[] = [
+  { kind: "page", title: "Start here", href: "/start", where: "Page", summary: "Bitcoin from zero in ten short stops, in order.", aka: ["beginner", "begin", "new", "getting started", "basics", "first"] },
   { kind: "page", title: "All topics", href: "/topics", where: "Page", summary: "The index: every topic, grouped by category.", aka: ["index", "contents", "categories"] },
   { kind: "page", title: "Glossary", href: "/glossary", where: "Page", summary: "Short, sourced definitions of the words you meet in Bitcoin.", aka: ["definitions", "terms", "dictionary", "jargon"] },
   { kind: "page", title: "Exploration map", href: "/map", where: "Page", summary: "Every topic and how they connect, on one map.", aka: ["map", "graph", "connections"] },

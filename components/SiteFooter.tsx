@@ -35,6 +35,7 @@ export function SiteFooter() {
         <nav aria-label="Explore" className="md:col-span-2 md:col-start-11">
           <h2 className="meta text-ink-3">Explore</h2>
           <ul className="mt-4 space-y-2 text-[15px]">
+            <li><Link className="topic-link no-underline hover:underline" href="/start">Start here</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/topics">All topics</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/map">Exploration map</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/glossary">Glossary</Link></li>

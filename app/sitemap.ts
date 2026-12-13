@@ -6,6 +6,7 @@ import { absolute, LAUNCH_REVIEW } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: absolute("/"), priority: 1 },
+    { url: absolute("/start"), priority: 0.9 },
     { url: absolute("/topics"), priority: 0.9 },
     { url: absolute("/glossary"), priority: 0.8 },
     { url: absolute("/map"), priority: 0.7 },
