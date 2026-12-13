@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absolute("/glossary"), priority: 0.8 },
     { url: absolute("/map"), priority: 0.7 },
     { url: absolute("/play"), priority: 0.5 },
+    { url: absolute("/play/wallet"), priority: 0.6 },
     { url: absolute("/contribute"), priority: 0.4 },
   ];
   const topics: MetadataRoute.Sitemap = getPublishedTopics().map((t) => ({

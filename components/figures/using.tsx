@@ -412,7 +412,7 @@ export function AddressCheck() {
   return (
     <div>
       <p className="meta text-ink-3">Tap a character to mistype it</p>
-      <div className="mt-3 flex flex-wrap gap-[3px] font-sans tabular-nums text-[15px]" role="group" aria-label="Example address, one button per character">
+      <div className="mt-3 flex flex-wrap gap-[3px] font-sans tabular-nums text-[15px] [font-variant-ligatures:no-contextual]" role="group" aria-label="Example address, one button per character">
         {[...addr].map((c, i) =>
           i < prefix ? (
             <span key={i} className="grid h-8 w-6 place-items-center text-ink-3">{c}</span>

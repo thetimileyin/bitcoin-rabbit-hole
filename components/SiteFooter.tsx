@@ -40,6 +40,7 @@ export function SiteFooter() {
             <li><Link className="topic-link no-underline hover:underline" href="/map">Exploration map</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/glossary">Glossary</Link></li>
             <li><RandomLink className="topic-link no-underline hover:underline">Take me somewhere</RandomLink></li>
+            <li><Link className="topic-link no-underline hover:underline" href="/play/wallet">Practice wallet</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/play">Find the thread</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/fall">Your fall</Link></li>
             <li><Link className="topic-link no-underline hover:underline" href="/contribute">Contribute</Link></li>

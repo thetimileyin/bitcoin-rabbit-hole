@@ -10,6 +10,7 @@ const PAGES: SearchDoc[] = [
   { kind: "page", title: "All topics", href: "/topics", where: "Page", summary: "The index: every topic, grouped by category.", aka: ["index", "contents", "categories"] },
   { kind: "page", title: "Glossary", href: "/glossary", where: "Page", summary: "Short, sourced definitions of the words you meet in Bitcoin.", aka: ["definitions", "terms", "dictionary", "jargon"] },
   { kind: "page", title: "Exploration map", href: "/map", where: "Page", summary: "Every topic and how they connect, on one map.", aka: ["map", "graph", "connections"] },
+  { kind: "page", title: "Practice wallet", href: "/play/wallet", where: "Page", summary: "Make a wallet, back it up, receive, send and spot a scam, with practice sats.", aka: ["practice", "try", "demo", "simulator", "wallet", "sandbox"] },
   { kind: "page", title: "Find the thread", href: "/play", where: "Page", summary: "A game: get from one topic to another through the links between them.", aka: ["game", "play", "puzzle"] },
   { kind: "page", title: "Your fall", href: "/fall", where: "Page", summary: "The topics you have read so far, as a path.", aka: ["history", "progress", "trail"] },
   { kind: "page", title: "Contribute", href: "/contribute", where: "Page", summary: "Report an error, suggest a source, a connection or a topic.", aka: ["help", "mistake", "correction", "github"] },

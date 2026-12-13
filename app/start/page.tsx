@@ -33,6 +33,20 @@ export default function StartPage() {
           What it is, how to hold it, how to buy and send it, and how to spot a scam. About {total} minutes, in order.
         </p>
         <StartList stops={stops} />
+        <Link
+          href="/play/wallet"
+          className="group mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-[0.5px] border-rule bg-paper-2 p-5 hover:border-ink-3 md:p-6"
+        >
+          <span>
+            <span className="block text-[1.125rem] font-semibold tracking-[-0.01em] group-hover:text-accent">Try it hands-on</span>
+            <span className="mt-1 block text-[15px] text-ink-2">
+              A practice wallet: make one, back it up, receive, send, and face a scam.
+            </span>
+          </span>
+          <span className="flex items-center gap-2 text-[15px]">
+            Open the practice wallet <IconArrowRight className="arrow" />
+          </span>
+        </Link>
       </section>
 
       <section aria-labelledby="after" className="mx-auto mt-10 max-w-[1400px] px-4 md:mt-16 md:px-8">
