@@ -84,27 +84,27 @@ export default function Home() {
   return (
     <PageFall>
       {/* ================================ Hero ================================ */}
-      {/* A poster: the question fills the screen, one action under it. The map has its own section below. */}
-      <section className="mx-auto flex max-w-[1400px] flex-col justify-end px-4 pb-16 pt-14 md:px-8 md:pb-20 md:pt-24 lg:min-h-[calc(100dvh-4rem)] lg:pt-16">
-        <p className="kicker settle text-accent">
-          {nodes.length} topics <span className="text-ink-3">·</span> {edges.length} links
-        </p>
-        <h1 className="display settle mt-6 text-[clamp(2.75rem,8.5vw,7.5rem)] leading-[0.95]">
-          Where do you <br className="hidden sm:inline" />
-          want to fall?
-        </h1>
-        <div className="settle-2 mt-10 flex flex-col gap-10 border-t-[0.5px] border-rule pt-8 md:mt-14 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-[38ch] text-pretty font-sans text-[1.125rem] leading-[1.5] text-ink-2 md:text-[1.25rem]">
+      {/* One message, one action, one image. Everything else lives in the sections below. */}
+      <section className="mx-auto grid max-w-[1400px] gap-12 px-4 pb-16 pt-12 md:px-8 md:pt-20 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-12 lg:items-center lg:pt-10">
+        <div className="lg:col-span-6">
+          <h1 className="display settle text-[clamp(2.75rem,7vw,6.75rem)] leading-[1]">
+            Where do you want to fall?
+          </h1>
+          <p className="settle-2 mt-8 max-w-[34ch] font-sans text-[1.375rem] leading-[1.4] text-ink-2 md:text-[1.625rem]">
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
-          <div className="settle-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="settle-3 mt-10 flex flex-wrap gap-3">
             <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
               Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/start" className="group whitespace-nowrap text-[15px] text-ink underline decoration-accent underline-offset-[6px] hover:text-accent">
-              New to Bitcoin? Start here <IconArrowRight className="arrow" />
+            <Link href="/map" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-5 py-3.5 text-[15px] bloom">
+              Open the map <IconArrowUpRight className="arrow" />
             </Link>
           </div>
+        </div>
+
+        <div className="settle-2 lg:col-span-6 xl:-mr-6">
+          <MapPreview nodes={nodes} edges={edges} categories={categories.map((c) => ({ id: c.id, name: c.name }))} />
         </div>
       </section>
 
@@ -139,22 +139,6 @@ export default function Home() {
               <CategoryCard data={categoryCard(c.id, edges)} wide={i === 0} />
             </div>
           ))}
-        </div>
-      </Section>
-
-      {/* ================================ The map ================================ */}
-      <Section
-        id="map"
-        label="The map"
-        title="Every topic, and how they connect."
-        aside={
-          <Link href="/map" className="group whitespace-nowrap text-[15px] hover:text-accent">
-            Open the full map <IconArrowUpRight className="arrow" />
-          </Link>
-        }
-      >
-        <div className="mx-auto max-w-[56rem]">
-          <MapPreview nodes={nodes} edges={edges} categories={categories.map((c) => ({ id: c.id, name: c.name }))} />
         </div>
       </Section>
 
