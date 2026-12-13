@@ -50,8 +50,10 @@ export function NavLinks() {
       <RandomLink
         className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2 py-2.5 text-[13px] font-medium text-paper bloom min-[360px]:text-[14px] md:ml-2 md:px-4"
       >
-        Take me somewhere
-        <IconArrowDownRight className="arrow hidden min-[400px]:inline-block" />
+        {/* The short label on phones, where the header has little room. */}
+        <span className="md:hidden">Surprise me</span>
+        <span className="hidden md:inline">Take me somewhere</span>
+        <IconArrowDownRight className="arrow" />
       </RandomLink>
       <MobileMenu pathname={pathname} />
     </nav>
