@@ -117,7 +117,7 @@ export function LivePulse({ compact = false }: { compact?: boolean }) {
 
       {/* Rhythm: when recent blocks arrived */}
       <div className="mt-6" role="img" aria-label={`The last ${blocks.length} blocks arrived on average ${avg.toFixed(1)} minutes apart.`}>
-        <div className="relative h-12 border-b-[0.5px] border-rule">
+        <div className="relative h-12 border-b-2 border-rule">
           {blocks.map((b, i) => {
             const x = ((b.time - t0) / span) * 100;
             const isTip = i === blocks.length - 1;
@@ -149,7 +149,7 @@ export function LivePulse({ compact = false }: { compact?: boolean }) {
               </span>
             </p>
           </div>
-          <div className="mt-2 h-2 border-[0.5px] border-rule" role="progressbar" aria-valuenow={Math.round(r.progress)} aria-valuemin={0} aria-valuemax={100} aria-label="Progress through the current difficulty period">
+          <div className="mt-2 h-2 border-2 border-rule" role="progressbar" aria-valuenow={Math.round(r.progress)} aria-valuemin={0} aria-valuemax={100} aria-label="Progress through the current difficulty period">
             <div className="h-full bg-ink" style={{ width: `${r.progress}%` }} />
           </div>
         </div>

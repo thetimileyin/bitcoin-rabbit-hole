@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight, Schibsted_Grotesk } from "next/font/google";
+import { Archivo, Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BloomPointer } from "@/components/BloomPointer";
@@ -11,9 +11,11 @@ import { getPublishedTopics } from "@/lib/content";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Schibsted Grotesk for headlines, Instrument Serif for quotations, Inter Tight for everything else.
+// Archivo (a touch expanded) for headlines, JetBrains Mono for labels, Instrument Serif for quotations,
+// Inter Tight for reading.
 const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap", style: ["normal", "italic"] });
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-schibsted", display: "swap" });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
@@ -38,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${interTight.variable} ${schibsted.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${interTight.variable} ${archivo.variable} ${mono.variable} ${instrument.variable}`} suppressHydrationWarning>
       <body className="grain min-h-[100dvh] bg-paper text-ink antialiased">
         {/* Full lesson or TL;DR, decided before paint. See components/LessonMode.tsx. */}
         <Script id="lesson-mode" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: LESSON_MODE_SCRIPT }} />

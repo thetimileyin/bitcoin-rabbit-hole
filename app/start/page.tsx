@@ -36,7 +36,7 @@ export default function StartPage() {
         <StartList stops={stops} />
         <Link
           href="/play/wallet"
-          className="group mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-[0.5px] border-rule bg-paper-2 p-5 hover:border-ink-3 md:p-6"
+          className="group mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-2 border-rule bg-paper-2 p-5 hover:border-ink-3 md:p-6"
         >
           <span>
             <span className="block text-[1.125rem] font-semibold tracking-[-0.01em] group-hover:text-accent">Try it hands-on</span>
@@ -51,7 +51,7 @@ export default function StartPage() {
       </section>
 
       <section aria-labelledby="after" className="mx-auto mt-10 max-w-[1400px] px-4 md:mt-16 md:px-8">
-        <div className="border-t-[0.5px] border-rule pt-5">
+        <div className="border-t-2 border-rule pt-5">
           <p className="kicker text-accent">After that</p>
           <h2 id="after" className="display mt-3 text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04]">
             Three ways down.
@@ -60,7 +60,7 @@ export default function StartPage() {
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {doors.map((d) => (
             <li key={d.slug}>
-              <Link href={`/topics/${d.slug}`} className="group flex h-full flex-col justify-between gap-8 border-[0.5px] border-rule p-6 hover:border-ink-3">
+              <Link href={`/topics/${d.slug}`} className="group flex h-full flex-col justify-between gap-8 border-2 border-rule p-6 hover:border-ink-3">
                 <span>
                   <Still slug={d.slug} sizes="(min-width: 768px) 30vw, 90vw" className="mb-6" />
                   <span className="block text-[1.375rem] font-semibold tracking-[-0.02em] group-hover:text-accent">{d.title}</span>

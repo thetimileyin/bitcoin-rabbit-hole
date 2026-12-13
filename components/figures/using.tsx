@@ -15,7 +15,7 @@ import { chip, Readout, Slider } from "./kit";
 
 function Box({ children, accent, className = "" }: { children: React.ReactNode; accent?: boolean; className?: string }) {
   return (
-    <div className={`border-[0.5px] bg-paper p-4 ${accent ? "border-accent" : "border-rule"} ${className}`}>{children}</div>
+    <div className={`border-2 bg-paper p-4 ${accent ? "border-accent" : "border-rule"} ${className}`}>{children}</div>
   );
 }
 
@@ -48,7 +48,7 @@ export function KeysNotCoins() {
           {lockers.map((l, i) => (
             <li
               key={i}
-              className={`border-[0.5px] px-2.5 py-3 font-sans tabular-nums text-[13px] ${
+              className={`border-2 px-2.5 py-3 font-sans tabular-nums text-[13px] ${
                 l.mine ? "border-accent bg-accent-soft text-ink" : "border-rule bg-paper text-ink-3"
               }`}
             >
@@ -111,7 +111,7 @@ export function SeedToKeys() {
       <Down />
       <div className="grid grid-cols-2 gap-2 @xl:grid-cols-4">
         {["key 0 → bc1q…7x", "key 1 → bc1q…m2", "key 2 → bc1q…ad", "key 3 → bc1q…9k"].map((k) => (
-          <div key={k} className="border-[0.5px] border-rule bg-paper px-3 py-2.5 font-sans tabular-nums text-[12px] text-ink-2">
+          <div key={k} className="border-2 border-rule bg-paper px-3 py-2.5 font-sans tabular-nums text-[12px] text-ink-2">
             {k}
           </div>
         ))}
@@ -136,13 +136,13 @@ export function CustodyCompare() {
     { q: "If the company fails", them: "You may get back part, or nothing", you: "No effect" },
   ];
   return (
-    <div className="overflow-hidden border-[0.5px] border-rule">
+    <div className="overflow-hidden border-2 border-rule">
       <div className="grid grid-cols-[1fr_1fr_1fr] bg-paper-2 text-[13px]">
         <span className="p-3" />
         <span className="meta p-3 text-ink-3">A company</span>
         <span className="meta p-3 text-accent">You</span>
       </div>
-      <dl className="divide-y-[0.5px] divide-rule border-t-[0.5px] border-rule bg-paper">
+      <dl className="divide-y-2 divide-rule border-t-2 border-rule bg-paper">
         {rows.map((r) => (
           <div key={r.q} className="grid grid-cols-[1fr_1fr_1fr] text-[13px] leading-snug">
             <dt className="p-3 font-medium">{r.q}</dt>
@@ -254,7 +254,7 @@ export function WhereFeesHide() {
           </li>
         ))}
       </ul>
-      <dl className="mt-5 grid grid-cols-2 gap-[0.5px] bg-rule">
+      <dl className="mt-5 grid grid-cols-2 gap-[2px] bg-rule">
         <Readout label="Ends up as bitcoin">{fmt(kept)}</Readout>
         <Readout label="Total cost" accent>
           {fmt(lost)} · {Number(((lost / amount) * 100).toFixed(1))}%
@@ -321,7 +321,7 @@ export function SpotTheScam() {
           const a = answers[i];
           const correct = a !== null && a === m.scam;
           return (
-            <li key={i} className="border-[0.5px] border-rule bg-paper p-4">
+            <li key={i} className="border-2 border-rule bg-paper p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <span className="text-[14px] font-semibold">{m.from}</span>
                 <span className="meta text-ink-3">{m.via}</span>
@@ -422,7 +422,7 @@ export function AddressCheck() {
               type="button"
               onClick={() => bump(i)}
               aria-label={`Character ${i + 1}, ${c}${changed[i] ? ", changed" : ""}`}
-              className={`grid h-8 w-6 place-items-center border-[0.5px] transition-colors duration-150 ${
+              className={`grid h-8 w-6 place-items-center border-2 transition-colors duration-150 ${
                 changed[i] ? "border-accent bg-accent text-on-accent" : "border-rule bg-paper hover:border-ink-3"
               }`}
             >
@@ -465,7 +465,7 @@ export function FeeQueue() {
         {waiting.map((f, i) => (
           <li
             key={i}
-            className={`grid h-10 w-12 place-items-center border-[0.5px] font-sans tabular-nums text-[12px] ${
+            className={`grid h-10 w-12 place-items-center border-2 font-sans tabular-nums text-[12px] ${
               i < fits ? "border-ink bg-ink text-paper" : f === yours ? "border-accent text-accent" : "border-rule bg-paper text-ink-3"
             }`}
           >
@@ -475,7 +475,7 @@ export function FeeQueue() {
       </ol>
       <div className="mt-4 grid gap-3 text-[13px] leading-snug @xl:grid-cols-3">
         <p><span className="mr-1.5 inline-block size-2.5 bg-ink align-middle" /> Fit in the next block: the highest bids.</p>
-        <p><span className="mr-1.5 inline-block size-2.5 border-[0.5px] border-accent align-middle" /> Yours at 12 sat/vB: likely the block after.</p>
+        <p><span className="mr-1.5 inline-block size-2.5 border-2 border-accent align-middle" /> Yours at 12 sat/vB: likely the block after.</p>
         <p className="text-ink-2">A new block about every ten minutes, so the queue keeps moving.</p>
       </div>
     </div>
@@ -532,7 +532,7 @@ export function BackupMap() {
   return (
     <ul className="grid gap-2 @xl:grid-cols-2">
       {cases.map((c) => (
-        <li key={c.lost} className={`border-[0.5px] bg-paper p-4 ${c.ok ? "border-rule" : "border-accent"}`}>
+        <li key={c.lost} className={`border-2 bg-paper p-4 ${c.ok ? "border-rule" : "border-accent"}`}>
           <div className="flex items-baseline justify-between gap-3">
             <Tag accent={!c.ok}>Lost: {c.lost}</Tag>
           </div>
@@ -603,7 +603,7 @@ export function PriceDrivers() {
         <Tag>What moves demand</Tag>
         <ul className="mt-2 flex flex-wrap gap-1.5">
           {forces.map((f) => (
-            <li key={f} className="border-[0.5px] border-rule bg-paper px-2.5 py-1.5 text-[12px]">{f}</li>
+            <li key={f} className="border-2 border-rule bg-paper px-2.5 py-1.5 text-[12px]">{f}</li>
           ))}
         </ul>
       </div>
@@ -623,13 +623,13 @@ export function CoinCompare() {
     { q: "Who leads", btc: "No company or foundation", others: "Often a company or foundation" },
   ];
   return (
-    <div className="overflow-hidden border-[0.5px] border-rule">
+    <div className="overflow-hidden border-2 border-rule">
       <div className="grid grid-cols-[6rem_1fr_1fr] bg-paper-2 text-[13px] @xl:grid-cols-[8rem_1fr_1fr]">
         <span className="p-3" />
         <span className="meta p-3 text-accent">Bitcoin</span>
         <span className="meta p-3 text-ink-3">Many others</span>
       </div>
-      <dl className="divide-y-[0.5px] divide-rule border-t-[0.5px] border-rule bg-paper">
+      <dl className="divide-y-2 divide-rule border-t-2 border-rule bg-paper">
         {rows.map((r) => (
           <div key={r.q} className="grid grid-cols-[6rem_1fr_1fr] text-[13px] leading-snug @xl:grid-cols-[8rem_1fr_1fr]">
             <dt className="p-3 font-medium">{r.q}</dt>

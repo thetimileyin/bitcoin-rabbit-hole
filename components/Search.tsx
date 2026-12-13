@@ -128,13 +128,13 @@ export function Search() {
         onPointerEnter={() => void loadIndex().catch(() => {})}
         aria-label="Search"
         aria-keyshortcuts="Meta+K Control+K /"
-        className="press group flex h-10 items-center gap-2 px-1.5 text-ink-2 transition-colors hover:text-ink min-[360px]:px-2 lg:mr-2 lg:w-56 lg:border-[0.5px] lg:border-rule lg:pl-3.5 lg:pr-2 lg:hover:border-ink-3 xl:w-72"
+        className="press group flex h-10 items-center gap-2 px-1.5 text-ink-2 transition-colors hover:text-ink min-[360px]:px-2 lg:mr-2 lg:w-56 lg:border-2 lg:border-rule lg:pl-3.5 lg:pr-2 lg:hover:border-ink-3 xl:w-72"
       >
         <IconSearch className="text-[17px] lg:text-[15px]" />
         <span className="hidden text-[14px] text-ink-3 transition-colors group-hover:text-ink-2 lg:inline">
           Search<span className="hidden xl:inline"> topics and terms</span>
         </span>
-        <kbd className="meta ml-auto hidden min-w-[2.25rem] border-[0.5px] border-rule px-1.5 py-0.5 text-center text-[11px] text-ink-3 lg:inline-block">
+        <kbd className="meta ml-auto hidden min-w-[2.25rem] border-2 border-rule px-1.5 py-0.5 text-center text-[11px] text-ink-3 lg:inline-block">
           {mac ? "⌘K" : "Ctrl K"}
         </kbd>
       </button>
@@ -146,8 +146,8 @@ export function Search() {
         onClick={(e) => e.target === dialog.current && setOpen(false)}
         className="search-dialog fixed inset-x-0 bottom-auto top-3 mx-auto my-0 w-[min(40rem,calc(100vw-24px))] max-w-none bg-transparent p-0 text-ink sm:top-[12vh]"
       >
-        <div className="flex max-h-[calc(100dvh-24px)] flex-col border-[0.5px] border-rule bg-paper shadow-float sm:max-h-[72vh]">
-          <div className="relative flex shrink-0 items-center border-b-[0.5px] border-rule">
+        <div className="flex max-h-[calc(100dvh-24px)] flex-col border-[3px] border-rule bg-paper shadow-float sm:max-h-[72vh]">
+          <div className="relative flex shrink-0 items-center border-b-2 border-rule">
             <IconSearch className="pointer-events-none absolute left-4 text-[18px] text-ink-3" />
             <input
               ref={input}
@@ -243,7 +243,7 @@ export function Search() {
                         setQ(t);
                         input.current?.focus();
                       }}
-                      className="press border-[0.5px] border-rule px-3 py-1.5 text-[14px] text-ink-2 hover:text-ink bloom"
+                      className="press border-2 border-rule px-3 py-1.5 text-[14px] text-ink-2 hover:text-ink bloom"
                     >
                       {t}
                     </button>
@@ -259,7 +259,7 @@ export function Search() {
             )}
           </div>
 
-          <p className="meta hidden shrink-0 gap-5 border-t-[0.5px] border-rule px-5 py-2.5 text-ink-3 [@media(hover:hover)]:flex">
+          <p className="meta hidden shrink-0 gap-5 border-t-2 border-rule px-5 py-2.5 text-ink-3 [@media(hover:hover)]:flex">
             <span>↑ ↓ to move</span>
             <span>Enter to open</span>
             <span>Esc to close</span>

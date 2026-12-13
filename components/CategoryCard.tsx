@@ -32,7 +32,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
 
   return (
     <article
-      className="cat-card group/card relative flex h-full flex-col border-[0.5px] border-rule bg-paper p-5 md:p-6"
+      className="cat-card group/card relative flex h-full flex-col border-2 border-rule bg-paper p-5 md:p-6"
       onPointerLeave={() => setActive(null)}
     >
       {/* Top row: symbol and count on the left, the category's own mini map on the right. */}
@@ -81,7 +81,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
       </div>
 
       {/* Name: a stretched link, so the whole card opens the category in the index. */}
-      <h3 className={`mt-auto pt-6 font-semibold sm:pt-10 tracking-[-0.025em] ${wide ? "text-[2.25rem] md:text-[2.75rem]" : "text-[1.5rem]"} leading-[1.05]`}>
+      <h3 className={`display mt-auto pt-6 sm:pt-10 ${wide ? "text-[2.25rem] md:text-[2.75rem]" : "text-[1.5rem]"} leading-[1.05]`}>
         <Link href={`/topics#${data.id}`} className="cc-name outline-none after:absolute after:inset-0 after:content-['']">
           {data.name}
         </Link>
@@ -103,7 +103,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
                 onPointerEnter={() => setActive(t.slug)}
                 onFocus={() => setActive(t.slug)}
                 onBlur={() => setActive(null)}
-                className="group/row flex items-baseline justify-between gap-3 border-t-[0.5px] border-rule py-2.5 text-[14px] leading-snug transition-colors hover:text-accent focus-visible:text-accent"
+                className="group/row flex items-baseline justify-between gap-3 border-t-2 border-rule py-2.5 text-[14px] leading-snug transition-colors hover:text-accent focus-visible:text-accent"
               >
                 <span>{t.title}</span>
                 <IconArrowRight className="text-ink-3 transition-transform duration-200 group-hover/row:translate-x-1 group-hover/row:text-accent" />

@@ -5,7 +5,7 @@
 import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 export const chip =
-  "press border-[0.5px] px-3 py-2 font-sans tabular-nums text-[13px] bloom aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper";
+  "press border-2 px-3 py-2 font-sans tabular-nums text-[13px] bloom aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper";
 
 export function Readout({ label, children, accent }: { label: string; children: ReactNode; accent?: boolean }) {
   return (

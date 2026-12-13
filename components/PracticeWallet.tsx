@@ -228,8 +228,8 @@ export function PracticeWallet() {
         </div>
 
         {/* The wallet itself */}
-        <div className="min-w-0 border-[0.5px] border-rule bg-paper-2">
-          <div className="flex items-baseline justify-between gap-3 border-b-[0.5px] border-rule px-5 py-4">
+        <div className="min-w-0 border-2 border-rule bg-paper-2">
+          <div className="flex items-baseline justify-between gap-3 border-b-2 border-rule px-5 py-4">
             <span className="meta text-ink-3">Practice wallet</span>
             {step >= 2 && (
               <span className="text-right">
@@ -255,7 +255,7 @@ export function PracticeWallet() {
                 <p className="mt-3 text-[13px] leading-snug text-ink-3">
                   For a real wallet: paper, in order, kept offline. Never a photo, never typed into a website.
                 </p>
-                <button type="button" onClick={() => go(1)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
+                <button type="button" onClick={() => go(1)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom">
                   I've written them down <IconArrowRight className="arrow" />
                 </button>
               </>
@@ -318,7 +318,7 @@ export function PracticeWallet() {
                   <button
                     type="button"
                     onClick={() => setTxs([{ label: "From a friend", amount: RECEIVED, confs: 0 }])}
-                    className="press mt-4 w-full border-[0.5px] border-ink px-4 py-2.5 text-[15px] font-medium bloom"
+                    className="press mt-4 w-full border-2 border-ink px-4 py-2.5 text-[15px] font-medium bloom"
                   >
                     Ask a friend to send {sats(RECEIVED)} sats
                   </button>
@@ -329,7 +329,7 @@ export function PracticeWallet() {
                   type="button"
                   disabled={!txs.length || txs[0].confs < 1}
                   onClick={() => go(3)}
-                  className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom disabled:pointer-events-none disabled:opacity-30"
+                  className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom disabled:pointer-events-none disabled:opacity-30"
                 >
                   {txs.length && txs[0].confs < 1 ? "Waiting for a block…" : "Continue"} <IconArrowRight className="arrow" />
                 </button>
@@ -356,7 +356,7 @@ export function PracticeWallet() {
                       onChange={(e) => setTyped(e.target.value)}
                       aria-invalid={!typedValid}
                       aria-describedby="pay-to-check"
-                      className={`mt-2 block w-full resize-none break-all border-[0.5px] bg-paper p-3 font-sans text-[16px] leading-snug outline-none focus-visible:border-ink ${ADDR} ${
+                      className={`mt-2 block w-full resize-none break-all border-2 bg-paper p-3 font-sans text-[16px] leading-snug outline-none focus-visible:border-ink ${ADDR} ${
                         typedValid ? "border-rule" : "border-accent"
                       }`}
                     />
@@ -379,7 +379,7 @@ export function PracticeWallet() {
                         {FEES.map((f) => (
                           <label
                             key={f.id}
-                            className="flex cursor-pointer items-baseline justify-between gap-3 border-[0.5px] border-rule bg-paper px-3 py-2.5 has-checked:border-ink has-disabled:cursor-default has-disabled:opacity-40"
+                            className="flex cursor-pointer items-baseline justify-between gap-3 border-2 border-rule bg-paper px-3 py-2.5 has-checked:border-ink has-disabled:cursor-default has-disabled:opacity-40"
                           >
                             <span className="flex items-baseline gap-2.5">
                               <input type="radio" name="fee" value={f.id} checked={fee === f.id} onChange={() => setFee(f.id)} className="accent-[var(--accent)]" />
@@ -397,7 +397,7 @@ export function PracticeWallet() {
                       type="button"
                       disabled={!typedMatches}
                       onClick={() => setTxs((xs) => [{ label: `To ${short(friendAddress)}`, amount: -(SEND_AMOUNT + feeSats), confs: 0 }, ...xs])}
-                      className="press mt-5 w-full bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom disabled:pointer-events-none disabled:opacity-30"
+                      className="press mt-5 w-full bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom disabled:pointer-events-none disabled:opacity-30"
                     >
                       Send {sats(SEND_AMOUNT)} sats
                     </button>
@@ -408,7 +408,7 @@ export function PracticeWallet() {
                     <p className="mt-3 text-[13px] leading-snug text-ink-3">
                       Sent {sats(SEND_AMOUNT)} sats plus a {sats(feeSats)} sat fee. Once it confirms, it can't be reversed.
                     </p>
-                    <button type="button" onClick={() => go(4)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
+                    <button type="button" onClick={() => go(4)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom">
                       Continue <IconArrowRight className="arrow" />
                     </button>
                   </>
@@ -437,7 +437,7 @@ export function PracticeWallet() {
                         setScam("gave");
                         setDrained(true);
                       }}
-                      className="press border-[0.5px] border-rule bg-paper px-3 py-3 text-[14px] bloom"
+                      className="press border-2 border-rule bg-paper px-3 py-3 text-[14px] bloom"
                     >
                       Send the words
                     </button>
@@ -478,7 +478,7 @@ export function PracticeWallet() {
                 )}
 
                 {scam === "refused" && (
-                  <div className="mt-6 border-t-[0.5px] border-rule pt-5">
+                  <div className="mt-6 border-t-2 border-rule pt-5">
                     <p className="flex items-center gap-2 text-[15px] font-medium">
                       <IconCheck /> Practice done
                     </p>
@@ -494,7 +494,7 @@ export function PracticeWallet() {
       </div>
 
       {step === 4 && scam === "refused" && (
-        <div className="settle mt-14 border-t-[0.5px] border-rule pt-5">
+        <div className="settle mt-14 border-t-2 border-rule pt-5">
           <p className="kicker text-accent">Next</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {[
@@ -503,7 +503,7 @@ export function PracticeWallet() {
               ["bitcoin-fees", "Fees"],
             ].map(([slug, label]) => (
               <li key={slug}>
-                <Link href={`/topics/${slug}`} className="press group inline-flex items-center gap-2 border-[0.5px] border-rule px-4 py-2.5 text-[15px] bloom">
+                <Link href={`/topics/${slug}`} className="press group inline-flex items-center gap-2 border-2 border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom">
                   {label} <IconArrowRight className="arrow" />
                 </Link>
               </li>
@@ -517,7 +517,7 @@ export function PracticeWallet() {
 
 function TxList({ txs, first }: { txs: Tx[]; first?: boolean }) {
   return (
-    <ul className={`${first ? "" : "mt-4"} divide-y-[0.5px] divide-rule border-y-[0.5px] border-rule`} aria-live="polite">
+    <ul className={`${first ? "" : "mt-4"} divide-y-2 divide-rule border-y-2 border-rule`} aria-live="polite">
       {txs.map((t, i) => (
         <li key={i} className="flex items-baseline justify-between gap-3 py-3">
           <span className="min-w-0">

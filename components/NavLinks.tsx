@@ -34,13 +34,13 @@ export function NavLinks() {
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`relative hidden whitespace-nowrap px-3 py-3 text-[15px] transition-colors hover:text-ink ${l.wide ? "xl:block" : "md:block"} ${active ? "text-ink" : "text-ink-2"}`}
+            className={`group/nav relative hidden whitespace-nowrap px-3 py-3 font-mono text-[13px] font-medium uppercase tracking-[0.02em] transition-colors hover:text-ink ${l.wide ? "xl:block" : "md:block"} ${active ? "text-ink" : "text-ink-2"}`}
           >
             {l.label}
             <span
               aria-hidden="true"
-              className={`absolute inset-x-3 bottom-2 h-px bg-ink transition-transform duration-300 ease-[var(--ease-out)] ${
-                active ? "scale-x-100" : "scale-x-0"
+              className={`absolute inset-x-3 bottom-2 h-[3px] transition-transform duration-300 ease-[var(--ease-out)] ${
+                active ? "scale-x-100 bg-accent" : "scale-x-0 bg-ink group-hover/nav:scale-x-100"
               }`}
               style={{ transformOrigin: "left" }}
             />
@@ -48,7 +48,7 @@ export function NavLinks() {
         );
       })}
       <RandomLink
-        className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2.5 py-1.5 text-[13px] font-medium text-paper bloom min-[360px]:text-[14px] md:ml-2 md:px-3"
+        className="press group ml-1 mr-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2.5 py-1.5 font-mono text-[12px] font-bold uppercase text-paper bloom min-[360px]:text-[13px] md:ml-2 md:px-3"
       >
         Fall in
         <IconArrowDownRight className="arrow" />
@@ -126,7 +126,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
               {items.map((l) => {
                 const active = isActive(pathname, l.href);
                 return (
-                  <li key={l.href} className="border-b-[0.5px] border-rule">
+                  <li key={l.href} className="border-b-2 border-rule">
                     <Link
                       href={l.href}
                       aria-current={active ? "page" : undefined}

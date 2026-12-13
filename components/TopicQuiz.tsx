@@ -84,7 +84,7 @@ export function TopicQuiz({
         <p className="meta text-ink-3">{items.length} questions</p>
       </div>
 
-      <div className="quiz-card mt-6 border-[0.5px] border-rule bg-paper p-5 md:p-8">
+      <div className="quiz-card hard mt-6 border-[3px] border-rule bg-paper p-5 md:p-8">
         {/* Progress: one segment per question */}
         <ol className="flex gap-1.5" aria-label="Progress">
           {items.map((it, i) => {
@@ -107,7 +107,7 @@ export function TopicQuiz({
             <p ref={headRef} tabIndex={-1} className="meta mt-6 text-ink-3 outline-none">
               Question {step + 1} of {items.length}
             </p>
-            <p className="mt-2 text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] md:text-[1.625rem]" id={`q-${step}`}>
+            <p className="display mt-2 text-[1.375rem] leading-snug  md:text-[1.625rem]" id={`q-${step}`}>
               {current.question}
             </p>
 
@@ -129,11 +129,11 @@ export function TopicQuiz({
                       onClick={() => choose(i)}
                       aria-disabled={answered}
                       aria-pressed={isPick}
-                      className={`press group flex min-h-12 w-full items-center gap-4 border-[0.5px] px-4 py-3 text-left text-[15px] leading-snug transition-[border-color,background-color,opacity] duration-200 md:text-[16px] ${tone} ${answered ? "cursor-default" : ""}`}
+                      className={`press group flex min-h-12 w-full items-center gap-4 border-2 px-4 py-3 text-left text-[15px] leading-snug transition-[border-color,background-color,opacity] duration-200 md:text-[16px] ${tone} ${answered ? "cursor-default" : ""}`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`grid h-7 w-7 shrink-0 place-items-center border-[0.5px] font-sans tabular-nums text-[12px] transition-colors ${
+                        className={`grid h-7 w-7 shrink-0 place-items-center border-2 font-sans tabular-nums text-[12px] transition-colors ${
                           answered && isAnswer
                             ? "border-accent bg-accent text-on-accent"
                             : answered && isPick
@@ -201,7 +201,7 @@ export function TopicQuiz({
                   Fall further <IconArrowRight className="arrow" />
                 </Link>
               )}
-              <button type="button" onClick={restart} className="press border-[0.5px] border-rule px-5 py-3 text-[15px] bloom">
+              <button type="button" onClick={restart} className="press border-2 border-rule px-5 py-3 text-[15px] bloom">
                 Try again
               </button>
             </div>

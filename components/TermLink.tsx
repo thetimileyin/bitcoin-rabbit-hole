@@ -76,7 +76,7 @@ export function TermLink({ slug, term, definition, children }: { slug: string; t
             ref={tip}
             id={id}
             role="tooltip"
-            className="pointer-events-none fixed z-[60] block w-[min(20rem,calc(100vw-24px))] border-[0.5px] border-rule bg-paper p-4 font-sans shadow-float"
+            className="pointer-events-none fixed z-[60] block w-[min(20rem,calc(100vw-24px))] border-[3px] border-rule bg-paper p-4 font-sans shadow-float"
             style={pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0, visibility: "hidden" }}
           >
             <span className="kicker block text-accent">Glossary</span>

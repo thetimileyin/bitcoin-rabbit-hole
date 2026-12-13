@@ -34,7 +34,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
   };
 
   const card =
-    "group/opt relative flex cursor-pointer flex-col gap-0.5 border-[0.5px] border-rule px-3.5 py-3 sm:gap-1 sm:p-4 transition-colors duration-150 hover:border-ink-3 has-[:checked]:border-ink has-[:checked]:bg-paper-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent";
+    "group/opt relative flex cursor-pointer flex-col gap-0.5 border-2 border-rule px-3.5 py-3 sm:gap-1 sm:p-4 transition-colors duration-150 hover:border-ink-3 has-[:checked]:border-ink has-[:checked]:bg-paper-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent";
 
   return (
     <dialog
@@ -50,7 +50,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
           e.preventDefault();
           finish({ level, interests });
         }}
-        className="flex max-h-[calc(100dvh-24px)] flex-col overflow-y-auto border-[0.5px] border-rule bg-paper shadow-float sm:max-h-[80vh]"
+        className="flex max-h-[calc(100dvh-24px)] flex-col overflow-y-auto border-[3px] border-rule bg-paper shadow-float sm:max-h-[80vh]"
       >
         <div className="flex items-start justify-between gap-6 p-5 pb-0 md:p-7 md:pb-0">
           <div>
@@ -85,7 +85,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
                 <span className="flex items-center gap-2.5 text-[15px] font-medium">
                   <span
                     aria-hidden="true"
-                    className="grid size-3.5 shrink-0 place-items-center rounded-full border-[0.5px] border-ink-3 group-has-[:checked]/opt:border-ink"
+                    className="grid size-3.5 shrink-0 place-items-center rounded-full border-2 border-ink-3 group-has-[:checked]/opt:border-ink"
                   >
                     <span className="size-1.5 scale-0 rounded-full bg-accent transition-transform duration-150 group-has-[:checked]/opt:scale-100" />
                   </span>
@@ -113,7 +113,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
                 <span className="flex items-center gap-2.5 text-[15px] font-medium">
                   <span
                     aria-hidden="true"
-                    className="grid size-3.5 shrink-0 place-items-center border-[0.5px] border-ink-3 group-has-[:checked]/opt:border-accent group-has-[:checked]/opt:bg-accent"
+                    className="grid size-3.5 shrink-0 place-items-center border-2 border-ink-3 group-has-[:checked]/opt:border-accent group-has-[:checked]/opt:bg-accent"
                   >
                     <svg viewBox="0 0 10 10" className="size-2.5 scale-0 text-on-accent transition-transform duration-150 group-has-[:checked]/opt:scale-100">
                       <path d="M2 5.2 4.2 7.4 8 3" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -127,7 +127,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
           </div>
         </fieldset>
 
-        <div className="sticky bottom-0 mt-6 flex flex-wrap-reverse items-center justify-between gap-3 border-t-[0.5px] border-rule bg-paper px-5 py-4 sm:mt-7 sm:py-5 md:px-7">
+        <div className="sticky bottom-0 mt-6 flex flex-wrap-reverse items-center justify-between gap-3 border-t-2 border-rule bg-paper px-5 py-4 sm:mt-7 sm:py-5 md:px-7">
           <button
             type="button"
             onClick={() => finish({ level: null, interests: [] })}
@@ -137,7 +137,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
           </button>
           <button
             type="submit"
-            className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom"
+            className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom"
           >
             Fall in <IconArrowDownRight className="arrow" />
           </button>

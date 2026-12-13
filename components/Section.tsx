@@ -25,7 +25,7 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={id} className="mx-auto mt-16 max-w-[1400px] px-4 md:mt-32 md:px-8">
-      <header className="border-t-[0.5px] border-rule pt-5">
+      <header className="border-t-[3px] border-rule pt-5">
         <div
           className={
             center
@@ -34,9 +34,9 @@ export function Section({
           }
         >
           <div className="min-w-0">
-            {label && <p className="kicker text-accent">{label}</p>}
+            {label && <p className="kicker stamp">{label}</p>}
             {title && (
-              <h2 id={id} className={`display ${label ? "mt-3" : ""} max-w-[22ch] text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] ${center ? "mx-auto text-balance" : ""}`}>
+              <h2 id={id} className={`display ${label ? "mt-4" : ""} max-w-[22ch] text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.04] ${center ? "mx-auto text-balance" : ""}`}>
                 {title}
               </h2>
             )}

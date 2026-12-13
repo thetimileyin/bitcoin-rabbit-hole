@@ -7,6 +7,7 @@ import { Fragment, ViewTransition } from "react";
 import { Section } from "@/components/Section";
 import { MapPreview } from "@/components/map/MapPreview";
 import { LivePulse } from "@/components/LivePulse";
+import { Ticker } from "@/components/Ticker";
 import { CategoryCard, type CategoryCardData } from "@/components/CategoryCard";
 import type { CategoryId } from "@/content/types";
 import {
@@ -14,6 +15,7 @@ import {
   getCategory,
   getEdges,
   getGraph,
+  getPublishedTopics,
   getTopic,
   getTopicsByCategory,
   readingTime,
@@ -94,10 +96,10 @@ export default function Home() {
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
           <div className="settle-3 mt-10 flex flex-wrap gap-3">
-            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
+            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom">
               Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/map" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-4 py-2.5 text-[15px] bloom">
+            <Link href="/map" className="press group flex items-center gap-2.5 whitespace-nowrap border-2 border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom">
               Open the map <IconArrowUpRight className="arrow" />
             </Link>
           </div>
@@ -107,6 +109,8 @@ export default function Home() {
           <MapPreview nodes={nodes} edges={edges} categories={categories.map((c) => ({ id: c.id, name: c.name }))} />
         </div>
       </section>
+
+      <Ticker topics={getPublishedTopics().map((t) => ({ slug: t.slug, title: t.title }))} />
 
       {/* ============================== Ways in ============================== */}
       <Section
@@ -148,7 +152,7 @@ export default function Home() {
           {/* Feature: the genesis block as an artefact. The inset ring keeps its edge visible on a dark page. */}
           <Link
             href={`/topics/${genesis.slug}`}
-            className="group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#141414] p-6 text-[#ececec] ring-[0.5px] ring-inset ring-[#424242] md:p-10 lg:col-span-7 lg:row-span-2"
+            className="lift hard-accent group relative flex min-h-[28rem] flex-col justify-between overflow-hidden bg-[#141414] p-6 text-[#ececec] border-[3px] border-[#141414] md:p-10 lg:col-span-7 lg:row-span-2 dark:border-[#e6e6e6]"
           >
             <span className="meta relative text-[#ececec]/60">History · {readingTime(genesis)} min</span>
             {/* Decorative: the genesis headline's raw bytes, drawn as SVG so it stays out of the reading order. */}
@@ -161,7 +165,7 @@ export default function Home() {
               <span className="block max-w-[22ch] font-sans text-[1.5rem] italic leading-snug text-[#ff8a5c] md:text-[1.875rem]">
                 “Chancellor on brink of second bailout for banks”
               </span>
-              <span className="mt-6 block max-w-[16ch] text-[2.25rem] font-semibold leading-[1] tracking-[-0.03em] md:text-[3.25rem]">
+              <span className="display mt-6 block max-w-[16ch] text-[2.25rem] leading-[1] md:text-[3.25rem]">
                 What was hidden in Bitcoin's first block?
               </span>
               <span className="mt-6 flex items-center gap-2 text-[15px] text-[#ececec]/80">
@@ -171,13 +175,13 @@ export default function Home() {
           </Link>
 
           {/* Interactive hook */}
-          <Link href={`/topics/${pow.slug}`} className="group flex flex-col justify-between gap-10 border-[0.5px] border-rule p-6 transition-colors hover:bg-paper-2 md:p-8 lg:col-span-5">
+          <Link href={`/topics/${pow.slug}`} className="lift hard group flex flex-col justify-between gap-10 border-[3px] border-rule bg-paper p-6 transition-colors hover:bg-paper-2 md:p-8 lg:col-span-5">
             <span className="meta text-ink-3">Mining · interactive</span>
             <span>
               <span className="block font-sans tabular-nums text-[15px] text-ink-3">
                 <span className="bg-accent px-0.5 text-on-accent">000</span>4f1c9e…
               </span>
-              <span className="mt-4 block text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[2.25rem]">
+              <span className="display mt-4 block text-[1.75rem] leading-[1.05] md:text-[2.25rem]">
                 Mine a block in your browser.
               </span>
               <span className="mt-3 flex items-center gap-2 text-[15px] text-ink-2">
@@ -187,10 +191,10 @@ export default function Home() {
           </Link>
 
           {/* A question that unsettles an assumption */}
-          <Link href={`/topics/${anon.slug}`} className="group flex flex-col justify-between gap-10 bg-accent p-6 text-on-accent md:p-8 lg:col-span-5">
+          <Link href={`/topics/${anon.slug}`} className="lift hard group flex flex-col justify-between gap-10 border-[3px] border-rule bg-accent p-6 text-on-accent md:p-8 lg:col-span-5">
             <span className="meta">Privacy · {readingTime(anon)} min</span>
             <span>
-              <span className="block text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[2.25rem]">
+              <span className="display block text-[1.75rem] leading-[1.05] md:text-[2.25rem]">
                 Every payment is public. So why do people call it anonymous?
               </span>
               <span className="mt-3 flex items-center gap-2 text-[15px]">
@@ -207,11 +211,11 @@ export default function Home() {
           <div className="min-w-0 lg:col-span-8">
             <LivePulse />
           </div>
-          <div className="lg:col-span-4 lg:border-l-[0.5px] lg:border-rule lg:pl-8">
+          <div className="lg:col-span-4 lg:border-l-2 lg:border-rule lg:pl-8">
             <p className="meta text-ink-3">What you're looking at</p>
             <ul className="mt-3">
               {live.map((t) => (
-                <li key={t.slug} className="border-t-[0.5px] border-rule first:border-t-0">
+                <li key={t.slug} className="border-t-2 border-rule first:border-t-0">
                   <Link href={`/topics/${t.slug}`} className="group block py-4">
                     <span className="flex items-center gap-2 text-[17px] font-medium transition-colors group-hover:text-accent">
                       {t.title} <IconArrowRight className="arrow text-ink-3 group-hover:text-accent" />
@@ -240,7 +244,7 @@ export default function Home() {
             <p className="text-pretty text-[16px] leading-relaxed text-ink-2">
               One real path through the collection: from a pizza order in 2010 to the puzzle that secures the whole network.
             </p>
-            <dl className="mt-6 grid grid-cols-3 border-t-[0.5px] border-rule pt-4">
+            <dl className="mt-6 grid grid-cols-3 border-t-2 border-rule pt-4">
               {[
                 ["Steps", String(steps.length)],
                 ["Reading", `${steps.reduce((m, s) => m + readingTime(s.topic), 0)} min`],
@@ -248,13 +252,13 @@ export default function Home() {
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="meta text-ink-3">{k}</dt>
-                  <dd className="mt-1 text-[1.5rem] font-semibold tracking-[-0.02em]">{v}</dd>
+                  <dd className="display mt-1 text-[1.5rem]">{v}</dd>
                 </div>
               ))}
             </dl>
             <Link
               href={`/topics/${steps[0].topic.slug}`}
-              className="press group mt-6 inline-flex items-center gap-3 bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom"
+              className="press group mt-6 inline-flex items-center gap-3 bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom"
             >
               Start the path <IconArrowRight className="arrow" />
             </Link>
@@ -273,7 +277,7 @@ export default function Home() {
                       <span className="meta text-accent">{s.via.toLowerCase()}</span>
                     </p>
                   )}
-                  <Link href={`/topics/${s.topic.slug}`} className="group flex items-baseline gap-4 border-t-[0.5px] border-rule py-3 md:gap-6">
+                  <Link href={`/topics/${s.topic.slug}`} className="group flex items-baseline gap-4 border-t-2 border-rule py-3 md:gap-6">
                     <span className="meta w-6 shrink-0 text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <ViewTransition name={`title-${s.topic.slug}`} share="title-morph" default="none">
                       <span className="display text-[1.25rem] leading-[1.1] transition-colors group-hover:text-accent sm:leading-[1.05] md:text-[1.625rem]">
@@ -290,21 +294,22 @@ export default function Home() {
       </Section>
 
       {/* ================================ Close ================================ */}
-      <Section
-        id="anywhere"
-        title="Not sure where to begin? Let chance decide."
-        center
-        aside={
-          <div className="flex flex-wrap justify-center gap-3">
-            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
+      {/* A solid orange block, edge to edge: the one loud moment at the end of the page. */}
+      <section aria-labelledby="anywhere" className="block-accent mt-16 border-y-[3px] border-rule md:mt-32">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-10 px-4 py-16 md:flex-row md:items-end md:justify-between md:px-8 md:py-24">
+          <h2 id="anywhere" className="display max-w-[16ch] text-[clamp(2.25rem,5.5vw,4.75rem)] leading-[0.98]">
+            Not sure where to begin? Let chance decide.
+          </h2>
+          <div className="flex flex-wrap gap-4 md:shrink-0">
+            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap border-2 border-rule bg-on-accent px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-accent bloom">
               Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/play" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-4 py-2.5 text-[15px] bloom">
+            <Link href="/play" className="press group flex items-center gap-2.5 whitespace-nowrap border-2 border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom">
               Find the thread <IconArrowRight className="arrow" />
             </Link>
           </div>
-        }
-      />
+        </div>
+      </section>
     </PageFall>
   );
 }

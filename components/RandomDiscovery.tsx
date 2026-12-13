@@ -36,7 +36,7 @@ export function RandomDiscovery({ topics }: { topics: TopicLite[] }) {
         <p className="mx-auto mt-4 max-w-[40ch] text-ink-2">
           There are no published topics to choose from right now. Please check back soon.
         </p>
-        <Link href="/" className="press mt-8 inline-block border-[0.5px] border-rule px-5 py-3 bloom">
+        <Link href="/" className="press mt-8 inline-block border-2 border-rule px-5 py-3 bloom">
           Back to the start
         </Link>
       </div>

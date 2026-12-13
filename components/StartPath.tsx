@@ -72,7 +72,7 @@ export function StartList({ stops }: { stops: Stop[] }) {
       <div className="settle-2 mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
         <Link
           href={`/topics/${(next ?? stops[0]).slug}?via=start`}
-          className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom"
+          className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom"
         >
           {count === 0 ? "Begin" : next ? `Carry on: stop ${stops.indexOf(next) + 1}` : "Start again"}
           <IconArrowRight className="arrow" />
@@ -84,12 +84,12 @@ export function StartList({ stops }: { stops: Stop[] }) {
         )}
       </div>
 
-      <ol className="settle-3 mt-14 border-t-[0.5px] border-rule">
+      <ol className="settle-3 mt-14 border-t-2 border-rule">
         {stops.map((s, i) => {
           const isDone = done.includes(s.slug);
           const isNext = next?.slug === s.slug;
           return (
-            <li key={s.slug} className="border-b-[0.5px] border-rule">
+            <li key={s.slug} className="border-b-2 border-rule">
               <Link
                 href={`/topics/${s.slug}?via=start`}
                 className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 py-5 md:grid-cols-[4rem_1fr_auto] md:py-6"
@@ -98,7 +98,7 @@ export function StartList({ stops }: { stops: Stop[] }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] group-hover:text-accent md:text-[1.5rem]">
+                  <span className="display block text-[1.25rem] leading-snug  group-hover:text-accent md:text-[1.5rem]">
                     {s.title}
                   </span>
                   <span className="mt-1 block max-w-[60ch] text-[15px] leading-snug text-ink-2">{s.summary}</span>
@@ -107,7 +107,7 @@ export function StartList({ stops }: { stops: Stop[] }) {
                   {s.minutes} min
                   <span
                     aria-label={isDone ? "Done" : "Not read yet"}
-                    className={`grid size-5 place-items-center border-[0.5px] ${isDone ? "border-ink bg-ink text-paper" : "border-rule"}`}
+                    className={`grid size-5 place-items-center border-2 ${isDone ? "border-ink bg-ink text-paper" : "border-rule"}`}
                   >
                     {isDone && <IconCheck className="text-[12px]" />}
                   </span>
@@ -131,7 +131,7 @@ export function PathBar({ slug, stops, doors }: { slug: string; stops: { slug: s
   const next = stops[i + 1];
 
   return (
-    <nav aria-label="Start here" className="settle mb-12 border-[0.5px] border-rule bg-paper-2 p-4 md:p-5">
+    <nav aria-label="Start here" className="settle mb-12 border-2 border-rule bg-paper-2 p-4 md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Link href="/start" className="meta text-accent hover:underline">
           Start here · Stop {i + 1} of {stops.length}
@@ -161,7 +161,7 @@ export function PathBar({ slug, stops, doors }: { slug: string; stops: { slug: s
           <ul className="mt-2 flex flex-wrap gap-2">
             {doors.map((d) => (
               <li key={d.slug}>
-                <Link href={`/topics/${d.slug}`} className="press group inline-flex items-center gap-2 border-[0.5px] border-rule bg-paper px-3 py-2 text-[14px] bloom">
+                <Link href={`/topics/${d.slug}`} className="press group inline-flex items-center gap-2 border-2 border-rule bg-paper px-3 py-2 text-[14px] bloom">
                   {d.title} <IconArrowRight className="arrow" />
                 </Link>
               </li>

@@ -12,12 +12,14 @@
   --ink: #161513;
   --ink-2: #45423b;
   --ink-3: #67635a; /* 5.0:1 on paper */
-  --rule: #b3b3b3; /* every UI stroke: borders, dividers, hairline grids (0.5px) */
+  --rule: #161513; /* every UI stroke: borders, dividers and grid lines, in ink */
+  --rule-soft: #c9c5ba; /* the odd quiet divider inside a block */
+  --hard: #161513; /* hard offset shadows */
   --rule-strong: #161513;
   --accent: #b23a09; /* 5.2:1 on paper */
   --accent-soft: #f1d9cc;
   --on-accent: #ffffff;
-  --shadow: 0 1px 0 rgb(22 21 19 / 0.04), 0 12px 32px -12px rgb(60 48 30 / 0.22);
+  --shadow: 8px 8px 0 var(--accent); /* floating things: pop-ups, tips */
 
   --dur-fast: 140ms;
   --dur: 240ms;
@@ -37,12 +39,14 @@
     --ink: #e6e6e6;
     --ink-2: #bbbbbb;
     --ink-3: #939393;
-    --rule: #424242;
+    --rule: #e6e6e6;
+    --rule-soft: #3a3a3a;
+    --hard: #e6e6e6;
     --rule-strong: #e6e6e6;
     --accent: #ff7240;
     --accent-soft: #3a1f14;
     --on-accent: #181818;
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+    --shadow: 8px 8px 0 var(--accent); /* floating things: pop-ups, tips */
   }
 }
 
@@ -55,12 +59,15 @@
   --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
+  --color-rule-soft: var(--rule-soft);
+  --color-hard: var(--hard);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 
   --radius-none: 0;
@@ -129,11 +136,12 @@ a {
    ===================================================================== */
 
 @layer components {
-/* Headlines: a heavy grotesk in sentence case, tight but easy to read. */
+/* Headlines: a heavy, slightly expanded grotesk in sentence case, tight but easy to read. */
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 750;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -156,17 +164,17 @@ a {
 
 /* Small labels: the interface face with even-width figures, so numbers line up. */
 .meta {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .kicker {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -922,4 +930,144 @@ html[data-revealing] article [data-pass] > * {
   transition:
     filter 450ms var(--ease-out),
     translate 600ms var(--ease-out);
+}
+
+/* =====================================================================
+   Brutalist layer: hard offset shadows that you press into.
+   In a layer, so a utility on the element (an inset "selected" ring, say) still wins.
+   ===================================================================== */
+@layer components {
+  /* Every boxed button: a solid shadow down and to the right. It lifts a touch on hover and
+     disappears as the button is pushed flat into the page. */
+  .bloom:is(.border-2, .bg-ink, .bg-accent) {
+    box-shadow: 4px 4px 0 var(--hard);
+    transition:
+      box-shadow 160ms var(--ease-out),
+      translate 160ms var(--ease-out),
+      border-color 260ms var(--ease-out);
+  }
+  /* An ink button would vanish into an ink shadow, so it casts orange. */
+  .bloom.bg-ink {
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+  .bloom:is(.border-2, .bg-ink, .bg-accent):hover {
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 var(--hard);
+  }
+  .bloom:is(.border-2, .bg-ink, .bg-accent):active {
+    translate: 4px 4px;
+    box-shadow: 0 0 0 var(--hard);
+    transform: none;
+  }
+  .bloom:is(.border-2, .bg-ink, .bg-accent):disabled,
+  .bloom:is(.border-2, .bg-ink, .bg-accent)[aria-disabled="true"] {
+    box-shadow: none;
+    translate: none;
+  }
+  /* Pressed or chosen: already pushed flat. */
+  .bloom:is(.border-2, .bg-ink, .bg-accent):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"], [aria-selected="true"]) {
+    translate: 4px 4px;
+    box-shadow: 0 0 0 var(--hard);
+  }
+
+  .cat-card {
+    transition: translate 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  }
+  .cat-card:hover,
+  .cat-card:focus-within {
+    translate: -3px -3px;
+    box-shadow: 7px 7px 0 var(--hard);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cat-card,
+    .lift {
+      transition: none;
+    }
+  }
+
+  /* Panels and cards that should sit up off the page. */
+  .hard {
+    box-shadow: 6px 6px 0 var(--hard);
+  }
+  .hard-accent {
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+
+  /* Cards that rise off the page as you point at them, shadow growing underneath. */
+  .lift {
+    transition:
+      translate 180ms var(--ease-out),
+      box-shadow 180ms var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+  .lift:hover,
+  .lift:focus-visible {
+    translate: -3px -3px;
+  }
+  .lift.hard:hover,
+  .lift.hard:focus-visible {
+    box-shadow: 9px 9px 0 var(--hard);
+  }
+  .lift.hard-accent:hover,
+  .lift.hard-accent:focus-visible {
+    box-shadow: 9px 9px 0 var(--accent);
+  }
+  .lift:active {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 var(--hard);
+  }
+
+  /* A solid orange block. Inside it the on-accent colour does the ink's job, and a hover inverts. */
+  .block-accent {
+    background: var(--accent);
+    color: var(--on-accent);
+    --rule: var(--on-accent);
+    --hard: var(--on-accent);
+  }
+  .block-accent .bloom-fill {
+    background: var(--on-accent);
+    color: var(--accent);
+  }
+
+  /* A label stamped onto a solid block. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.3em 0.6em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bloom:is(.border-2, .bg-ink, .bg-accent) {
+      transition: none;
+    }
+  }
+}
+
+/* A ticker of topics that runs along the page; it stops while you point at it. */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee-wrap:hover .marquee,
+.marquee-wrap:focus-within .marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
+/* The last block on a page runs straight into the footer. Unlayered, so it beats the footer's own margin. */
+body:has(main > .block-accent:last-child) > * > footer,
+body:has(main > .block-accent:last-child) footer {
+  margin-top: 0;
+  border-top: 0;
 }

@@ -54,11 +54,11 @@ export default function ContributePage() {
         </header>
 
         {/* Transparency strip: what is here, and how fresh it is. */}
-        <dl className="settle-3 mt-14 grid grid-cols-2 gap-[0.5px] border-[0.5px] border-rule bg-rule lg:grid-cols-5">
+        <dl className="settle-3 mt-14 grid grid-cols-2 gap-[2px] border-2 border-rule bg-rule lg:grid-cols-5">
           {stats.map((s) => (
             <div key={s.k} className="bg-paper px-4 py-4 last:col-span-2 md:px-5 lg:last:col-span-1">
               <dt className="meta text-ink-3">{s.k}</dt>
-              <dd className="mt-1 whitespace-nowrap text-[1.5rem] font-semibold tracking-[-0.02em] tabular-nums md:text-[1.75rem]">
+              <dd className="display mt-1 whitespace-nowrap text-[1.5rem]  tabular-nums md:text-[1.75rem]">
                 {s.iso ? (
                   <time dateTime={s.iso} title={s.full}>
                     {s.v}
@@ -80,10 +80,10 @@ export default function ContributePage() {
                 href={issueUrl(w.template)}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex h-full flex-col border-[0.5px] border-rule bg-paper p-5 transition-[transform,border-color,background-color] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-ink hover:bg-paper-2 md:p-6"
+                className="group flex h-full flex-col border-2 border-rule bg-paper p-5 transition-[transform,border-color,background-color] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-ink hover:bg-paper-2 md:p-6"
               >
                 <w.Icon className="text-[1.75rem] text-ink-3 transition-colors group-hover:text-accent" />
-                <span className="mt-10 text-[1.375rem] font-semibold tracking-[-0.02em]">{w.title}</span>
+                <span className="display mt-10 text-[1.375rem] ">{w.title}</span>
                 <span className="mt-2 text-[14px] leading-relaxed text-ink-2">{w.body}</span>
                 <span className="meta mt-auto flex items-center justify-between pt-6 text-ink-3">
                   Opens on GitHub <IconArrowUpRight className="arrow text-ink group-hover:text-accent" />
@@ -98,11 +98,11 @@ export default function ContributePage() {
       </Section>
 
       <Section id="review" label="How review works" title="Every change is checked, in public.">
-        <ol className="grid gap-[0.5px] border-[0.5px] border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-[2px] border-2 border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li key={s.t} className="relative bg-paper p-5 md:p-6">
               <span className="meta text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-8 text-[1.25rem] font-semibold tracking-[-0.02em]">{s.t}</p>
+              <p className="display mt-8 text-[1.25rem] ">{s.t}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{s.d}</p>
             </li>
           ))}
@@ -110,7 +110,7 @@ export default function ContributePage() {
       </Section>
 
       <Section id="standards" label="Editorial standards" title="Accuracy over quantity.">
-        <div className="grid gap-[0.5px] border-[0.5px] border-rule bg-rule md:grid-cols-2">
+        <div className="grid gap-[2px] border-2 border-rule bg-rule md:grid-cols-2">
           <div className="bg-paper p-5 md:p-8">
             <h3 className="text-[15px] font-semibold">What we look for</h3>
             <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-2">
@@ -138,7 +138,7 @@ export default function ContributePage() {
 
       <Section id="credits" label="Credits" title="The people who made it better.">
         {credits.length ? (
-          <ul className="grid gap-[0.5px] border-[0.5px] border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-[2px] border-2 border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
             {credits.map((c) => (
               <li key={`${c.name}-${c.topic.slug}-${c.contribution}`} className="bg-paper p-5">
                 <p className="font-semibold">
@@ -152,7 +152,7 @@ export default function ContributePage() {
             ))}
           </ul>
         ) : (
-          <div className="border-[0.5px] border-dashed border-rule p-6 md:p-10">
+          <div className="border-2 border-dashed border-rule p-6 md:p-10">
             <p className="max-w-[48ch] text-[16px] leading-relaxed text-ink-2">
               No outside contributions yet. The first accepted contributor will be listed here, and on the topic they improved.
             </p>
@@ -168,7 +168,7 @@ export default function ContributePage() {
         label="Code and content"
         title="Prefer to send changes directly?"
         aside={
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-4 py-2.5 text-[15px] bloom">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="press group flex items-center gap-2.5 whitespace-nowrap border-2 border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom">
             View the repository <IconArrowUpRight className="arrow" />
           </a>
         }
