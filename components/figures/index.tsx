@@ -6,6 +6,7 @@ import * as E from "./explorers";
 import * as I from "./interactive";
 import * as T from "./toys";
 import * as P from "./photos";
+import * as U from "./using";
 import { LiveNetworkFigure } from "@/components/LivePulse";
 
 export const FIGURES: Record<FigureId, ComponentType> = {
@@ -41,6 +42,18 @@ export const FIGURES: Record<FigureId, ComponentType> = {
   "note-promise": D.NotePromise,
   "supply-growth": C.SupplyGrowth,
   "pizza-plaque": P.PizzaPlaque,
+  "keys-not-coins": U.KeysNotCoins,
+  "seed-to-keys": U.SeedToKeys,
+  "custody-compare": U.CustodyCompare,
+  "where-fees-hide": U.WhereFeesHide,
+  "spot-the-scam": U.SpotTheScam,
+  "address-check": U.AddressCheck,
+  "fee-queue": U.FeeQueue,
+  "key-pair": U.KeyPair,
+  "backup-map": U.BackupMap,
+  "hw-signing": U.HwSigning,
+  "price-drivers": U.PriceDrivers,
+  "coin-compare": U.CoinCompare,
 };
 
 /** Figures that read best on a dark "artefact" panel in both themes. */
@@ -66,4 +79,7 @@ export const INTERACTIVE_FIGURES = new Set<FigureId>([
   "sats-scale",
   "hashrate-scale",
   "pool-shares",
+  "where-fees-hide",
+  "spot-the-scam",
+  "address-check",
 ]);

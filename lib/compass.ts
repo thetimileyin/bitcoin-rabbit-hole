@@ -23,14 +23,14 @@ export const INTERESTS: { id: Interest; label: string; hint: string }[] = [
   { id: "money", label: "Money", hint: "Inflation, sound money, the history" },
   { id: "workings", label: "How it works", hint: "Blocks, mining, transactions" },
   { id: "privacy", label: "Privacy", hint: "What others can see" },
-  { id: "payments", label: "Paying with it", hint: "Lightning and invoices" },
+  { id: "payments", label: "Using it", hint: "Wallets, buying, sending, Lightning" },
 ];
 
 const INTEREST_CATEGORIES: Record<Interest, CategoryId[]> = {
   money: ["money", "history"],
   workings: ["basics", "technology", "mining"],
   privacy: ["privacy"],
-  payments: ["payments"],
+  payments: ["using", "payments"],
 };
 
 /** The levels to try, closest first. A newcomer can be nudged one step up, never two. */

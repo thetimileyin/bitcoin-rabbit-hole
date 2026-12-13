@@ -290,4 +290,67 @@ export const basics: Topic[] = [
     ],
     publishedStatus: "published",
   },
+  {
+    id: "t39",
+    slug: "bitcoin-vs-crypto",
+    title: "How is Bitcoin different from other cryptocurrencies?",
+    shortTitle: "Bitcoin and crypto",
+    category: "basics",
+    shortDescription: "The first, with no company behind it, a fixed supply and proof of work. Many others differ on all three.",
+    introduction:
+      "Bitcoin was the first cryptocurrency, and thousands have followed. They share some ideas, such as a public ledger and digital signatures, but differ in how coins are created, how the network agrees, and who steers development. This page sets out those differences without ranking anyone.",
+    image: {
+      figure: "coin-compare",
+      alt: "Comparison of Bitcoin with many other cryptocurrencies on launch, supply, consensus and who leads development.",
+    },
+    content: [
+      { type: "p", text: "Since 2009, people have copied, modified and reinvented Bitcoin's design many times. Some projects changed a few settings; others built very different systems with their own goals, such as running programs on the ledger or tracking the value of a national currency. The word *crypto* now covers all of them, which can hide real differences." },
+      { type: "h", text: "Where Bitcoin is specific" },
+      { type: "list", items: [
+        "**Launch.** Bitcoin started in 2009 with no coins set aside for its creators or investors. Every bitcoin has been mined under the same public rules.",
+        "**Supply.** A fixed issuance schedule and a [[supply-cap|cap of 21 million]], checked by every [[bitcoin-nodes|node]].",
+        "**Consensus.** [[proof-of-work|Proof of work]]: blocks cost real energy to produce.",
+        "**Governance.** No company or foundation runs it. Changes happen only when node operators choose to run them.",
+      ] },
+      { type: "h", text: "How others often differ" },
+      { type: "list", items: [
+        "**Allocations.** Many projects set aside coins for founders, companies or early investors before launch.",
+        "**Supply.** Some have no cap, or a schedule their developers can change.",
+        "**Proof of stake.** Many use proof of stake, where validators lock up coins instead of spending energy. Ethereum switched to it in 2022.",
+        "**A leading organisation.** Many have a company or foundation that funds and directs development.",
+        "**Stablecoins.** Tokens designed to track a currency such as the US dollar, issued by companies that say they hold matching reserves.",
+      ] },
+      { type: "p", text: "None of these choices is automatically good or bad: each trades one thing for another. They do mean that what is true of Bitcoin isn't necessarily true of “crypto” in general, and the other way round." },
+      { type: "h", text: "Common misunderstandings" },
+      { type: "list", items: [
+        "**“Crypto is one thing.”** Projects differ in purpose, design and who controls them.",
+        "**“A coin with a lower price is cheaper.”** Price per coin says nothing without the number of coins. Bitcoin divides into [[satoshi-unit|satoshis]] anyway.",
+        "**“Any coin can be sent to a Bitcoin address.”** Different networks are incompatible. Sending one to another's address usually loses it.",
+      ] },
+      { type: "h", text: "What it means for you" },
+      { type: "list", items: [
+        "**Ask who created the coins and who can change the rules,** for any project.",
+        "**Check which network you are using** before sending: same-looking apps can support many.",
+        "**Treat promises of returns with suspicion,** whatever the coin. See [[bitcoin-scams|scams]].",
+      ] },
+    ],
+    tldr: [
+      "Bitcoin was the first cryptocurrency. Thousands have followed, with different designs and goals.",
+      "Bitcoin launched with no coins set aside for founders, has a fixed supply and uses proof of work.",
+      "No company runs it: changes happen only when node operators choose to adopt them.",
+      "Many others have founder allocations, changeable supply, proof of stake or a leading foundation. What's true of Bitcoin isn't always true of crypto.",
+    ],
+    interestingFact: {
+      text: "Ethereum, the second-largest network, stopped using proof of work in September 2022 in an upgrade called the Merge, switching to proof of stake.",
+      source: { title: "The Merge", publisher: "ethereum.org", url: "https://ethereum.org/en/roadmap/merge/" },
+    },
+    difficultyLevel: "Starter",
+    sources: [
+      { title: "Altcoin", publisher: "Bitcoin Wiki", url: "https://en.bitcoin.it/wiki/Altcoin" },
+      { title: "Bitcoin: A Peer-to-Peer Electronic Cash System", publisher: "Satoshi Nakamoto, 2008", url: "https://bitcoin.org/bitcoin.pdf" },
+      { title: "The Merge", publisher: "ethereum.org", url: "https://ethereum.org/en/roadmap/merge/" },
+      { title: "Crypto basics", publisher: "Financial Conduct Authority (UK)", url: "https://www.fca.org.uk/investsmart/crypto-basics" },
+    ],
+    publishedStatus: "published",
+  },
 ];

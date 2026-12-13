@@ -9,6 +9,13 @@ export const categories: Category[] = [
     glyph: "₿",
   },
   {
+    id: "using",
+    name: "Using Bitcoin",
+    phrase: "using it",
+    description: "Wallets, keys, buying, sending and staying safe.",
+    glyph: "¤",
+  },
+  {
     id: "mining",
     name: "Mining",
     phrase: "mining",

@@ -93,6 +93,8 @@ export function validateContent(
       // The renderer doesn't nest marks: a term inside *italic* or **bold** would show its raw syntax.
       if (/\*[^*"]*\{\{[^}]*\}\}[^*"]*\*/.test(text))
         problems.push(`${t.slug}: glossary link inside *italic* or **bold**: move it outside the marks`);
+      if (/\*[^*"]*\[\[[^\]]*\]\][^*"]*\*/.test(text))
+        problems.push(`${t.slug}: topic link inside *italic* or **bold**: move it outside the marks`);
     }
   }
 

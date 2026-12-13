@@ -14,7 +14,8 @@ export type CategoryId =
   | "technology"
   | "privacy"
   | "payments"
-  | "history";
+  | "history"
+  | "using";
 
 export type Difficulty = "Starter" | "Intermediate" | "Deep";
 
@@ -58,7 +59,19 @@ export type FigureId =
   | "whitepaper-page"
   | "note-promise"
   | "supply-growth"
-  | "pizza-plaque";
+  | "pizza-plaque"
+  | "keys-not-coins"
+  | "seed-to-keys"
+  | "custody-compare"
+  | "where-fees-hide"
+  | "spot-the-scam"
+  | "address-check"
+  | "fee-queue"
+  | "key-pair"
+  | "backup-map"
+  | "hw-signing"
+  | "price-drivers"
+  | "coin-compare";
 
 /**
  * One glossary entry: a short, sourced definition of a term people look up.

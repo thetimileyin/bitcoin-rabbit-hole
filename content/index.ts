@@ -5,6 +5,7 @@ import { technology } from "./topics/technology.ts";
 import { privacy } from "./topics/privacy.ts";
 import { payments } from "./topics/payments.ts";
 import { history } from "./topics/history.ts";
+import { using } from "./topics/using.ts";
 import type { Topic } from "./types";
 
 export { categories } from "./categories.ts";
@@ -15,6 +16,7 @@ export { glossary } from "./glossary.ts";
 
 export const allTopics: Topic[] = [
   ...basics,
+  ...using,
   ...mining,
   ...money,
   ...technology,
