@@ -79,11 +79,12 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
             {/* The category band, full bleed: behind the trail and the headline, and on phones the figure too. */}
             <div
               aria-hidden="true"
+              data-stay=""
               className={`cat-header pointer-events-none -z-10 col-span-full row-start-1 mx-[calc(50%-50vw)] ${fig ? "row-end-4 lg:row-end-3" : "row-end-3"}`}
               data-cat={topic.category}
             />
 
-            <div className="cat-ink col-span-full row-start-1 pt-6" data-cat={topic.category}>
+            <div className="cat-ink col-span-full row-start-1 pt-6" data-cat={topic.category} data-stay="">
               {/* The corners: where you came from, and (if relevant) that chance brought you here. */}
               <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
                 <div className="min-w-0 flex-1 basis-[18rem]">
@@ -96,7 +97,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
             </div>
 
             <header className={`cat-ink row-start-2 pt-12 md:pt-20 col-span-full ${fig ? "lg:col-[1/span_7] lg:pb-16" : "pb-12 md:pb-16"}`} data-cat={topic.category}>
-              <Link href={`/topics#${category.id}`} className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
+              <Link href={`/topics#${category.id}`} data-stay="" className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
                 <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
                 {category.name}
               </Link>
@@ -196,6 +197,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
             {/* The right column: the figure, then this topic's place in the web. On phones these split around the lesson. */}
             <div
+              data-pass=""
               className={`contents lg:flex lg:flex-col ${
                 fig ? "lg:col-[8/span_5] lg:row-[2/4]" : "lg:col-[9/span_4] lg:row-start-3"
               }`}
