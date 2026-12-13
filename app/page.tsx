@@ -94,10 +94,10 @@ export default function Home() {
             Explore Bitcoin through the ideas, people, technology and stories that make it fascinating.
           </p>
           <div className="settle-3 mt-10 flex flex-wrap gap-3">
-            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
+            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
               Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/map" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-5 py-3.5 text-[15px] bloom">
+            <Link href="/map" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-4 py-2.5 text-[15px] bloom">
               Open the map <IconArrowUpRight className="arrow" />
             </Link>
           </div>
@@ -297,10 +297,10 @@ export default function Home() {
         center
         aside={
           <div className="flex flex-wrap justify-center gap-3">
-            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
+            <RandomLink className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
               Fall in <IconArrowDownRight className="arrow" />
             </RandomLink>
-            <Link href="/play" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-5 py-3.5 text-[15px] bloom">
+            <Link href="/play" className="press group flex items-center gap-2.5 whitespace-nowrap border-[0.5px] border-rule px-4 py-2.5 text-[15px] bloom">
               Find the thread <IconArrowRight className="arrow" />
             </Link>
           </div>

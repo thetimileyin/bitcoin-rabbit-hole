@@ -255,7 +255,7 @@ export function PracticeWallet() {
                 <p className="mt-3 text-[13px] leading-snug text-ink-3">
                   For a real wallet: paper, in order, kept offline. Never a photo, never typed into a website.
                 </p>
-                <button type="button" onClick={() => go(1)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
+                <button type="button" onClick={() => go(1)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
                   I've written them down <IconArrowRight className="arrow" />
                 </button>
               </>
@@ -318,7 +318,7 @@ export function PracticeWallet() {
                   <button
                     type="button"
                     onClick={() => setTxs([{ label: "From a friend", amount: RECEIVED, confs: 0 }])}
-                    className="press mt-4 w-full border-[0.5px] border-ink px-5 py-3.5 text-[15px] font-medium bloom"
+                    className="press mt-4 w-full border-[0.5px] border-ink px-4 py-2.5 text-[15px] font-medium bloom"
                   >
                     Ask a friend to send {sats(RECEIVED)} sats
                   </button>
@@ -329,7 +329,7 @@ export function PracticeWallet() {
                   type="button"
                   disabled={!txs.length || txs[0].confs < 1}
                   onClick={() => go(3)}
-                  className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom disabled:pointer-events-none disabled:opacity-30"
+                  className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom disabled:pointer-events-none disabled:opacity-30"
                 >
                   {txs.length && txs[0].confs < 1 ? "Waiting for a block…" : "Continue"} <IconArrowRight className="arrow" />
                 </button>
@@ -397,7 +397,7 @@ export function PracticeWallet() {
                       type="button"
                       disabled={!typedMatches}
                       onClick={() => setTxs((xs) => [{ label: `To ${short(friendAddress)}`, amount: -(SEND_AMOUNT + feeSats), confs: 0 }, ...xs])}
-                      className="press mt-5 w-full bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom disabled:pointer-events-none disabled:opacity-30"
+                      className="press mt-5 w-full bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom disabled:pointer-events-none disabled:opacity-30"
                     >
                       Send {sats(SEND_AMOUNT)} sats
                     </button>
@@ -408,7 +408,7 @@ export function PracticeWallet() {
                     <p className="mt-3 text-[13px] leading-snug text-ink-3">
                       Sent {sats(SEND_AMOUNT)} sats plus a {sats(feeSats)} sat fee. Once it confirms, it can't be reversed.
                     </p>
-                    <button type="button" onClick={() => go(4)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom">
+                    <button type="button" onClick={() => go(4)} className="press group mt-5 flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom">
                       Continue <IconArrowRight className="arrow" />
                     </button>
                   </>

@@ -72,7 +72,7 @@ export function StartList({ stops }: { stops: Stop[] }) {
       <div className="settle-2 mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
         <Link
           href={`/topics/${(next ?? stops[0]).slug}?via=start`}
-          className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom"
+          className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom"
         >
           {count === 0 ? "Begin" : next ? `Carry on: stop ${stops.indexOf(next) + 1}` : "Start again"}
           <IconArrowRight className="arrow" />

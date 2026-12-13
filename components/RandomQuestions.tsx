@@ -137,7 +137,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
           </button>
           <button
             type="submit"
-            className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-5 py-3.5 text-[15px] font-medium text-paper bloom"
+            className="press group flex items-center gap-3 whitespace-nowrap bg-ink px-4 py-2.5 text-[15px] font-medium text-paper bloom"
           >
             Fall in <IconArrowDownRight className="arrow" />
           </button>
