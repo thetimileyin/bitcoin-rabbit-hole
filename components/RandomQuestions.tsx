@@ -42,7 +42,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
       aria-labelledby={`${id}-title`}
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && onClose()}
-      className="search-dialog fixed inset-x-0 bottom-auto top-3 mx-auto my-0 w-[min(40rem,calc(100vw-24px))] max-w-none bg-transparent p-0 text-ink sm:top-[10vh]"
+      className="search-dialog fixed inset-x-0 bottom-auto top-3 mx-auto my-0 w-[min(46rem,calc(100vw-24px))] max-w-none bg-transparent p-0 text-ink sm:top-[10vh]"
     >
       <form
         method="dialog"
@@ -91,7 +91,7 @@ export function RandomQuestions({ open, onClose, onDone }: { open: boolean; onCl
                   </span>
                   {l.label}
                 </span>
-                <span className="pl-6 text-[13px] leading-snug text-ink-3">{l.hint}</span>
+                <span className="pl-6 text-[13px] leading-snug text-ink-3 sm:whitespace-nowrap">{l.hint}</span>
               </label>
             ))}
           </div>
