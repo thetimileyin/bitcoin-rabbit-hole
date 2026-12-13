@@ -24,7 +24,7 @@ export function MapPreview({
 }) {
   const pos = useMemo(() => atlasLayout(nodes, categories.map((c) => c.id)), [nodes, categories]);
   // Symmetric frame with room for the category labels that sit outside the clusters.
-  const ext = ATLAS_RADIUS + 205;
+  const ext = ATLAS_RADIUS + 222;
   const vb = `${-ext} ${-ext + 10} ${ext * 2} ${ext * 2 - 40}`;
   const [active, setActive] = useState<string | null>(null);
   const near = useMemo(
@@ -79,9 +79,10 @@ export function MapPreview({
         <g aria-hidden="true">
           {categories.map((c, i) => {
             const a = -Math.PI / 2 + (i / categories.length) * Math.PI * 2;
-            const r = ATLAS_RADIUS + 168;
+            // Diagonal labels sit further out, clear of their cluster's top labels; the frame has room there.
+            const r = ATLAS_RADIUS + 168 + 45 * Math.abs(Math.sin(2 * a));
             return (
-              <text key={c.id} x={Math.cos(a) * r} y={Math.sin(a) * r} textAnchor="middle" dominantBaseline="middle" className="mp-label font-sans tabular-nums uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
+              <text key={c.id} x={Math.round(Math.cos(a) * r * 100) / 100} y={Math.round(Math.sin(a) * r * 100) / 100} textAnchor="middle" dominantBaseline="middle" className="mp-label font-sans tabular-nums uppercase" fontSize="17" letterSpacing="0.06em" fill="var(--ink-3)" opacity={active ? 0.35 : 1}>
                 {c.name.replace(" & Economics", "")}
               </text>
             );

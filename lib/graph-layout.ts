@@ -93,9 +93,11 @@ export function focusLayout(
 export const ATLAS_RADIUS = 330;
 
 /** Edge path that bows toward the centre, so the atlas reads like a constellation. */
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
 export function curvedEdge(a: { x: number; y: number }, b: { x: number; y: number }, pull = 0.55): string {
-  const mx = ((a.x + b.x) / 2) * pull;
-  const my = ((a.y + b.y) / 2) * pull;
+  const mx = round2(((a.x + b.x) / 2) * pull);
+  const my = round2(((a.y + b.y) / 2) * pull);
   return `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
 }
 
@@ -117,8 +119,9 @@ export function atlasLayout(
       const t = members.length === 1 ? 0 : i / (members.length - 1) - 0.5;
       const ang = a + t * spread;
       placed.set(m.slug, {
-        x: cx + Math.cos(ang) * r * 0.9,
-        y: cy + Math.sin(ang) * r * 0.9,
+        // Rounded: server and browser maths can differ in the last digit, which breaks hydration.
+        x: round2(cx + Math.cos(ang) * r * 0.9),
+        y: round2(cy + Math.sin(ang) * r * 0.9),
         ring: 1,
         angle: ang,
       });

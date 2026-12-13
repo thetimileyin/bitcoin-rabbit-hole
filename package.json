@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "validate": "node --experimental-strip-types scripts/validate-content.ts"
+    "validate": "node --experimental-strip-types scripts/validate-content.ts",
+    "stills": "node scripts/stills.mjs"
   },
   "dependencies": {
     "@mingcute/react": "^3.1.0",

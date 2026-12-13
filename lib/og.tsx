@@ -49,13 +49,23 @@ function titleSize(title: string) {
   return 68;
 }
 
-export async function shareCard({ title, body, kicker }: { title: string; body: string; kicker?: string }) {
+/** A topic's figure still (public/stills, made by scripts/stills.mjs), as a data URL, when there is one. */
+export async function stillFor(slug: string): Promise<string | undefined> {
+  try {
+    return `data:image/jpeg;base64,${await readFile(join(process.cwd(), "public/stills", `${slug}.jpg`), "base64")}`;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function shareCard({ title, body, kicker, still }: { title: string; body: string; kicker?: string; still?: string }) {
   const [display, regular, semibold] = await Promise.all([
     fontData("SchibstedGrotesk-ExtraBold.woff"),
     fontData("InterTight-Regular.woff"),
     fontData("InterTight-SemiBold.woff"),
   ]);
-  const size = titleSize(title);
+  // Beside a figure the type has a little over half the width.
+  const size = still ? Math.round(titleSize(title) * 0.66) : titleSize(title);
 
   return new ImageResponse(
     (
@@ -74,9 +84,16 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
         }}
       >
         {/* The hole, large and off the corner: the mark's rings falling away, clear of the type. */}
-        <div style={{ position: "absolute", right: -270, bottom: -280, display: "flex", opacity: 0.35 }}>
-          <Mark size={640} stroke={0.08} ink={C.ink3} dot={false} />
-        </div>
+        {still ? (
+          <div style={{ position: "absolute", right: 72, top: 150, width: 464, height: 348, display: "flex", border: `1px solid ${C.rule}` }}>
+            {/* The box is border-box, so the picture is the border narrower. */}
+            <img src={still} width={462} height={346} alt="" />
+          </div>
+        ) : (
+          <div style={{ position: "absolute", right: -270, bottom: -280, display: "flex", opacity: 0.35 }}>
+            <Mark size={640} stroke={0.08} ink={C.ink3} dot={false} />
+          </div>
+        )}
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -86,9 +103,9 @@ export async function shareCard({ title, body, kicker }: { title: string; body: 
           {kicker && <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: 2.2, textTransform: "uppercase", color: C.accent }}>{kicker}</div>}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: still ? 540 : 900 }}>
           <div style={{ fontFamily: "Schibsted Grotesk", fontWeight: 800, fontSize: size, lineHeight: 1.02, letterSpacing: -0.03 * size }}>{title}</div>
-          <div style={{ marginTop: 32, fontSize: 32, lineHeight: 1.35, color: C.ink2, maxWidth: 780 }}>{body}</div>
+          <div style={{ marginTop: still ? 24 : 32, fontSize: still ? 26 : 32, lineHeight: 1.35, color: C.ink2, maxWidth: still ? 540 : 780 }}>{body}</div>
         </div>
       </div>
     ),

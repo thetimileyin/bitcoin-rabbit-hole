@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
+import { Still } from "@/components/Still";
 import { StartList } from "@/components/StartPath";
 import { IconArrowRight } from "@/components/icons";
 import { getTopic, readingTime } from "@/lib/content";
@@ -61,6 +62,7 @@ export default function StartPage() {
             <li key={d.slug}>
               <Link href={`/topics/${d.slug}`} className="group flex h-full flex-col justify-between gap-8 border-[0.5px] border-rule p-6 hover:border-ink-3">
                 <span>
+                  <Still slug={d.slug} sizes="(min-width: 768px) 30vw, 90vw" className="mb-6" />
                   <span className="block text-[1.375rem] font-semibold tracking-[-0.02em] group-hover:text-accent">{d.title}</span>
                   <span className="mt-2 block text-[15px] leading-snug text-ink-2">{d.shortDescription}</span>
                 </span>
