@@ -48,7 +48,7 @@ export function NavLinks() {
         );
       })}
       <RandomLink
-        className="press group ml-1 flex items-center gap-1.5 whitespace-nowrap bg-ink px-2.5 py-1.5 text-[13px] font-medium text-paper bloom min-[360px]:text-[14px] md:ml-2 md:px-3"
+        className="press group ml-1 flex h-11 items-center gap-1.5 whitespace-nowrap bg-ink px-3 text-[13px] font-medium text-paper bloom min-[360px]:text-[14px] md:ml-2 md:px-4"
       >
         Fall in
         <IconArrowDownRight className="arrow" />
