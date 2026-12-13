@@ -168,6 +168,13 @@ export const money: Topic[] = [
       { type: "p", text: "Critics make several points. A currency whose price swings widely is hard to use for pricing goods or for debts. A money supply that cannot respond to crises may deepen them. And people may hoard a currency they expect to rise in value rather than spend it. Supporters reply that these are features of a young asset, or deliberate trade-offs. This remains a debate rather than a settled fact." },
       { type: "p", text: "Whatever you conclude, the debate is the best way into why Bitcoin exists. It sits on the other side of the argument from [[fiat-money|fiat money]]." },
     ],
+    tldr: [
+      "Sound money is money that is hard to create, so savings hold their value over time.",
+      "The idea comes from 19th century debates over the gold standard.",
+      "Supporters argue Bitcoin fits: a fixed cap, a public schedule, easy to verify, divisible and sendable worldwide.",
+      "Critics say volatile, fixed-supply money is hard to price in, can't respond to crises and encourages hoarding.",
+      "It remains a debate rather than a settled fact, and the best way into why Bitcoin exists.",
+    ],
     interestingFact: {
       text: "Satoshi's first public description of Bitcoin outside the cryptography mailing list was posted to the P2P Foundation forum, and it focused on money and trust rather than on technology.",
       source: { title: "Bitcoin open source implementation of P2P currency", publisher: "Satoshi Nakamoto Institute", url: "https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/" },

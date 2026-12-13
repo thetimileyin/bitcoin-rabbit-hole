@@ -102,6 +102,12 @@ export const technology: Topic[] = [
       { type: "definition", term: "256 bits", text: "64 hexadecimal characters, about 1.16 × 10⁷⁷ possible outputs." },
       { type: "p", text: "SHA-256 was designed by the US National Security Agency and published by NIST in 2001 as part of the SHA-2 family. It is used widely outside Bitcoin, including for securing websites." },
     ],
+    tldr: [
+      "SHA-256 turns any input into a fixed 256-bit fingerprint. The same input always gives the same output.",
+      "Change one character and the fingerprint changes completely.",
+      "It is one-way: there is no practical way to work back to the input or find two inputs with the same output.",
+      "Bitcoin uses it to link blocks, for proof of work, for transaction IDs and in Lightning payments, usually hashing twice.",
+    ],
     interestingFact: {
       text: "Change a single letter in the input and, on average, about half of the 256 output bits flip. That is called the avalanche effect. You can watch it happen above.",
     },
@@ -140,6 +146,13 @@ export const technology: Topic[] = [
         "**Precise.** Each output has exactly one spending condition, from a simple signature to a multi-party contract, like a [[lightning-channels|Lightning channel]].",
       ] },
       { type: "p", text: "There is a privacy cost. When a wallet combines several UTXOs in one transaction, observers can reasonably guess they belong to the same person. That is the starting point for [[transaction-privacy|transaction privacy]] and [[coinjoin|CoinJoin]]." },
+    ],
+    tldr: [
+      "Bitcoin keeps no balances. It keeps unspent transaction outputs, UTXOs: amounts each locked to a key.",
+      "Your balance is the sum of the UTXOs your wallet can unlock.",
+      "Like banknotes, they are spent whole: a transaction uses some up and creates new ones, including change back to you.",
+      "The fee is whatever is left over: inputs minus outputs.",
+      "Spending several UTXOs together hints that they share an owner, which matters for privacy.",
     ],
     interestingFact: {
       text: "A {{full-node|full node}} keeps only the current UTXO set in fast storage, a few gigabytes, rather than the whole history. That is how it can check new transactions quickly.",
@@ -180,6 +193,13 @@ export const technology: Topic[] = [
       { type: "p", text: "Each output is locked by a small script, usually “whoever can produce a signature for this {{public-key|public key}}”. Each input unlocks a previous output by providing that signature. Nobody checks your identity. They check the mathematics." },
       { type: "p", text: "Two upgrades changed how signatures are stored. {{segwit|SegWit}} (2017) moved signature data into a separate *witness* section, which fixed a long-standing bug and increased capacity. {{taproot|Taproot}} (2021) made complex spending conditions look like ordinary payments when they are used cooperatively." },
       { type: "p", text: "Because every transaction is public, how you build one affects your [[transaction-privacy|privacy]]. And because each one takes block space, fees rise when demand is high, one reason payments also move to the [[lightning-network|Lightning Network]]." },
+    ],
+    tldr: [
+      "A transaction is a signed message that spends existing coins and creates new ones.",
+      "Your wallet picks the coins, sets the outputs and signs with your private key.",
+      "Nodes check it and pass it on. It waits in the mempool until a miner puts it in a block.",
+      "Each block added on top is another confirmation and makes it harder to reverse.",
+      "Nobody checks who you are, only that the signature is valid. Fees rise when blocks are in demand.",
     ],
     interestingFact: {
       text: "The first transaction between two people was 10 BTC from Satoshi Nakamoto to Hal Finney, in block 170 on 12 January 2009.",

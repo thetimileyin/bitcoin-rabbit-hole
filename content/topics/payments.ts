@@ -40,6 +40,13 @@ export const payments: Topic[] = [
       { type: "h", text: "The trade-offs" },
       { type: "p", text: "Lightning needs online {{node|nodes}}, enough liquidity on each side of every channel, and routes that can carry the amount. Large payments are harder to route than small ones. Many people use custodial Lightning wallets for convenience, which brings back a trusted third party. Lightning is best understood as an extra layer for payments, not a replacement for on-chain bitcoin." },
     ],
+    tldr: [
+      "Lightning is a layer on top of Bitcoin for instant payments with tiny fees.",
+      "Payments move through two-party channels. Only opening and closing a channel touches the blockchain.",
+      "You can pay anyone reachable through a chain of channels. A hash lock means the whole payment completes or none of it does.",
+      "It needs online nodes and enough liquidity along the route, so large payments are harder.",
+      "It adds to on-chain bitcoin rather than replacing it.",
+    ],
     interestingFact: {
       text: "The Lightning Network was described in a paper by Joseph Poon and Thaddeus Dryja that first circulated in 2015. Working implementations reached Bitcoin's main network in 2018.",
       source: LN_PAPER,
@@ -75,6 +82,13 @@ export const payments: Topic[] = [
       { type: "h", text: "The secret is the receipt" },
       { type: "p", text: "The payer's money travels through [[lightning-channels|channels]] locked to the payment hash. The recipient can only claim it by revealing the preimage, and that revelation passes back along the route to the payer. Holding the preimage is cryptographic proof that the invoice was paid." },
       { type: "p", text: "Because a preimage should only ever be revealed once, classic invoices are single-use. Newer formats, such as BOLT 12 *offers*, add reusable payment requests on top." },
+    ],
+    tldr: [
+      "A Lightning invoice is a one-time payment request, a long string starting “lnbc”, often shown as a QR code.",
+      "It holds the amount, the recipient, an expiry and a payment hash, signed by the recipient's node.",
+      "The hash comes from a secret only the recipient knows. To claim the money they must reveal it.",
+      "That secret travels back to the payer, so holding it proves the invoice was paid.",
+      "Because the secret is revealed once, classic invoices are single-use. Newer offers can be reused.",
     ],
     interestingFact: {
       text: "Amounts in an invoice can be specified down to millisatoshis, thousandths of a satoshi, even though the blockchain itself can only record whole satoshis.",
@@ -114,6 +128,13 @@ export const payments: Topic[] = [
       { type: "p", text: "Every time the balance changes, each party hands over a key that *revokes* the previous state. If someone later broadcasts an old, more favourable state, the other side has a window of time to use that revocation key and claim the entire channel balance as a penalty. That makes cheating a losing bet, provided someone is watching the chain, either you or a {{watchtower|watchtower}} service." },
       { type: "h", text: "Capacity and liquidity" },
       { type: "p", text: "A channel's *capacity* is fixed when it is opened. How it is split matters: you can only send what is on your side, and receive what is on the other. Managing that balance, called liquidity, is the main practical skill of running a [[lightning-network|Lightning]] node." },
+    ],
+    tldr: [
+      "A channel is a running tab between two people, backed by bitcoin locked on-chain.",
+      "One transaction opens it. After that, every payment is a new balance both sides sign, and nothing is broadcast.",
+      "Closing pays out the latest balances on-chain.",
+      "Broadcasting an old state lets the other side claim the whole channel as a penalty, so cheating doesn't pay.",
+      "You can only send what is on your side and receive what is on theirs. Managing that is called liquidity.",
     ],
     interestingFact: {
       text: "A channel can process many payments yet show up on the blockchain as just two transactions: one to open it and one to close it.",

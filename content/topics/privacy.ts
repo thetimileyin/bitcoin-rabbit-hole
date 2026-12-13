@@ -94,6 +94,13 @@ export const privacy: Topic[] = [
       { type: "p", text: "Change outputs, which are the leftover amounts that don't fit the equal size, can still be traced, so implementations differ mainly in how they handle change and how they find participants. Some use a coordinator. Others use a marketplace where some people pay others to join." },
       { type: "p", text: "CoinJoin is one tool among several. Its value depends on the habits around it, covered in [[transaction-privacy|how transaction privacy works]]." },
     ],
+    tldr: [
+      "CoinJoin is one transaction built by many people, each paying in and receiving an output of the same size.",
+      "Equal outputs mean observers can't tell which output belongs to whom.",
+      "It breaks the usual assumption that all inputs in a transaction share an owner.",
+      "Each person signs only their own input after checking their output is there, so nobody can steal.",
+      "Leftover change can still be traced, and merging mixed coins with old ones later undoes the benefit.",
+    ],
     interestingFact: {
       text: "The idea was set out by Bitcoin developer Gregory Maxwell in a 2013 forum post titled “CoinJoin: Bitcoin privacy for the real world”, which pointed out that it needed no change to Bitcoin itself.",
       source: { title: "CoinJoin: Bitcoin privacy for the real world", publisher: "Bitcointalk, 2013", url: "https://bitcointalk.org/index.php?topic=279249.0" },
@@ -139,6 +146,13 @@ export const privacy: Topic[] = [
       ] },
       { type: "p", text: "Protocol upgrades help too. Since {{taproot|Taproot}} (2021), many complex spending conditions look identical to simple payments, which gives analysts less to tell transactions apart." },
       { type: "p", text: "None of this is absolute. Privacy is a spectrum, and each technique adds uncertainty for an observer rather than guaranteeing anonymity." },
+    ],
+    tldr: [
+      "On a public ledger, privacy depends on how much an observer can infer.",
+      "Analysts group coins spent together, spot change, follow reused addresses and watch network timing.",
+      "Fresh addresses, coin control and your own node give them less to work with.",
+      "CoinJoin, PayJoin and Lightning payments add more uncertainty.",
+      "Privacy is a spectrum: each technique makes an observer less sure, none guarantees anonymity.",
     ],
     interestingFact: {
       text: "Heuristics are guesses, not proofs. Collaborative transactions such as PayJoin work partly by making those guesses wrong, which makes them less reliable for everyone.",

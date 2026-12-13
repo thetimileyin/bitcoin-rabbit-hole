@@ -104,6 +104,13 @@ export const mining: Topic[] = [
       { type: "quote", text: "The proof-of-work also solves the problem of determining representation in majority decision making.", cite: "Bitcoin whitepaper, section 4", href: "https://bitcoin.org/bitcoin.pdf" },
       { type: "p", text: "Majority by computing power rather than by number of identities prevents one person creating thousands of fake participants. That is called a *Sybil attack*." },
     ],
+    tldr: [
+      "Proof of work is a puzzle that is hard to solve and trivial to check.",
+      "In Bitcoin it means finding a hash of a block header that falls below a target. There is no shortcut, only trillions of guesses.",
+      "Anyone can verify a winning hash with one calculation, so nodes never have to trust a miner.",
+      "Nodes follow the chain with the most work, so rewriting history means redoing every block since, which becomes impractical.",
+      "Counting computing power rather than identities stops anyone faking thousands of voters, a Sybil attack.",
+    ],
     interestingFact: {
       text: "Bitcoin's proof of work builds on {{hashcash|Hashcash}}, proposed by Adam Back in 1997 as a way to make sending spam email costly.",
       source: { title: "Hashcash", publisher: "Bitcoin Wiki", url: "https://en.bitcoin.it/wiki/Hashcash" },
@@ -143,6 +150,12 @@ export const mining: Topic[] = [
         "**Concentration.** Hash rate is often grouped by [[mining-pools|mining pool]], which shows who coordinates block building.",
       ] },
     ],
+    tldr: [
+      "Hash rate is how many guesses per second miners make while searching for the next block.",
+      "The whole network now makes billions of billions of guesses a second, measured in exahashes.",
+      "Nobody reports it: it is estimated from how fast blocks arrive at the current difficulty, so charts differ and short jumps are often luck.",
+      "More hash rate makes an attack more expensive, and pushes difficulty up at the next adjustment.",
+    ],
     interestingFact: {
       text: "More hash rate does not mean faster blocks for long. Within about two weeks, the difficulty adjusts and the pace returns to roughly one block every ten minutes.",
     },
@@ -181,6 +194,12 @@ export const mining: Topic[] = [
       { type: "figure", figure: "retarget-sim", caption: "Change how much mining there is, then run a 2,016-block period and watch the network adjust. A simplified model: real block times also vary at random." },
       { type: "p", text: "The first block, the [[genesis-block|genesis block]], was mined at difficulty 1, the lowest the protocol allows. Every later difficulty is measured relative to that starting point." },
     ],
+    tldr: [
+      "Difficulty sets how hard it is to find a block, so blocks keep arriving about every ten minutes.",
+      "Every 2,016 blocks, about two weeks, each node recalculates it from how long those blocks took.",
+      "Blocks too fast and it gets harder; too slow and it gets easier. Ten days instead of fourteen makes it about 40% harder.",
+      "Each change is capped at a factor of four, and no one announces it: every node works it out for itself.",
+    ],
     interestingFact: {
       text: "The ten-minute block time is a trade-off. Shorter intervals would mean more competing blocks found at the same time, wasting work; longer ones would mean slower {{confirmation|confirmations}}.",
     },
@@ -218,6 +237,13 @@ export const mining: Topic[] = [
       { type: "h", text: "Who chooses what goes in a block?" },
       { type: "p", text: "In most pools today, the pool operator assembles the block template, choosing which [[bitcoin-transaction|transactions]] go in, and members simply hash it. That makes pools an important point of coordination. Newer protocols such as Stratum V2 let individual miners build their own templates." },
       { type: "p", text: "Pools still cannot change the rules. [[bitcoin-nodes|Nodes]] verify every block a pool produces and reject invalid ones, however much hash rate is behind them." },
+    ],
+    tldr: [
+      "Mining alone is a lottery. A pool combines many miners so blocks are found often and rewards arrive steadily.",
+      "Members prove their work with shares: hashes that meet the pool's easier target but not the network's.",
+      "Payout schemes differ in who carries the luck: PPS pays per share, PPLNS pays only when the pool finds blocks.",
+      "Most pool operators choose which transactions go in a block, which makes pools a point of coordination.",
+      "Pools still can't change the rules: nodes reject invalid blocks however much hash rate is behind them.",
     ],
     interestingFact: {
       text: "By the end of 2010, a machine doing a million hashes a second could expect to wait almost two years to find a block on its own. Pools appeared around then, including one run by a developer known as Slush. Its payout method is still called “the slush approach”.",
