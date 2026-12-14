@@ -7,7 +7,7 @@ import { SITE_NAME } from "@/lib/site";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const C = { paper: "#f2f0ea", ink: "#161513", ink2: "#45423b", ink3: "#67635a", rule: "#b3b3b3", accent: "#b23a09" };
+const C = { paper: "#f2f0ea", ink: "#161513", ink2: "#45423b", ink3: "#67635a", rule: "#6b675e", hard: "#2b2925", accent: "#b23a09" };
 
 /**
  * The image renderer measures text a letter at a time but draws whole words with kerning, so kerned words
@@ -85,9 +85,9 @@ export async function shareCard({ title, body, kicker, still }: { title: string;
       >
         {/* The hole, large and off the corner: the mark's rings falling away, clear of the type. */}
         {still ? (
-          <div style={{ position: "absolute", right: 72, top: 150, width: 464, height: 348, display: "flex", border: `1px solid ${C.rule}` }}>
+          <div style={{ position: "absolute", right: 72, top: 150, width: 464, height: 348, display: "flex", border: `2px solid ${C.rule}`, boxShadow: `6px 6px 0 ${C.hard}` }}>
             {/* The box is border-box, so the picture is the border narrower. */}
-            <img src={still} width={462} height={346} alt="" />
+            <img src={still} width={460} height={344} alt="" />
           </div>
         ) : (
           <div style={{ position: "absolute", right: -270, bottom: -280, display: "flex", opacity: 0.35 }}>
