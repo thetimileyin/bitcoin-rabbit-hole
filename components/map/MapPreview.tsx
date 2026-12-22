@@ -52,8 +52,8 @@ export function MapPreview({
   }, [nodes, degree]);
 
   return (
-    <div>
-      <div className="relative">
+    <div className="flex h-full flex-col">
+      <div className="relative my-auto px-4 py-6 md:px-6">
       <svg viewBox={vb} className="h-auto w-full" aria-labelledby="mp-t">
         <title id="mp-t">{`A preview of the exploration map: ${nodes.length} topics and ${edges.length} connections.`}</title>
         <g aria-hidden="true">
@@ -136,8 +136,8 @@ export function MapPreview({
       {/* Phones: the whole picture is one link to the map. */}
       <Link href="/map" aria-label="Open the exploration map" className="absolute inset-0 sm:hidden" />
       </div>
-      {/* Anchored caption: a hairline under the map, counts left, prompt (or the hovered topic) right. */}
-      <div className="meta -mt-2 flex min-h-11 items-center justify-between gap-4 border-t border-rule pt-3 text-ink-3" aria-live="polite">
+      {/* The cell's bottom row: counts left, prompt (or the hovered topic) right. */}
+      <div className="meta flex min-h-12 items-center justify-between gap-4 border-t border-rule px-4 text-ink-3 md:px-6" aria-live="polite">
         <span>
           {nodes.length} topics · {edges.length} links
         </span>

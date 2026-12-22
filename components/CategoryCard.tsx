@@ -14,15 +14,20 @@ export interface CategoryCardData {
   links: [number, number][];
 }
 
+const MAX_ROWS = 6;
+
 /**
- * A category as a card. At rest it shows what the category is about and a tiny map
+ * A category as a cell of the home page grid. At rest it shows what the category is about and a tiny map
  * of its topics (short stubs point to connections that leave the category).
  * On hover or keyboard focus the description gives way to the topic list, and
  * pointing at a topic lights up its dot. Touch screens show the list, except
  * on phones, where the card stays compact and opens the category in the index.
  */
-export function CategoryCard({ data, wide = false }: { data: CategoryCardData; wide?: boolean }) {
+export function CategoryCard({ data }: { data: CategoryCardData }) {
   const [active, setActive] = useState<string | null>(null);
+  // Long categories list five topics and a "more" row, so every cell in a row stays the same height.
+  const listed = data.topics.length > MAX_ROWS ? data.topics.slice(0, MAX_ROWS - 1) : data.topics;
+  const more = data.topics.length - listed.length;
   const n = data.topics.length;
   const R = n <= 2 ? 16 : 30;
   const pts = data.topics.map((t, i) => {
@@ -32,7 +37,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
 
   return (
     <article
-      className="cat-card group/card relative flex h-full flex-col border border-rule bg-paper p-5 md:p-6"
+      className="cat-card group/card relative flex h-full flex-col bg-paper p-4 py-6 md:p-8"
       onPointerLeave={() => setActive(null)}
     >
       {/* Top row: symbol and count on the left, the category's own mini map on the right. */}
@@ -43,7 +48,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
           </span>
           <span className="meta text-ink-3">{n} topics</span>
         </div>
-        <svg viewBox="-56 -56 112 112" className={`cc-map shrink-0 ${wide ? "h-28 w-28" : "h-20 w-20"}`} aria-hidden="true">
+        <svg viewBox="-56 -56 112 112" className="cc-map h-20 w-20 shrink-0" aria-hidden="true">
           <circle r={R} fill="none" stroke="var(--rule)" strokeDasharray="2 4" />
           {pts.map((p) =>
             p.external > 0 ? (
@@ -81,7 +86,7 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
       </div>
 
       {/* Name: a stretched link, so the whole card opens the category in the index. */}
-      <h3 className={`display mt-auto pt-6 sm:pt-10 ${wide ? "text-[2.25rem] md:text-[2.75rem]" : "text-[1.5rem]"} leading-[1.05]`}>
+      <h3 className="display pt-6 text-[1.5rem] leading-[1.05] sm:pt-8">
         <Link href={`/topics#${data.id}`} className="cc-name outline-none after:absolute after:inset-0 after:content-['']">
           {data.name}
         </Link>
@@ -90,13 +95,13 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
       {/* The swap: description and topic list share one grid cell, so the card never changes height. */}
       <div className="cc-swap mt-3 grid">
         <div className="cc-desc">
-          <p className={`text-ink-2 ${wide ? "max-w-[42ch] text-[16px]" : "text-[14px]"} leading-relaxed`}>{data.description}</p>
+          <p className="text-[14px] leading-relaxed text-ink-2">{data.description}</p>
           <p className="cc-hint meta mt-4 text-ink-3" aria-hidden="true">
             Explore {n} topics <IconArrowRight />
           </p>
         </div>
         <ul className="cc-list relative z-10 mt-5" aria-label={`${data.name} topics`}>
-          {data.topics.map((t, i) => (
+          {listed.map((t, i) => (
             <li key={t.slug} style={{ ["--i" as string]: i }}>
               <Link
                 href={`/topics/${t.slug}`}
@@ -110,6 +115,17 @@ export function CategoryCard({ data, wide = false }: { data: CategoryCardData; w
               </Link>
             </li>
           ))}
+          {more > 0 && (
+            <li style={{ ["--i" as string]: listed.length }}>
+              <Link
+                href={`/topics#${data.id}`}
+                className="group/row flex items-baseline justify-between gap-3 border-t border-rule py-2.5 text-[14px] leading-snug text-ink-3 transition-colors hover:text-accent focus-visible:text-accent"
+              >
+                <span>{more} more</span>
+                <IconArrowRight className="transition-transform duration-200 group-hover/row:translate-x-1" />
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </article>
