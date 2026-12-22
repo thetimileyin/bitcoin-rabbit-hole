@@ -523,14 +523,16 @@ html:has(.search-dialog[open]) {
    ===================================================================== */
 
 /*
-  The band (.cat-header) is an empty layer behind the header; the text over it takes the category's
-  ink through .cat-ink, and the figure only while it sits inside the band (.cat-ink-narrow, phones).
+  The band (.cat-header) is an empty layer that fills the headline's cell; the text over it takes the
+  category's ink through .cat-ink.
 */
 /* History: an archive drawer. Dark plate. */
 .cat-header[data-cat="history"] {
   background: #141414;
 }
-.cat-ink[data-cat="history"] {
+/* A dark figure plate uses the same ink, so buttons and labels inside it stay readable on a light page. */
+.cat-ink[data-cat="history"],
+.ink-plate {
   color: #ececec;
   --ink: #ececec;
   --ink-2: #c4c4c4;
@@ -540,19 +542,6 @@ html:has(.search-dialog[open]) {
   --paper-2: #1e1e1e;
   --accent: #ff8a5c;
 }
-@media (width < 64rem) {
-  .cat-ink-narrow[data-cat="history"] {
-    color: #ececec;
-    --ink: #ececec;
-    --ink-2: #c4c4c4;
-    --ink-3: #9c9c9c;
-    --rule: #424242; /* same contrast to the dark paper as #b3b3b3 has to the light paper */
-    --paper: #141414;
-    --paper-2: #1e1e1e;
-    --accent: #ff8a5c;
-  }
-}
-
 /* Technology: engineering paper. */
 .cat-header[data-cat="technology"] {
   background-image:
@@ -563,9 +552,6 @@ html:has(.search-dialog[open]) {
 }
 
 /* Mining: a field of hashes, fading out toward the title. */
-.cat-header[data-cat="mining"] {
-  position: relative;
-}
 .cat-header[data-cat="mining"]::before {
   content: "";
   position: absolute;
@@ -594,15 +580,6 @@ html[data-lesson="tldr"] [data-has-tldr] .lesson-full {
 }
 html[data-lesson="tldr"] [data-has-tldr] .lesson-tldr {
   display: block;
-}
-/* On wide screens the figure hangs over the band's edge: give it a solid plate so it reads over any band. */
-@layer base {
-  /* In a layer, so a figure's own background (some are dark plates) still wins. */
-  @media (width >= 64rem) {
-    .lesson-figure > * {
-      background: var(--paper);
-    }
-  }
 }
 /* On narrow screens the figure would sit between the switch and the key points. */
 @media (width < 64rem) {
@@ -970,14 +947,6 @@ html[data-revealing] article [data-pass] > * {
   }
   .bloom.flat.border:active {
     translate: 1px 1px;
-  }
-
-  /* Panels and cards that should sit up off the page. */
-  .hard {
-    box-shadow: 4px 4px 0 var(--hard);
-  }
-  .hard-accent {
-    box-shadow: 4px 4px 0 var(--accent);
   }
 
   /* A solid orange block. Inside it the on-accent colour does the ink's job, and a hover inverts. */

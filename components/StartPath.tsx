@@ -131,7 +131,7 @@ export function PathBar({ slug, stops, doors }: { slug: string; stops: { slug: s
   const next = stops[i + 1];
 
   return (
-    <nav aria-label="Start here" className="settle mb-12 border border-rule bg-paper-2 p-4 md:p-5">
+    <nav aria-label="Start here" className="settle border-b border-rule bg-paper-2 px-4 py-4 md:px-8 md:py-5">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Link href="/start" className="meta text-accent hover:underline">
           Start here · Stop {i + 1} of {stops.length}
@@ -161,7 +161,7 @@ export function PathBar({ slug, stops, doors }: { slug: string; stops: { slug: s
           <ul className="mt-2 flex flex-wrap gap-2">
             {doors.map((d) => (
               <li key={d.slug}>
-                <Link href={`/topics/${d.slug}`} className="press group inline-flex items-center gap-2 border border-rule bg-paper px-3 py-2 text-[14px] bloom">
+                <Link href={`/topics/${d.slug}`} className="press group inline-flex items-center gap-2 border border-rule bg-paper px-3 py-2 text-[14px] bloom flat">
                   {d.title} <IconArrowRight className="arrow" />
                 </Link>
               </li>

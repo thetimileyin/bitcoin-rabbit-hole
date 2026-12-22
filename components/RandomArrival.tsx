@@ -15,7 +15,7 @@ export function RandomArrival() {
   const { ask } = useRandom();
   if (params.get("via") !== "random") return null;
   return (
-    <p className="settle flex shrink-0 items-center gap-3 text-[13px]">
+    <p className="settle flex flex-wrap items-center gap-x-3 gap-y-1 py-3 text-[13px]">
       <span className="meta flex items-center gap-1.5 text-ink-3">
         <IconArrowDownRight className="text-accent" />
         Landed at random

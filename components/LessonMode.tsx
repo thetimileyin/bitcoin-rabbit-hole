@@ -38,7 +38,7 @@ function useMode(): Mode {
   return useSyncExternalStore(subscribe, read, () => "full");
 }
 
-/** The switch in the topic header. */
+/** The switch above the lesson: two cells, the chosen one filled in. */
 export function LessonToggle({ minutes, tldrMinutes }: { minutes: number; tldrMinutes: number }) {
   const mode = useMode();
   const options: { id: Mode; label: string; time: number }[] = [
@@ -46,7 +46,7 @@ export function LessonToggle({ minutes, tldrMinutes }: { minutes: number; tldrMi
     { id: "tldr", label: "TL;DR", time: tldrMinutes },
   ];
   return (
-    <div role="group" aria-label="How to read this topic" className="inline-flex border border-rule p-0.5">
+    <div role="group" aria-label="How to read this topic" className="grid grid-cols-2 border-b border-rule">
       {options.map((o) => {
         const on = mode === o.id;
         return (
@@ -55,12 +55,12 @@ export function LessonToggle({ minutes, tldrMinutes }: { minutes: number; tldrMi
             type="button"
             aria-pressed={on}
             onClick={() => setMode(o.id)}
-            className={`press flex items-baseline gap-2 px-3.5 py-2 text-[14px] transition-colors duration-200 ${
-              on ? "bg-ink text-paper" : "text-ink-2 hover:text-ink"
+            className={`flex items-baseline justify-between gap-2 px-4 py-4 text-[15px] transition-colors duration-200 md:px-8 ${
+              on ? "bg-ink text-paper" : "text-ink-2 hover:bg-paper-2 hover:text-ink"
             }`}
           >
             <span className="font-medium">{o.label}</span>
-            <span className={`font-sans tabular-nums text-[12px] ${on ? "text-paper/70" : "text-ink-3"}`}>{o.time} min</span>
+            <span className={`meta ${on ? "text-paper/70" : "text-ink-3"}`}>{o.time} min</span>
           </button>
         );
       })}

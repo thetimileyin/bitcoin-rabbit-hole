@@ -76,15 +76,15 @@ export function TopicQuiz({
   }
 
   return (
-    <section aria-labelledby="check" className="mt-16 md:-mx-8">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+    <section aria-labelledby="check">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 px-4 pt-10 md:px-8 md:pt-14">
         <h2 id="check" className="display text-[clamp(1.5rem,3vw,2.25rem)]">
           Check what stuck
         </h2>
         <p className="meta text-ink-3">{items.length} questions</p>
       </div>
 
-      <div className="quiz-card hard mt-6 border-2 border-rule bg-paper p-5 md:p-8">
+      <div className="px-4 pb-12 pt-6 md:px-8 md:pb-14">
         {/* Progress: one segment per question */}
         <ol className="flex gap-1.5" aria-label="Progress">
           {items.map((it, i) => {
@@ -111,17 +111,17 @@ export function TopicQuiz({
               {current.question}
             </p>
 
-            <ul className="mt-6 grid gap-2" role="list" aria-labelledby={`q-${step}`}>
+            <ul className="mt-6 divide-y divide-rule border border-rule" role="list" aria-labelledby={`q-${step}`}>
               {current.options.map((opt, i) => {
                 const isAnswer = i === current.answer;
                 const isPick = i === picked;
                 const tone = !answered
-                  ? "border-rule hover:border-ink hover:bg-paper-2"
+                  ? "hover:bg-paper-2"
                   : isAnswer
-                    ? "border-accent bg-accent-soft"
+                    ? "bg-accent-soft"
                     : isPick
-                      ? "border-rule"
-                      : "border-rule opacity-55";
+                      ? ""
+                      : "text-ink-3";
                 return (
                   <li key={opt}>
                     <button
@@ -129,7 +129,7 @@ export function TopicQuiz({
                       onClick={() => choose(i)}
                       aria-disabled={answered}
                       aria-pressed={isPick}
-                      className={`press group flex min-h-12 w-full items-center gap-4 border px-4 py-3 text-left text-[15px] leading-snug transition-[border-color,background-color,opacity] duration-200 md:text-[16px] ${tone} ${answered ? "cursor-default" : ""}`}
+                      className={`group flex min-h-14 w-full items-center gap-4 px-4 py-3 text-left text-[15px] leading-snug transition-colors duration-200 md:text-[16px] ${tone} ${answered ? "cursor-default" : ""}`}
                     >
                       <span
                         aria-hidden="true"
@@ -201,7 +201,7 @@ export function TopicQuiz({
                   Fall further <IconArrowRight className="arrow" />
                 </Link>
               )}
-              <button type="button" onClick={restart} className="press border border-rule px-5 py-3 text-[15px] bloom">
+              <button type="button" onClick={restart} className="press border border-rule px-5 py-3 text-[15px] bloom flat">
                 Try again
               </button>
             </div>

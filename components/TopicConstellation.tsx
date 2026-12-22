@@ -5,7 +5,7 @@ import type { Connection } from "@/lib/content";
 import { edgeStyle } from "@/lib/relations";
 
 /**
- * A small map of this topic and everything it touches, shown beside the title.
+ * A small map of this topic and everything it touches, shown beside the lesson.
  * Every neighbour is a real link, and the line style says what kind of relationship it is.
  */
 export function TopicConstellation({ topic, connections }: { topic: Topic; connections: Connection[] }) {
@@ -18,6 +18,7 @@ export function TopicConstellation({ topic, connections }: { topic: Topic; conne
 
   return (
     <figure className="constellation">
+      <div className="mx-auto max-w-md px-4 py-6 md:px-8 lg:max-w-none">
       <svg viewBox="-218 -165 436 330" className="h-auto w-full" role="group" aria-label={`${topic.shortTitle} and its ${n} connections`}>
         <defs>
           <marker id="tc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -72,7 +73,8 @@ export function TopicConstellation({ topic, connections }: { topic: Topic; conne
           <circle r={10} fill="var(--accent)" />
         </g>
       </svg>
-      <figcaption className="meta mt-2 flex items-center justify-between text-ink-3">
+      </div>
+      <figcaption className="meta flex min-h-12 items-center justify-between gap-4 border-t border-rule px-4 text-ink-3 md:px-8">
         <span>{n} connections</span>
         <Link href={`/map?focus=${topic.slug}`} className="group text-ink hover:text-accent">
           Open in the map <IconArrowUpRight className="arrow" />

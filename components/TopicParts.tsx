@@ -15,16 +15,16 @@ export function ConnectionsList({
 }) {
   const groups = groupConnections(connections);
   return (
-    <div className="space-y-6">
+    <div>
       {groups.map(([label, conns]) => (
         <div key={label}>
-          <h3 className="meta text-ink-3">{label}</h3>
-          <ul className="mt-2 border-t border-rule">
+          <h3 className="meta border-b border-rule px-4 pb-2 pt-5 text-ink-3 md:px-8">{label}</h3>
+          <ul>
             {conns.map((c) => (
               <li key={c.topic.slug} className="border-b border-rule">
                 <Link
                   href={`/topics/${c.topic.slug}`}
-                  className="group flex min-h-11 items-start justify-between gap-3 py-2.5"
+                  className="group flex min-h-11 items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-paper-2 focus-visible:bg-paper-2 md:px-8"
                 >
                   <span className="min-w-0">
                     <span className="block text-[15px] font-medium leading-snug transition-colors group-hover:text-accent">
@@ -45,24 +45,28 @@ export function ConnectionsList({
   );
 }
 
-/** The "where next" section at the end of a topic. */
+/** The "where next" section at the end of a topic: one cell per suggestion, picture first on wide screens. */
 export function FallFurther({ suggestions }: { suggestions: Connection[] }) {
   return (
-    <ol className="border-t border-rule">
+    <ol className="cells border-t border-rule md:auto-cols-fr md:grid-flow-col">
       {suggestions.map((s) => (
-        <li key={s.topic.slug} className="border-b border-rule">
+        <li key={s.topic.slug} className="flex bg-paper md:first:[&_a>span]:pl-8">
           <Link
             href={`/topics/${s.topic.slug}`}
-            className="group grid grid-cols-[1fr_6rem] gap-x-4 gap-y-2 py-6 transition-colors md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
+            className="group grid w-full grid-cols-[minmax(0,1fr)_6rem] content-start gap-x-4 gap-y-2 px-4 py-6 transition-colors hover:bg-paper-2 focus-visible:bg-paper-2 md:flex md:flex-col md:gap-0 md:p-0"
           >
-            <span className="meta col-start-1 text-ink-3 md:col-span-2">{s.label}</span>
-            <Still slug={s.topic.slug} sizes="(min-width: 768px) 320px, 160px" className="col-start-2 row-span-3 row-start-1 self-start md:order-last md:col-span-2 md:col-start-auto md:row-span-1 md:row-start-auto md:self-center" />
+            <Still
+              slug={s.topic.slug}
+              sizes="(min-width: 768px) 470px, 160px"
+              className="col-start-2 row-span-3 row-start-1 self-start md:self-stretch md:border-x-0 md:border-t-0 md:[&_img]:aspect-video md:[&_img]:scale-100 md:group-hover:[&_img]:scale-[1.04]"
+            />
+            <span className="meta col-start-1 text-ink-3 md:px-6 md:pt-6 lg:px-8">{s.label}</span>
             <ViewTransition name={`title-${s.topic.slug}`} share="title-morph" default="none">
-              <span className="display col-start-1 text-[1.5rem] leading-[1.08] transition-colors group-hover:text-accent md:col-span-5 md:col-start-auto md:text-[2.125rem] md:leading-[1.04]">
+              <span className="display col-start-1 text-[1.5rem] leading-[1.08] transition-colors group-hover:text-accent md:mt-3 md:px-6 lg:px-8 lg:text-[1.875rem] lg:leading-[1.04]">
                 {s.topic.title}
               </span>
             </ViewTransition>
-            <span className="col-start-1 text-[15px] leading-relaxed text-ink-2 md:col-span-3 md:col-start-auto">{s.note}</span>
+            <span className="col-start-1 text-[15px] leading-relaxed text-ink-2 md:mt-3 md:px-6 md:pb-8 lg:px-8">{s.note}</span>
           </Link>
         </li>
       ))}

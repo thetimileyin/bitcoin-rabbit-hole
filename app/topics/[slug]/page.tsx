@@ -67,75 +67,58 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         <TrailRecorder slug={slug} />
         <PathMark slug={slug} />
 
-        {/* ------------------------------- Header ------------------------------- */}
         {/*
-          One grid for the header and the body. Wide screens: the headline and then the lesson run down
-          the left, the figure and then the connections down the right, so the lesson starts right under
-          the headline and the figure hangs over the edge of the category band. Phones: headline, figure,
-          lesson, connections. Everything on the left shares one edge: the trail, the headline, the body.
+          One connected grid. Wide screens: the headline and then the lesson run down the left; the figure,
+          the small map and the connections run down the right. Phones: headline, figure, lesson, connections.
+          The grid stays around the lesson: inside the reading column nothing is boxed in.
         */}
-        <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-          <div className="isolate grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-12 xl:gap-x-16">
-            {/* The category band, full bleed: behind the trail and the headline, and on phones the figure too. */}
-            <div
-              aria-hidden="true"
-              data-stay=""
-              className={`cat-header pointer-events-none -z-10 col-span-full row-start-1 mx-[calc(50%-50vw)] ${fig ? "row-end-4 lg:row-end-3" : "row-end-3"}`}
-              data-cat={topic.category}
-            />
-
-            <div className="cat-ink col-span-full row-start-1 pt-6" data-cat={topic.category} data-stay="">
-              {/* The corners: where you came from, and (if relevant) that chance brought you here. */}
-              <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                <div className="min-w-0 flex-1 basis-[18rem]">
-                  <TrailBreadcrumb current={slug} titles={titles} />
-                </div>
-                <Suspense fallback={null}>
-                  <RandomArrival />
-                </Suspense>
-              </div>
+        <div className="frame frame-end">
+          {/* The strip: the category, where you came from, and (if relevant) that chance brought you here. */}
+          <div data-stay="" className="flex flex-wrap items-stretch border-b border-rule">
+            <Link
+              href={`/topics#${category.id}`}
+              className="kicker flex min-h-12 shrink-0 items-center gap-2 border-r border-rule px-4 text-accent transition-colors hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper md:px-8"
+            >
+              <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
+              {category.name}
+            </Link>
+            <div className="flex min-w-0 flex-1 items-center px-4 md:px-6">
+              <TrailBreadcrumb current={slug} titles={titles} />
             </div>
+            <div className="hidden min-h-12 basis-full items-center border-t border-rule px-4 has-[p]:flex md:basis-auto md:border-l md:border-t-0 md:px-8">
+              <Suspense fallback={null}>
+                <RandomArrival />
+              </Suspense>
+            </div>
+          </div>
 
-            <header className={`cat-ink row-start-2 pt-12 md:pt-20 col-span-full ${fig ? "lg:col-[1/span_7] lg:pb-16" : "pb-12 md:pb-16"}`} data-cat={topic.category}>
-              <Link href={`/topics#${category.id}`} data-stay="" className="kicker settle inline-flex min-h-8 items-center gap-2 text-accent hover:underline">
-                <span aria-hidden="true" className="font-sans tabular-nums">{category.glyph}</span>
-                {category.name}
-              </Link>
-              <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
-                <h1
-                  className={`display settle mt-4 max-w-[20ch] leading-[1] ${
-                    fig ? "text-[clamp(2.125rem,6vw,4.25rem)] xl:text-[4.5rem]" : "text-[clamp(2.125rem,6vw,5.5rem)]"
-                  }`}
-                >
-                  <Suspense fallback={<span className="redact">{topic.title}</span>}>
-                    <DecodeTitle title={topic.title} className="redact" />
-                  </Suspense>
-                </h1>
-              </ViewTransition>
-
-              {/* The TL;DR, then the particulars: side by side without a figure, stacked with one. */}
-              <div className={`settle-2 mt-10 grid gap-8 border-t border-rule pt-6 md:mt-14 ${fig ? "lg:mt-12" : "lg:grid-cols-12"}`}>
-                <div className={fig ? undefined : "lg:col-span-7"}>
-                  {tldr ? <LessonToggle minutes={minutes} tldrMinutes={tldrMinutes} /> : <p className="kicker text-ink-3">TL;DR</p>}
-                  <p className="mt-3 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:text-[1.875rem] md:leading-[1.32]">
-                    {topic.shortDescription}
-                  </p>
-                </div>
-                <dl
-                  className={`flex flex-wrap gap-x-8 gap-y-3 ${
-                    fig ? "" : "lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-end lg:gap-y-2 lg:text-right"
-                  }`}
-                >
-                  {/* With a TL;DR, the toggle already shows both reading times. */}
-                  {!tldr && <Meta label="Reading" value={`${minutes} min`} />}
-                  <Meta label="Level" value={topic.difficultyLevel} />
-                  <Meta label="Sources" value={String(topic.sources.length)} />
-                </dl>
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+            <header className="cat-ink relative isolate row-start-1 flex min-w-0 flex-col lg:col-[1/span_7]" data-cat={topic.category}>
+              {/* The category's own paper, behind the headline. */}
+              <div aria-hidden="true" data-stay="" className="cat-header pointer-events-none absolute inset-0 -z-10" data-cat={topic.category} />
+              <div className="px-4 pb-10 pt-12 md:px-8 md:pb-14 md:pt-20">
+                <ViewTransition name={`title-${slug}`} share="title-morph" default="none">
+                  <h1 className="display settle max-w-[20ch] text-[clamp(2.125rem,6vw,4.25rem)] leading-[1] xl:text-[4.5rem]">
+                    <Suspense fallback={<span className="redact">{topic.title}</span>}>
+                      <DecodeTitle title={topic.title} className="redact" />
+                    </Suspense>
+                  </h1>
+                </ViewTransition>
+                <p className="settle-2 mt-8 max-w-[38ch] text-pretty font-sans text-[1.3125rem] leading-[1.35] tracking-[-0.01em] text-ink md:mt-10 md:text-[1.875rem] md:leading-[1.32]">
+                  {topic.shortDescription}
+                </p>
               </div>
+              <dl className="settle-2 grid grid-cols-3 border-t border-rule">
+                {/* With a TL;DR, the switch below shows both reading times. */}
+                {tldr ? <Meta label="Links" value={String(connections.length)} /> : <Meta label="Reading" value={`${minutes} min`} />}
+                <Meta label="Level" value={topic.difficultyLevel} />
+                <Meta label="Sources" value={String(topic.sources.length)} />
+              </dl>
             </header>
 
             {/* --------------------------- Body --------------------------- */}
-            <div className="col-span-full row-start-4 mt-14 min-w-0 md:mt-20 lg:col-[1/span_7] lg:row-start-3">
+            <div className="row-start-3 flex min-w-0 flex-col border-t border-rule lg:col-[1/span_7] lg:row-start-2">
+              {tldr && <LessonToggle minutes={minutes} tldrMinutes={tldrMinutes} />}
               {(START_PATH as readonly string[]).includes(slug) && (
                 <Suspense fallback={null}>
                   <PathBar
@@ -145,30 +128,32 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                   />
                 </Suspense>
               )}
-              <div id="lesson" className="lesson-full scroll-mt-24">
-                <Blocks intro={topic.introduction} blocks={topic.content} />
+              <div className="px-4 pb-14 pt-8 md:px-8 md:pb-20 md:pt-12">
+                <div id="lesson" className="lesson-full scroll-mt-24">
+                  <Blocks intro={topic.introduction} blocks={topic.content} />
+                </div>
+                {tldr && (
+                  <section aria-label="TL;DR" className="lesson-tldr">
+                    <p className="kicker text-ink-3">The short version</p>
+                    <ol className="mt-6 space-y-6">
+                      {tldr.map((point, i) => (
+                        <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-1 border-t border-rule pt-5">
+                          <span aria-hidden="true" className="pt-[0.3em] font-sans tabular-nums text-[13px] text-accent">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <p className="text-pretty font-sans text-[1.25rem] leading-[1.45] tracking-[-0.01em] md:text-[1.375rem]">
+                            <RichText text={point} />
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                    <ReadFullLesson />
+                  </section>
+                )}
               </div>
-              {tldr && (
-                <section aria-label="TL;DR" className="lesson-tldr">
-                  <p className="kicker text-ink-3">The short version</p>
-                  <ol className="mt-6 space-y-6">
-                    {tldr.map((point, i) => (
-                      <li key={i} className="grid grid-cols-[2.25rem_1fr] gap-1 border-t border-rule pt-5">
-                        <span aria-hidden="true" className="pt-[0.3em] font-sans tabular-nums text-[13px] text-accent">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <p className="text-pretty font-sans text-[1.25rem] leading-[1.45] tracking-[-0.01em] md:text-[1.375rem]">
-                          <RichText text={point} />
-                        </p>
-                      </li>
-                    ))}
-                  </ol>
-                  <ReadFullLesson />
-                </section>
-              )}
 
               {/* Curiosity */}
-              <aside aria-labelledby="fact" className="relative mt-16 overflow-hidden bg-ink p-6 text-paper md:p-10">
+              <aside aria-labelledby="fact" className="relative overflow-hidden bg-ink px-4 py-10 text-paper md:px-8 md:py-12">
                 <span aria-hidden="true" className="display pointer-events-none absolute -right-3 -top-7 select-none text-[7rem] leading-none text-paper/[0.07] sm:-right-4 sm:-top-10 sm:text-[11rem]">
                   {category.glyph}
                 </span>
@@ -196,87 +181,84 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
             </div>
 
             {/* The right column: the figure, then this topic's place in the web. On phones these split around the lesson. */}
-            <div
-              data-pass=""
-              className={`contents lg:flex lg:flex-col ${
-                fig ? "lg:col-[8/span_5] lg:row-[2/4]" : "lg:col-[9/span_4] lg:row-start-3"
-              }`}
-            >
+            <div data-pass="" className="contents lg:col-[8/span_5] lg:row-[1/3] lg:flex lg:min-w-0 lg:flex-col lg:border-l lg:border-rule">
               {fig && (
-                <div className="lesson-figure cat-ink-narrow settle-3 col-span-full row-start-3 pb-12 pt-12 md:pb-16 md:pt-16 lg:p-0 lg:pt-32" data-cat={topic.category}>
-                  <Figure id={fig.figure} caption={fig.alt} />
+                <div className="lesson-figure settle-3 row-start-2 min-w-0 border-t border-rule lg:border-b lg:border-t-0">
+                  <Figure id={fig.figure} caption={fig.alt} cell />
                 </div>
               )}
-              <aside aria-labelledby="conn" className={`col-span-full row-start-5 mt-14 md:mt-20 ${fig ? "lg:mt-16" : ""}`}>
-              <div className="mx-auto w-full max-w-md lg:max-w-none">
+              <aside aria-labelledby="conn" className="row-start-4 flex min-w-0 flex-1 flex-col border-t border-rule lg:border-t-0">
                 <TopicConstellation topic={topic} connections={connections} />
-              </div>
-              <div className="mt-12 lg:sticky lg:top-24">
-                <h2 id="conn" className="text-lg font-semibold tracking-[-0.02em]">
-                  Connected to
-                </h2>
-                <div className="mt-5">
+                <div className="border-t border-rule lg:sticky lg:top-16">
+                  <h2 id="conn" className="display px-4 pb-4 pt-6 text-[1.25rem] md:px-8">
+                    Connected to
+                  </h2>
                   <ConnectionsList connections={connections} />
+                  <EdgeLegend className="hidden px-8 py-6 lg:block" />
                 </div>
-                <EdgeLegend className="mt-6 hidden lg:block" />
-              </div>
               </aside>
             </div>
           </div>
 
           {/* ----------------------------- Fall further ----------------------------- */}
-          <section aria-labelledby="next" className="mt-20 md:mt-36">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="next" className="display text-[clamp(1.75rem,4vw,3.25rem)]">
+          <section aria-labelledby="next" className="border-t border-rule">
+            <div className="grid lg:grid-cols-12">
+              <h2 id="next" className="display px-4 py-10 text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.04] md:px-8 md:py-14 lg:col-span-7">
                 Fall further
               </h2>
-              <div className="flex flex-wrap gap-2">
-                <Link href={`/map?focus=${slug}`} className="press group border border-rule px-4 py-3 text-[15px] bloom">
+              <div className="grid border-t border-rule sm:max-lg:grid-cols-2 lg:col-span-5 lg:border-l lg:border-t-0">
+                <Link
+                  href={`/map?focus=${slug}`}
+                  className="group flex items-center justify-between gap-4 px-4 py-5 font-mono text-[14px] font-bold uppercase transition-colors hover:bg-paper-2 hover:text-accent md:px-8"
+                >
                   Explore on the map <IconArrowUpRight className="arrow" />
                 </Link>
-                <RandomLink className="press group bg-ink px-4 py-3 text-[15px] text-paper bloom">
+                <RandomLink className="group flex w-full items-center justify-between gap-4 bg-ink px-4 py-5 text-left font-mono text-[14px] font-bold uppercase text-paper transition-colors hover:bg-accent hover:text-on-accent focus-visible:bg-accent focus-visible:text-on-accent md:px-8">
                   Somewhere else entirely <IconArrowDownRight className="arrow" />
                 </RandomLink>
               </div>
             </div>
-            <div className="mt-10">
-              <FallFurther suggestions={next} />
-            </div>
+            <FallFurther suggestions={next} />
           </section>
 
           {/* ------------------------- Sources and contributions ------------------------- */}
-          <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-y-16">
-            <section aria-labelledby="sources" className="lg:col-span-7">
-              <h2 id="sources" className="meta text-ink-3">Sources</h2>
-              <ol className="mt-4 space-y-3">
-                {topic.sources.map((s, i) => (
-                  <li key={s.url} className="grid grid-cols-[2rem_1fr] text-[14px] leading-snug">
-                    <span className="font-sans tabular-nums text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+          <section aria-labelledby="sources" className="grid border-t border-rule lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <h2 id="sources" className="display px-4 pb-2 pt-8 text-[clamp(1.375rem,2.4vw,2rem)] leading-[1.08] md:px-8 lg:pb-8">
+              Sources
+            </h2>
+            <ol className="lg:border-l lg:border-rule">
+              {topic.sources.map((s, i) => (
+                <li key={s.url} className={i > 0 ? "border-t border-rule" : undefined}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-x-4 px-4 py-4 text-[15px] leading-snug transition-colors hover:bg-paper-2 focus-visible:bg-paper-2 md:px-8"
+                  >
+                    <span className="meta text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <span>
-                      <a href={s.url} target="_blank" rel="noreferrer" className="topic-link">
-                        {s.title}
-                      </a>
+                      <span className="font-medium transition-colors group-hover:text-accent">{s.title}</span>
                       <span className="text-ink-3">, {s.publisher}</span>
                     </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-            <div className="lg:col-span-12">
-              <ImprovePage topic={topic} />
-            </div>
-          </div>
+                    <IconArrowUpRight className="arrow text-ink-3 group-hover:text-accent" />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <ImprovePage topic={topic} />
         </div>
       </article>
     </ViewTransition>
   );
 }
 
+/** One fact about the lesson, as a cell. */
 function Meta({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline gap-2">
+    <div className="border-l border-rule px-4 py-4 first:border-l-0 md:px-6 md:first:pl-8">
       <dt className="meta text-ink-3">{label}</dt>
-      <dd className="meta text-ink">{value}</dd>
+      <dd className="mt-1 text-[15px] font-medium text-ink">{value}</dd>
     </div>
   );
 }
