@@ -1034,6 +1034,10 @@ body:has(main .block-accent:last-child) footer {
   margin-top: 0;
   border-top: 0;
 }
+/* So does a page that is one connected grid, but there the footer's own line closes the frame. */
+body:has(main .frame-end) footer {
+  margin-top: 0;
+}
 
 /* =====================================================================
    The home page's connected grid: one frame, shared lines, no gaps.
