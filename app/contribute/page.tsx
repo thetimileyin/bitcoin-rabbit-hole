@@ -2,7 +2,7 @@ import { IconArrowRight, IconArrowUpRight, IconBook, IconBulb, IconEdit, IconLin
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageFall } from "@/components/PageFall";
-import { Section } from "@/components/Section";
+import { GridSection } from "@/components/GridSection";
 import { getEdges, getPublishedTopics, getQuiz } from "@/lib/content";
 import { formatReviewDate, formatShortDate, issueUrl, LAUNCH_REVIEW, pageMeta, REPO_URL, type IssueTemplate } from "@/lib/site";
 
@@ -26,6 +26,27 @@ const STEPS = [
   { t: "Credit", d: "Your name or handle appears on the topic and on this page." },
 ];
 
+const STANDARDS = [
+  {
+    t: "What we look for",
+    items: [
+      "Primary sources first: the whitepaper, developer docs, BIPs, Lightning specs, original posts and records.",
+      "Plain English that stays true. If simpler would be less accurate, accuracy wins.",
+      "Open debates presented as debates, with the strongest case on each side.",
+      "Short. Topics are discoveries, not textbooks.",
+    ],
+  },
+  {
+    t: "What we don't publish",
+    items: [
+      "AI-generated text. Research with any tool, but the words and the checking must be yours.",
+      "Price predictions or investment advice.",
+      "Promotion of companies, tokens or products.",
+      "Personal information about private individuals.",
+    ],
+  },
+];
+
 export default function ContributePage() {
   const topics = getPublishedTopics();
   const sources = new Set(topics.flatMap((t) => t.sources.map((s) => s.url))).size;
@@ -43,140 +64,139 @@ export default function ContributePage() {
 
   return (
     <PageFall>
-      <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-        <header className="grid gap-10 pt-14 md:pt-20 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <div className="frame-end">
+        <div className="frame">
+          <header className="px-4 py-12 md:px-8 md:py-16">
             <h1 className="display settle text-[clamp(2.125rem,5.5vw,4.5rem)]">Help keep it accurate.</h1>
-            <p className="settle-2 mt-8 max-w-[46ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
+            <p className="settle-2 mt-6 max-w-[46ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2 md:text-[1.5rem]">
               Bitcoin Rabbit Hole is curated, not generated. Readers catch mistakes, find better sources and suggest where to explore next. Every accepted contribution is reviewed in public and credited.
             </p>
-          </div>
-        </header>
+          </header>
 
-        {/* Transparency strip: what is here, and how fresh it is. */}
-        <dl className="settle-3 mt-14 grid grid-cols-2 gap-px border border-rule bg-rule lg:grid-cols-5">
-          {stats.map((s) => (
-            <div key={s.k} className="bg-paper px-4 py-4 last:col-span-2 md:px-5 lg:last:col-span-1">
-              <dt className="meta text-ink-3">{s.k}</dt>
-              <dd className="display mt-1 whitespace-nowrap text-[1.5rem]  tabular-nums md:text-[1.75rem]">
-                {s.iso ? (
-                  <time dateTime={s.iso} title={s.full}>
-                    {s.v}
-                  </time>
-                ) : (
-                  s.v
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <Section id="ways" label="Ways to help" title="Pick what you noticed.">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WAYS.map((w) => (
-            <li key={w.template}>
-              <a
-                href={issueUrl(w.template)}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex h-full flex-col border border-rule bg-paper p-5 transition-[transform,border-color,background-color] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-ink hover:bg-paper-2 md:p-6"
-              >
-                <w.Icon className="text-[1.75rem] text-ink-3 transition-colors group-hover:text-accent" />
-                <span className="display mt-10 text-[1.375rem] ">{w.title}</span>
-                <span className="mt-2 text-[14px] leading-relaxed text-ink-2">{w.body}</span>
-                <span className="meta mt-auto flex items-center justify-between pt-6 text-ink-3">
-                  Opens on GitHub <IconArrowUpRight className="arrow text-ink group-hover:text-accent" />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-[13px] text-ink-3">
-          Forms are on GitHub and need a free account. On any topic page, <span className="text-ink-2">Improve this page</span> opens them already filled in for that topic.
-        </p>
-      </Section>
-
-      <Section id="review" label="How review works" title="Every change is checked, in public.">
-        <ol className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((s, i) => (
-            <li key={s.t} className="relative bg-paper p-5 md:p-6">
-              <span className="meta text-ink-3">{String(i + 1).padStart(2, "0")}</span>
-              <p className="display mt-8 text-[1.25rem] ">{s.t}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{s.d}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="standards" label="Editorial standards" title="Accuracy over quantity.">
-        <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
-          <div className="bg-paper p-5 md:p-8">
-            <h3 className="text-[15px] font-semibold">What we look for</h3>
-            <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-2">
-              <li>Primary sources first: the whitepaper, developer docs, BIPs, Lightning specs, original posts and records.</li>
-              <li>Plain English that stays true. If simpler would be less accurate, accuracy wins.</li>
-              <li>Open debates presented as debates, with the strongest case on each side.</li>
-              <li>Short. Topics are discoveries, not textbooks.</li>
-            </ul>
-          </div>
-          <div className="bg-paper p-5 md:p-8">
-            <h3 className="text-[15px] font-semibold">What we don't publish</h3>
-            <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-2">
-              <li>AI-generated text. Research with any tool, but the words and the checking must be yours.</li>
-              <li>Price predictions or investment advice.</li>
-              <li>Promotion of companies, tokens or products.</li>
-              <li>Personal information about private individuals.</li>
-            </ul>
-          </div>
+          {/* Transparency strip: what is here, and how fresh it is. */}
+          <dl className="cells settle-3 grid-cols-2 border-t border-rule lg:grid-cols-5">
+            {stats.map((s) => (
+              <div key={s.k} className="bg-paper px-4 py-5 last:col-span-2 md:px-8 lg:last:col-span-1">
+                <dt className="meta text-ink-3">{s.k}</dt>
+                <dd className="display mt-1 whitespace-nowrap text-[1.5rem] tabular-nums md:text-[1.75rem]">
+                  {s.iso ? (
+                    <time dateTime={s.iso} title={s.full}>
+                      {s.v}
+                    </time>
+                  ) : (
+                    s.v
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <p className="mt-4 text-[14px] text-ink-2">
-          The full guide, including house style and how to send changes directly, is in{" "}
-          <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" className="topic-link">CONTRIBUTING.md <IconArrowUpRight /></a>.
-        </p>
-      </Section>
 
-      <Section id="credits" label="Credits" title="The people who made it better.">
-        {credits.length ? (
-          <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
-            {credits.map((c) => (
-              <li key={`${c.name}-${c.topic.slug}-${c.contribution}`} className="bg-paper p-5">
-                <p className="font-semibold">
-                  {c.url ? <a href={c.url} target="_blank" rel="noreferrer" className="topic-link">{c.name}</a> : c.name}
-                </p>
-                <p className="mt-1 text-[14px] text-ink-2">{c.contribution}</p>
-                <Link href={`/topics/${c.topic.slug}`} className="meta mt-3 inline-block text-ink-3 hover:text-accent">
-                  {c.topic.shortTitle} <IconArrowRight />
-                </Link>
+        <GridSection id="ways" label="Ways to help" title="Pick what you noticed.">
+          <ul className="cells sm:grid-cols-2 lg:grid-cols-4">
+            {WAYS.map((w) => (
+              <li key={w.template} className="flex bg-paper">
+                <a
+                  href={issueUrl(w.template)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex w-full flex-col px-4 py-6 transition-colors hover:bg-paper-2 focus-visible:bg-paper-2 md:p-8"
+                >
+                  <w.Icon className="text-[1.75rem] text-ink-3 transition-colors group-hover:text-accent" />
+                  <span className="display mt-6 text-[1.375rem] transition-colors group-hover:text-accent md:mt-10">{w.title}</span>
+                  <span className="mt-2 text-[14px] leading-relaxed text-ink-2">{w.body}</span>
+                  <span className="meta mt-auto flex items-center justify-between pt-6 text-ink-3">
+                    Opens on GitHub <IconArrowUpRight className="arrow text-ink group-hover:text-accent" />
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
-        ) : (
-          <div className="border border-dashed border-rule p-6 md:p-10">
-            <p className="max-w-[48ch] text-[16px] leading-relaxed text-ink-2">
+          <p className="border-t border-rule px-4 py-4 text-[13px] text-ink-3 md:px-8">
+            Forms are on GitHub and need a free account. On any topic page, <span className="text-ink-2">Improve this page</span> opens them already filled in for that topic.
+          </p>
+        </GridSection>
+
+        <GridSection id="review" label="How review works" title="Every change is checked, in public.">
+          <ol className="cells sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s, i) => (
+              <li key={s.t} className="bg-paper px-4 py-6 md:p-8">
+                <span className="meta text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                <p className="display mt-4 text-[1.375rem] md:mt-8">{s.t}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </GridSection>
+
+        <GridSection id="standards" label="Editorial standards" title="Accuracy over quantity.">
+          {/* Rows are shared across the two lists, so their lines meet even when one side wraps. */}
+          <div className="cells md:grid-cols-2 md:gap-y-0">
+            {STANDARDS.map((g) => (
+              <div key={g.t} className="bg-paper md:row-span-5 md:grid md:grid-rows-subgrid">
+                <h3 className="px-4 py-4 text-[15px] font-semibold md:px-8">{g.t}</h3>
+                <ul className="text-[15px] leading-relaxed text-ink-2 md:contents">
+                  {g.items.map((x) => (
+                    <li key={x} className="border-t border-rule px-4 py-4 md:px-8">
+                      <span className="block max-w-[60ch]">{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="border-t border-rule px-4 py-4 text-[14px] text-ink-2 md:px-8">
+            The full guide, including house style and how to send changes directly, is in{" "}
+            <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" className="topic-link">CONTRIBUTING.md <IconArrowUpRight /></a>.
+          </p>
+        </GridSection>
+
+        <GridSection
+          id="credits"
+          label="Credits"
+          title="The people who made it better."
+          aside={
+            <a href={issueUrl("correction")} target="_blank" rel="noreferrer" className="group flex flex-1 items-end justify-between gap-4 bg-ink px-4 py-6 font-mono text-[14px] font-bold uppercase text-paper md:p-8">
+              {credits.length ? "Join them" : "Be the first"} <IconArrowUpRight className="arrow" />
+            </a>
+          }
+        >
+          {credits.length ? (
+            <ul className="divide-y divide-rule">
+              {credits.map((c) => (
+                <li key={`${c.name}-${c.topic.slug}-${c.contribution}`} className="grid gap-x-8 gap-y-1 px-4 py-5 md:grid-cols-[14rem_1fr_auto] md:items-baseline md:px-8">
+                  <p className="font-semibold">
+                    {c.url ? <a href={c.url} target="_blank" rel="noreferrer" className="topic-link">{c.name}</a> : c.name}
+                  </p>
+                  <p className="text-[14px] text-ink-2">{c.contribution}</p>
+                  <Link href={`/topics/${c.topic.slug}`} className="meta text-ink-3 hover:text-accent">
+                    {c.topic.shortTitle} <IconArrowRight />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="max-w-[56ch] px-4 py-8 text-[16px] leading-relaxed text-ink-2 md:px-8">
               No outside contributions yet. The first accepted contributor will be listed here, and on the topic they improved.
             </p>
-            <a href={issueUrl("correction")} target="_blank" rel="noreferrer" className="press group mt-6 inline-flex items-center gap-3 bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
-              Be the first <IconArrowUpRight className="arrow" />
-            </a>
-          </div>
-        )}
-      </Section>
+          )}
+        </GridSection>
 
-      <Section
-        id="code"
-        label="Code and content"
-        title="Prefer to send changes directly?"
-        aside={
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="press group flex items-center gap-2.5 whitespace-nowrap border border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom">
-            View the repository <IconArrowUpRight className="arrow" />
-          </a>
-        }
-      >
-        <p className="max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-          Topics, connections and quiz questions are plain typed files, separate from the interface. Run <code className="font-sans tabular-nums text-[13px] text-ink">npm run validate</code> before opening a pull request: it checks every link, connection, source and question.
-        </p>
-      </Section>
+        <GridSection
+          id="code"
+          label="Code and content"
+          title="Prefer to send changes directly?"
+          aside={
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="group flex flex-1 items-end justify-between gap-4 px-4 py-6 font-mono text-[14px] font-bold uppercase transition-colors hover:bg-paper-2 hover:text-accent md:p-8">
+              View the repository <IconArrowUpRight className="arrow" />
+            </a>
+          }
+        >
+          <p className="max-w-[68ch] px-4 py-8 text-[16px] leading-relaxed text-ink-2 md:px-8">
+            Topics, connections and quiz questions are plain typed files, separate from the interface. Run <code className="font-sans tabular-nums text-[14px] text-ink">npm run validate</code> before opening a pull request: it checks every link, connection, source and question.
+          </p>
+        </GridSection>
+      </div>
     </PageFall>
   );
 }

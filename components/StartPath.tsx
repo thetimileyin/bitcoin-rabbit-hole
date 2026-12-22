@@ -62,62 +62,69 @@ export function PathMark({ slug }: { slug: string }) {
 
 export type Stop = { slug: string; title: string; summary: string; minutes: number };
 
-export function StartList({ stops }: { stops: Stop[] }) {
+/** The main button: begins the path, or picks it up at the next unread stop. */
+export function StartButton({ stops }: { stops: Stop[] }) {
   const done = usePathDone();
   const next = stops.find((s) => !done.includes(s.slug));
   const count = stops.filter((s) => done.includes(s.slug)).length;
 
   return (
-    <>
-      <div className="settle-2 mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <Link
-          href={`/topics/${(next ?? stops[0]).slug}?via=start`}
-          className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom"
-        >
-          {count === 0 ? "Begin" : next ? `Carry on: stop ${stops.indexOf(next) + 1}` : "Start again"}
-          <IconArrowRight className="arrow" />
-        </Link>
-        {count > 0 && (
-          <p className="font-sans tabular-nums text-[15px] text-ink-2">
-            {count} of {stops.length} done
-          </p>
-        )}
-      </div>
+    <div className="settle-2 mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <Link
+        href={`/topics/${(next ?? stops[0]).slug}?via=start`}
+        className="press group flex items-center gap-2.5 whitespace-nowrap bg-ink px-4 py-2.5 font-mono text-[14px] font-bold uppercase text-paper bloom"
+      >
+        {count === 0 ? "Begin" : next ? `Carry on: stop ${stops.indexOf(next) + 1}` : "Start again"}
+        <IconArrowRight className="arrow" />
+      </Link>
+      {count > 0 && (
+        <p className="font-sans tabular-nums text-[15px] text-ink-2">
+          {count} of {stops.length} done
+        </p>
+      )}
+    </div>
+  );
+}
 
-      <ol className="settle-3 mt-14 border-t border-rule">
-        {stops.map((s, i) => {
-          const isDone = done.includes(s.slug);
-          const isNext = next?.slug === s.slug;
-          return (
-            <li key={s.slug} className="border-b border-rule">
-              <Link
-                href={`/topics/${s.slug}?via=start`}
-                className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 py-5 md:grid-cols-[4rem_1fr_auto] md:py-6"
-              >
-                <span className={`font-sans tabular-nums text-[14px] ${isNext ? "text-accent" : "text-ink-3"}`}>
-                  {String(i + 1).padStart(2, "0")}
+/** The stops as rows of one table; from tablets up, lines run straight down between the columns. */
+export function StartList({ stops }: { stops: Stop[] }) {
+  const done = usePathDone();
+  const next = stops.find((s) => !done.includes(s.slug));
+
+  return (
+    <ol className="settle-3">
+      {stops.map((s, i) => {
+        const isDone = done.includes(s.slug);
+        const isNext = next?.slug === s.slug;
+        return (
+          <li key={s.slug} className="border-t border-rule">
+            <Link
+              href={`/topics/${s.slug}?via=start`}
+              className="group grid grid-cols-[2.75rem_minmax(0,1fr)_auto] transition-colors hover:bg-paper-2 focus-visible:bg-paper-2 md:grid-cols-[5.5rem_minmax(0,1fr)_6rem_5rem]"
+            >
+              <span className={`meta py-5 pl-4 leading-[1.75rem] md:py-6 md:pl-8 ${isNext ? "text-accent" : "text-ink-3"}`}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 py-5 pl-2 pr-4 md:border-l md:border-rule md:px-6 md:py-6">
+                <span className="display block text-[1.25rem] leading-[1.75rem] group-hover:text-accent md:text-[1.5rem]">{s.title}</span>
+                <span className="mt-1 block max-w-[60ch] text-[15px] leading-snug text-ink-2">{s.summary}</span>
+                <span className="meta mt-3 block text-ink-3 md:hidden">{s.minutes} min</span>
+              </span>
+              <span className="meta hidden border-l border-rule px-4 py-6 leading-[1.75rem] text-ink-3 md:block">{s.minutes} min</span>
+              <span className="flex justify-center py-6 pr-4 md:border-l md:border-rule md:px-0 md:py-7">
+                <span
+                  role="img"
+                  aria-label={isDone ? "Done" : "Not read yet"}
+                  className={`grid size-5 place-items-center border ${isDone ? "border-ink bg-ink text-paper" : "border-rule"}`}
+                >
+                  {isDone && <IconCheck className="text-[12px]" />}
                 </span>
-                <span className="min-w-0">
-                  <span className="display block text-[1.25rem] leading-snug  group-hover:text-accent md:text-[1.5rem]">
-                    {s.title}
-                  </span>
-                  <span className="mt-1 block max-w-[60ch] text-[15px] leading-snug text-ink-2">{s.summary}</span>
-                </span>
-                <span className="flex items-center gap-3 whitespace-nowrap font-sans tabular-nums text-[13px] text-ink-3">
-                  {s.minutes} min
-                  <span
-                    aria-label={isDone ? "Done" : "Not read yet"}
-                    className={`grid size-5 place-items-center border ${isDone ? "border-ink bg-ink text-paper" : "border-rule"}`}
-                  >
-                    {isDone && <IconCheck className="text-[12px]" />}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-    </>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

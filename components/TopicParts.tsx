@@ -46,9 +46,9 @@ export function ConnectionsList({
 }
 
 /** The "where next" section at the end of a topic: one cell per suggestion, picture first on wide screens. */
-export function FallFurther({ suggestions }: { suggestions: Connection[] }) {
+export function FallFurther({ suggestions }: { suggestions: { topic: Connection["topic"]; label?: string; note: string }[] }) {
   return (
-    <ol className="cells border-t border-rule md:auto-cols-fr md:grid-flow-col">
+    <ol className="cells md:auto-cols-fr md:grid-flow-col">
       {suggestions.map((s) => (
         <li key={s.topic.slug} className="flex bg-paper md:first:[&_a>span]:pl-8">
           <Link
@@ -60,9 +60,9 @@ export function FallFurther({ suggestions }: { suggestions: Connection[] }) {
               sizes="(min-width: 768px) 470px, 160px"
               className="col-start-2 row-span-3 row-start-1 self-start md:self-stretch md:border-x-0 md:border-t-0 md:[&_img]:aspect-video md:[&_img]:scale-100 md:group-hover:[&_img]:scale-[1.04]"
             />
-            <span className="meta col-start-1 text-ink-3 md:px-6 md:pt-6 lg:px-8">{s.label}</span>
+            {s.label && <span className="meta col-start-1 text-ink-3 md:px-6 md:pt-6 lg:px-8">{s.label}</span>}
             <ViewTransition name={`title-${s.topic.slug}`} share="title-morph" default="none">
-              <span className="display col-start-1 text-[1.5rem] leading-[1.08] transition-colors group-hover:text-accent md:mt-3 md:px-6 lg:px-8 lg:text-[1.875rem] lg:leading-[1.04]">
+              <span className={`display col-start-1 text-[1.5rem] leading-[1.08] transition-colors group-hover:text-accent md:px-6 lg:px-8 lg:text-[1.875rem] lg:leading-[1.04] ${s.label ? "md:mt-3" : "md:pt-6"}`}>
                 {s.topic.title}
               </span>
             </ViewTransition>

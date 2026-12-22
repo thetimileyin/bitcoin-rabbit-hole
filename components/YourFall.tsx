@@ -148,7 +148,7 @@ export function YourFall({
           <RandomLink className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             Fall in <IconArrowDownRight className="arrow" />
           </RandomLink>
-          <Link href="/topics/pizza-transaction" className="press group border border-rule px-5 py-3 text-[15px] bloom">
+          <Link href="/topics/pizza-transaction" className="press group border border-rule px-5 py-3 text-[15px] bloom flat">
             Start at the pizza <IconArrowRight className="arrow" />
           </Link>
         </div>
@@ -174,7 +174,7 @@ export function YourFall({
           <button type="button" onClick={download} className="press group bg-ink px-5 py-3 text-[15px] font-medium text-paper bloom">
             Save as image <IconArrowDownRight className="arrow" />
           </button>
-          <RandomLink className="press group border border-rule px-5 py-3 text-[15px] bloom">
+          <RandomLink className="press group border border-rule px-5 py-3 text-[15px] bloom flat">
             Keep falling <IconArrowDownRight className="arrow" />
           </RandomLink>
         </div>
@@ -289,7 +289,7 @@ export function YourFall({
         {confirmClear ? (
           <p className="flex flex-wrap items-center gap-3 text-[14px] text-ink-2">
             Start a new fall from the top?
-            <button type="button" onClick={() => { clearTrail(); setConfirmClear(false); }} className="press border border-rule px-4 py-2 text-[14px] bloom">
+            <button type="button" onClick={() => { clearTrail(); setConfirmClear(false); }} className="press border border-rule px-4 py-2 text-[14px] bloom flat">
               Yes, clear it
             </button>
             <button type="button" onClick={() => setConfirmClear(false)} className="meta px-2 py-2 text-ink-3 hover:text-accent">

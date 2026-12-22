@@ -218,7 +218,9 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 </RandomLink>
               </div>
             </div>
-            <FallFurther suggestions={next} />
+            <div className="border-t border-rule">
+              <FallFurther suggestions={next} />
+            </div>
           </section>
 
           {/* ------------------------- Sources and contributions ------------------------- */}

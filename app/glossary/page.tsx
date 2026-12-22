@@ -26,8 +26,8 @@ export default function GlossaryPage() {
 
   return (
     <PageFall>
-      <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-        <header className="pt-14 md:pt-20">
+      <div className="frame frame-end">
+        <header className="px-4 py-12 md:px-8 md:py-16">
           <h1 className="display settle text-[clamp(2.25rem,6vw,5.25rem)]">Glossary</h1>
           <p className="settle-2 mt-6 max-w-[48ch] font-sans text-[1.375rem] leading-[1.45] text-ink-2">
             The words you meet down the hole, in a sentence or two. When one needs more than that, it links to the{" "}

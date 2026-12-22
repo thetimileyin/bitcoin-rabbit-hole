@@ -237,11 +237,11 @@ export function ThreadGame({
                   type="button"
                   onClick={() => setPath((p) => p.slice(0, -1))}
                   disabled={steps === 0}
-                  className="press border border-rule px-4 py-2 text-[14px] bloom disabled:pointer-events-none disabled:opacity-40"
+                  className="press border border-rule px-4 py-2 text-[14px] bloom flat disabled:pointer-events-none disabled:opacity-40"
                 >
                   Undo
                 </button>
-                <button type="button" onClick={() => { moved.current = true; setGaveUp(true); }} className="press border border-rule px-4 py-2 text-[14px] bloom">
+                <button type="button" onClick={() => { moved.current = true; setGaveUp(true); }} className="press border border-rule px-4 py-2 text-[14px] bloom flat">
                   Show the shortest
                 </button>
                 <button type="button" onClick={newPair} className="meta px-2 py-2 text-ink-3 hover:text-accent">

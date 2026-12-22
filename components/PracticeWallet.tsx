@@ -318,7 +318,7 @@ export function PracticeWallet() {
                   <button
                     type="button"
                     onClick={() => setTxs([{ label: "From a friend", amount: RECEIVED, confs: 0 }])}
-                    className="press mt-4 w-full border border-ink px-4 py-2.5 text-[15px] font-medium bloom"
+                    className="press mt-4 w-full border border-ink px-4 py-2.5 text-[15px] font-medium bloom flat"
                   >
                     Ask a friend to send {sats(RECEIVED)} sats
                   </button>
@@ -437,7 +437,7 @@ export function PracticeWallet() {
                         setScam("gave");
                         setDrained(true);
                       }}
-                      className="press border border-rule bg-paper px-3 py-3 text-[14px] bloom"
+                      className="press border border-rule bg-paper px-3 py-3 text-[14px] bloom flat"
                     >
                       Send the words
                     </button>
@@ -503,7 +503,7 @@ export function PracticeWallet() {
               ["bitcoin-fees", "Fees"],
             ].map(([slug, label]) => (
               <li key={slug}>
-                <Link href={`/topics/${slug}`} className="press group inline-flex items-center gap-2 border border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom">
+                <Link href={`/topics/${slug}`} className="press group inline-flex items-center gap-2 border border-rule px-4 py-2.5 font-mono text-[14px] font-bold uppercase bloom flat">
                   {label} <IconArrowRight className="arrow" />
                 </Link>
               </li>
